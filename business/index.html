@@ -13,658 +13,35 @@
             document.documentElement.setAttribute("data-theme", tema);
         })();
     </script>
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg: #07060E; --tx: #e2e0f0; --h: #ffffff;
-            --mut: rgba(255,255,255,0.58); --mut2: rgba(255,255,255,0.5); --mut3: rgba(255,255,255,0.66);
-            --line: rgba(255,255,255,0.08); --line2: rgba(255,255,255,0.12); --line3: rgba(255,255,255,0.16);
-            --surf: rgba(255,255,255,0.03); --surf2: rgba(255,255,255,0.06);
-            --card: #110A20; --card2: #150C26; --card3: #0D0B1A;
-            --cardb: rgba(180,80,255,0.25); --cardb2: rgba(180,80,255,0.28); --cardb3: rgba(136,0,255,0.25);
-            --hd1: #0D0B1E; --hd2: #1A0A2E; --hdb: rgba(180,80,255,0.2);
-            --acc: #C084FC; --price: #E879F9; --sel-bg: rgba(139,47,201,0.16); --sel-bd: #C084FC;
-            --inp-bg: rgba(255,255,255,0.04); --inp-bd: rgba(255,255,255,0.14); --inp-tx: #ffffff;
-            --ok: #00eda0; --ok-bg: rgba(0,200,120,0.14); --bad: #ff7a5c; --bad-bg: rgba(255,68,0,0.14);
-            --warn: #ffb020; --warn-bg: rgba(255,176,32,0.14); --warn-bd: rgba(255,176,32,0.4); --warn-t: #FFD27A;
-            --err-bg: rgba(255,68,85,0.1); --err-bd: rgba(255,68,85,0.35); --err-tx: #FF9AA6;
-            --okb-bg: rgba(0,200,120,0.1); --okb-bd: rgba(0,200,120,0.35); --okb-tx: #6FE3B2;
-            --wb-bg: rgba(255,176,32,0.09); --wb-tx: #FFD27A; --wb-b: #FFE2A6;
-            --note-bg: rgba(192,132,252,0.08); --note-bd: rgba(192,132,252,0.25);
-            --foot: rgba(255,255,255,0.55); --foot-b: rgba(255,255,255,0.72);
-            --lang-bg: rgba(255,255,255,0.05); --lang-bd: rgba(255,255,255,0.1); --lang-t: rgba(255,255,255,0.5); --lang-th: rgba(255,255,255,0.8); --lang-hbg: rgba(255,255,255,0.07);
-            --chip: rgba(255,255,255,0.06); --chip-bd: rgba(255,255,255,0.16);
-            --logo1: #C084FC; --logo2: #E879F9;
-            --ic-w: #ffb020; --ic-wbg: rgba(255,176,32,0.16); --ic-r: #ff7a5c; --ic-rbg: rgba(255,100,70,0.14);
-            --tile-g: #1ecb92; --tile-o: #ffb020; --tile-p: #C084FC;
-        }
-        html[data-theme="light"] {
-            color-scheme: light;
-            --bg: #F5F4FA; --tx: #2A2540; --h: #161129;
-            --mut: #5E5878; --mut2: #625C7B; --mut3: #4F4968;
-            --line: #EEEBF6; --line2: #E4E1F0; --line3: #D9D3EC;
-            --surf: #FFFFFF; --surf2: #F3F0FB;
-            --card: #FFFFFF; --card2: #FFFFFF; --card3: #FFFFFF;
-            --cardb: #E4E1F0; --cardb2: #DDD6F1; --cardb3: #E4E1F0;
-            --hd1: #FFFFFF; --hd2: #FFFFFF; --hdb: #E4E1F0;
-            --acc: #6D28D9; --price: #A21CAF; --sel-bg: rgba(139,47,201,0.09); --sel-bd: #8B2FC9;
-            --inp-bg: #FFFFFF; --inp-bd: #CFC8E6; --inp-tx: #161129;
-            --ok: #066B4A; --ok-bg: rgba(0,170,110,0.12); --bad: #A52F14; --bad-bg: rgba(220,70,30,0.1);
-            --warn: #8F5400; --warn-bg: rgba(230,150,0,0.14); --warn-bd: #F0C27A; --warn-t: #8A5A00;
-            --err-bg: #FDECEC; --err-bd: #F3B4B4; --err-tx: #B42318;
-            --okb-bg: #E8F8F0; --okb-bd: #A9E3C8; --okb-tx: #0A7A52;
-            --wb-bg: #FFF6E5; --wb-tx: #8A5A00; --wb-b: #6B4500;
-            --note-bg: #F3EEFD; --note-bd: #DDD0F7;
-            --foot: #6F6988; --foot-b: #55506E;
-            --lang-bg: #F3F0FB; --lang-bd: #E4E1F0; --lang-t: #6B6584; --lang-th: #161129; --lang-hbg: #E9E4F7;
-            --chip: #F3F0FB; --chip-bd: #D9D3EC;
-            --logo1: #7C2FC9; --logo2: #C026D3;
-            --ic-w: #8F5400; --ic-wbg: #FFF1D6; --ic-r: #A52F14; --ic-rbg: #FDE8E3;
-            --tile-g: #0fa578; --tile-o: #C77700; --tile-p: #6D28D9;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        [hidden] { display: none !important; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--tx);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a { color: var(--acc); }
-
-        .header {
-            background: linear-gradient(135deg, var(--hd1) 0%, var(--hd2) 100%);
-            border-bottom: 1px solid var(--hdb);
-            padding: 16px 24px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-        }
-        .header-inner {
-            max-width: 980px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .logo-icon {
-            width: 40px; height: 40px;
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            border-radius: 11px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 20px; font-weight: 900; color: white;
-            box-shadow: 0 0 20px rgba(180, 80, 255, 0.4);
-        }
-        html[data-theme="light"] .logo-icon { box-shadow: 0 2px 10px rgba(139, 47, 201, 0.25); }
-        .logo-text {
-            font-size: 21px; font-weight: 800;
-            background: linear-gradient(135deg, var(--logo1), var(--logo2));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-        }
-        .biz {
-            font-size: 11px; font-weight: 800; letter-spacing: 1.6px; color: var(--acc);
-            border: 1px solid var(--acc); padding: 3px 9px; border-radius: 6px;
-        }
-        .header-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .tools { display: flex; align-items: center; gap: 8px; }
-        .who { font-size: 13px; color: var(--mut3); display: flex; align-items: center; gap: 10px; }
-        .who.acc { padding: 4px 14px 4px 4px; border: 1px solid var(--line3); border-radius: 30px; background: var(--chip); }
-        .who-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--h); }
-        .av {
-            width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
-            display: inline-flex; align-items: center; justify-content: center;
-            background: rgba(192,132,252,0.18); color: var(--acc); font-weight: 800; font-size: 12px;
-            border: 2px solid rgba(192,132,252,0.55);
-        }
-        .av.has-img { background: #fff; }
-        .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .av.big-av { width: 68px; height: 68px; border-radius: 16px; font-size: 24px; }
-        .link-btn {
-            background: none; border: none; color: var(--acc); cursor: pointer;
-            font: inherit; font-size: 13px; text-decoration: underline; padding: 4px 0;
-        }
-        .theme-btn {
-            width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-            background: var(--lang-bg); border: 1px solid var(--lang-bd); color: var(--lang-t);
-        }
-        .theme-btn:hover { color: var(--lang-th); background: var(--lang-hbg); }
-        .theme-btn svg { width: 18px; height: 18px; }
-        .theme-btn .i-moon { display: none; }
-        html[data-theme="light"] .theme-btn .i-sun { display: none; }
-        html[data-theme="light"] .theme-btn .i-moon { display: block; }
-        .lang-switcher {
-            display: flex; gap: 4px;
-            background: var(--lang-bg);
-            border: 1px solid var(--lang-bd);
-            border-radius: 10px; padding: 3px;
-        }
-        .lang-btn {
-            padding: 6px 12px; border: none; border-radius: 7px; background: transparent;
-            color: var(--lang-t); font-size: 13px; font-weight: 600; cursor: pointer;
-        }
-        .lang-btn.active {
-            background: linear-gradient(135deg, #8B2FC9, #D946EF); color: white;
-            box-shadow: 0 2px 10px rgba(180, 80, 255, 0.4);
-        }
-        .lang-btn:hover:not(.active) { color: var(--lang-th); background: var(--lang-hbg); }
-
-        main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 36px 24px 60px; }
-
-        h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; color: var(--h); }
-        .sub { font-size: 14px; color: var(--mut); line-height: 1.55; margin-bottom: 22px; }
-
-        .center-card {
-            max-width: 430px; margin: 24px auto 0;
-            background: var(--card3); border: 1px solid var(--cardb3);
-            border-radius: 20px; padding: 30px 28px;
-        }
-        .center-card h1 { font-size: 22px; }
-        label { display: block; font-size: 12px; font-weight: 600; color: var(--mut2); margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-        input[type="email"], input[type="password"], input[type="text"] {
-            width: 100%; background: var(--inp-bg); border: 1px solid var(--inp-bd);
-            border-radius: 10px; padding: 13px 14px; color: var(--inp-tx); font-size: 16px; font-family: inherit; outline: none;
-            transition: border-color 0.2s;
-        }
-        input:focus { border-color: rgba(170, 68, 255, 0.7); }
-
-        .btn {
-            width: 100%; margin-top: 20px; padding: 14px; border: none; border-radius: 12px;
-            background: linear-gradient(135deg, #8800FF, #DD00BB); color: #fff;
-            font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.2s;
-        }
-        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .btn:hover:not(:disabled) { opacity: 0.92; }
-        .btn.secondary {
-            background: var(--surf2); border: 1px solid var(--chip-bd); color: var(--tx);
-        }
-        .row-links { margin-top: 16px; text-align: center; }
-
-        .error-box {
-            background: var(--err-bg); border: 1px solid var(--err-bd); border-radius: 10px;
-            padding: 12px 14px; color: var(--err-tx); font-size: 13.5px; margin-top: 16px; line-height: 1.5;
-        }
-        .ok-box {
-            background: var(--okb-bg); border: 1px solid var(--okb-bd); border-radius: 10px;
-            padding: 12px 14px; color: var(--okb-tx); font-size: 13.5px; margin-top: 16px; line-height: 1.5;
-        }
-        .warn-box {
-            background: var(--wb-bg); border: 1px solid var(--warn-bd); border-radius: 12px;
-            padding: 14px 16px; color: var(--wb-tx); font-size: 13.5px; line-height: 1.55; margin-bottom: 18px;
-        }
-        .warn-box b { color: var(--wb-b); }
-
-        .spinner {
-            width: 38px; height: 38px; border: 3px solid rgba(170, 68, 255, 0.2); border-top-color: #AA44FF;
-            border-radius: 50%; margin: 60px auto 16px; animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .center-text { text-align: center; color: var(--mut); font-size: 14px; line-height: 1.6; }
-        .center-text .btn { max-width: 260px; margin-left: auto; margin-right: auto; display: block; }
-
-        /* ── Vásárlás ── */
-        .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
-        .step { font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px; color: var(--acc); text-transform: uppercase; margin: 22px 0 10px; }
-        .step.first { margin-top: 4px; }
-        .topline { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-
-        .opt {
-            display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-            border: 1px solid var(--line2); background: var(--surf); color: inherit;
-            border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font: inherit; font-size: 14px; cursor: pointer;
-            transition: border-color 0.15s, background 0.15s;
-        }
-        .opt:hover { border-color: rgba(180,80,255,0.4); }
-        .opt.sel { border-color: var(--sel-bd); background: var(--sel-bg); }
-        .rad { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--mut2); flex-shrink: 0; }
-        .sel .rad { border-color: var(--price); background: radial-gradient(var(--price) 45%, transparent 50%); }
-        .opt-main { flex: 1; min-width: 0; }
-        .opt-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-        .badge { font-size: 12px; padding: 3px 9px; border-radius: 12px; white-space: nowrap; }
-        .b-active { color: var(--ok); background: var(--ok-bg); }
-        .b-inactive { color: var(--bad); background: var(--bad-bg); }
-        .b-pending { color: var(--warn); background: var(--warn-bg); }
-
-        .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-        .pkg {
-            border: 1px solid var(--line2); background: var(--surf); color: inherit;
-            border-radius: 12px; padding: 14px 8px; text-align: center; font: inherit; cursor: pointer;
-            transition: border-color 0.15s, background 0.15s;
-        }
-        .pkg:hover { border-color: rgba(180,80,255,0.4); }
-        .pkg.sel { border-color: var(--sel-bd); background: var(--sel-bg); }
-        .pkg .n { font-weight: 800; font-size: 14px; }
-        .pkg .d { font-size: 12px; color: var(--mut2); margin: 3px 0 7px; }
-        .pkg .pr { font-weight: 800; font-size: 15px; color: var(--price); }
-
-        .modes { display: flex; gap: 8px; margin: 18px 0 0; flex-wrap: wrap; }
-        .mode {
-            padding: 8px 16px; border-radius: 20px; border: 1px solid var(--line3); background: transparent;
-            color: var(--mut3); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
-        }
-        .mode.sel { background: rgba(139,47,201,0.25); border-color: var(--sel-bd); color: var(--h); }
-
-        .open-box {
-            border: 1px solid var(--warn-bd); background: var(--wb-bg); border-radius: 12px;
-            padding: 12px 14px; margin: 10px 0; font-size: 13.5px;
-        }
-        .open-box .t { font-weight: 700; color: var(--wb-tx); margin-bottom: 4px; }
-        .open-box .m { color: var(--mut3); line-height: 1.5; }
-        .open-box .btn { margin-top: 10px; padding: 10px; font-size: 13.5px; }
-
-        .side { position: sticky; top: 92px; }
-        .sum { border: 1px solid var(--cardb2); background: var(--card2); border-radius: 16px; padding: 20px; }
-        .sum h3 { font-size: 15px; margin-bottom: 14px; color: var(--h); }
-        .sum-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--tx); margin-bottom: 9px; }
-        .sum-row span:last-child { white-space: nowrap; }
-        .sum-ad { font-weight: 600; color: var(--h); overflow-wrap: anywhere; }
-        .tot { border-top: 1px solid var(--line3); margin-top: 12px; padding-top: 14px; display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; color: var(--h); }
-        .fine { font-size: 11.5px; color: var(--mut2); line-height: 1.55; margin-top: 14px; }
-        .note { font-size: 12.5px; color: var(--mut3); line-height: 1.5; margin-top: 10px; }
-
-        /* ── Átutalási adatok ── */
-        .bank-wrap { max-width: 640px; margin: 0 auto; }
-        .status-pill {
-            display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--warn); background: var(--warn-bg);
-            border: 1px solid var(--warn-bd); padding: 5px 12px; border-radius: 20px; margin-bottom: 14px;
-        }
-        .kv { border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; margin-top: 16px; background: var(--surf); }
-        .kv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; font-size: 14.5px; border-bottom: 1px solid var(--line); }
-        .kv-row:last-child { border-bottom: none; }
-        .kv-k { color: var(--mut2); flex-shrink: 0; }
-        .kv-v { font-weight: 700; text-align: right; overflow-wrap: anywhere; display: flex; align-items: center; gap: 10px; justify-content: flex-end; color: var(--h); }
-        .kv-v.big { font-size: 20px; color: var(--price); }
-        .copy {
-            border: 1px solid var(--chip-bd); background: var(--surf2); color: var(--tx);
-            border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
-        }
-        .copy:hover { border-color: rgba(180,80,255,0.5); }
-        .copy.done { color: var(--okb-tx); border-color: var(--okb-bd); }
-        .bank-wrap .btn { max-width: 320px; }
-
-        /* ── Fiók: fülek ── */
-        .nav { border-bottom: 1px solid var(--line); }
-        .nav-inner { position: relative; max-width: 980px; margin: 0 auto; padding: 0 8px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-        .nav-inner::-webkit-scrollbar { display: none; }
-        .tab {
-            display: flex; align-items: center; gap: 7px; padding: 15px 16px; background: none; border: none;
-            border-bottom: 2px solid transparent; color: var(--mut2); font: inherit; font-size: 14px; font-weight: 600;
-            cursor: pointer; white-space: nowrap;
-        }
-        .tab:hover { color: var(--h); }
-        .tab.active { color: var(--h); border-bottom-color: #D946EF; }
-        .tab-badge { background: var(--warn-bg); color: var(--warn); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
-
-        /* ── Fiók: 3 lépéses sáv és bizalmi sor ── */
-        .flow { display: flex; border: 1px solid var(--cardb2); background: var(--card); border-radius: 16px; overflow: hidden; margin: 0 0 26px; }
-        .flow-st { flex: 1; padding: 16px 18px; display: flex; gap: 13px; align-items: flex-start; }
-        .flow-st + .flow-st { border-left: 1px solid var(--line); }
-        .flow-num {
-            width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #8B2FC9, #D946EF); color: #fff; font-weight: 800; font-size: 14px;
-        }
-        .flow-st.last .flow-num { background: linear-gradient(135deg, #0DAA70, #00EDA0); color: #04210F; }
-        .flow-st b { display: block; color: var(--h); font-size: 14px; margin-bottom: 3px; }
-        .flow-st .d { font-size: 12.5px; color: var(--mut); line-height: 1.45; }
-        .trust { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-        .tr { display: flex; gap: 9px; align-items: flex-start; font-size: 12.5px; color: var(--mut3); line-height: 1.4; }
-        .ck {
-            width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
-            background: var(--ok-bg); color: var(--ok); font-size: 10px; font-weight: 900;
-        }
-        .empty-box { border: 1px dashed var(--line3); border-radius: 14px; padding: 26px 22px; text-align: center; color: var(--mut); font-size: 14px; line-height: 1.6; }
-        .empty-box b { display: block; color: var(--h); font-size: 16px; margin-bottom: 6px; }
-
-        /* ── Fiók: áttekintés ── */
-        .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px; }
-        .tile {
-            position: relative; display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
-            border: 1px solid var(--cardb); background: var(--card2); border-radius: 16px; padding: 18px 18px 16px; min-width: 0;
-            transition: border-color 0.15s, transform 0.15s;
-        }
-        .tile::after { content: "→"; position: absolute; top: 15px; right: 16px; font-size: 15px; color: var(--mut2); transition: color 0.15s, transform 0.15s; }
-        .tile:hover { border-color: var(--sel-bd); }
-        .tile:hover::after { color: var(--acc); transform: translateX(2px); }
-        .tile:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-        .tk { font-size: 12px; color: var(--mut); margin-bottom: 8px; font-weight: 600; padding-right: 22px; }
-        .tv { font-size: 30px; font-weight: 800; color: var(--h); line-height: 1; overflow-wrap: anywhere; }
-        .tv.g { color: var(--tile-g); } .tv.o { color: var(--tile-o); } .tv.p { color: var(--tile-p); }
-        .tv.sm { font-size: 24px; }
-        .ts { font-size: 12.5px; color: var(--mut); margin-top: 8px; line-height: 1.4; }
-        .sec { font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px; color: var(--acc); text-transform: uppercase; margin: 0 0 10px; }
-        .lrow-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
-        .ic { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
-        .ic.w { background: var(--ic-wbg); color: var(--ic-w); }
-        .ic.b { background: rgba(192,132,252,0.16); color: var(--acc); }
-        .ic.r { background: var(--ic-rbg); color: var(--ic-r); }
-
-        /* ── Fiók: listák (hirdetések, fizetések) ── */
-        .card { border: 1px solid var(--cardb); background: var(--card); border-radius: 16px; padding: 4px 22px; }
-        .lrow { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-        .lrow:last-child { border-bottom: none; }
-        .lrow-main { min-width: 0; flex: 1; }
-        .lrow-v { font-size: 14.5px; font-weight: 600; color: var(--h); overflow-wrap: anywhere; }
-        .lrow-meta { font-size: 12.5px; color: var(--mut2); margin-top: 3px; line-height: 1.45; overflow-wrap: anywhere; }
-        .lrow-side { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-        .amt { font-weight: 800; font-size: 14.5px; color: var(--h); white-space: nowrap; }
-        .mono { font-family: Consolas, Menlo, monospace; letter-spacing: 0.4px; }
-        .mbtn {
-            padding: 9px 16px; border-radius: 10px; border: 1px solid var(--chip-bd); background: var(--chip);
-            color: var(--tx); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
-        }
-        .mbtn:hover { border-color: rgba(180,80,255,0.5); }
-        .mbtn.primary { background: linear-gradient(135deg, #8800FF, #DD00BB); border-color: transparent; color: #fff; }
-        .b-expired { color: var(--mut); background: var(--chip); }
-        .pdfbtn {
-            display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; white-space: nowrap;
-            border: 1px solid var(--chip-bd); background: var(--chip); color: var(--tx); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-        }
-        .pdfbtn:hover { border-color: rgba(180,80,255,0.5); }
-        .pdfbtn:disabled { opacity: 0.65; cursor: progress; }
-        .pdftag { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: var(--ic-r); background: var(--ic-rbg); border-radius: 4px; padding: 2px 5px; }
-        .error-box + .card, .ok-box + .card { margin-top: 16px; }
-        .info-note {
-            display: flex; gap: 10px; margin-top: 16px; padding: 13px 15px; border-radius: 12px; font-size: 13px; line-height: 1.5;
-            color: var(--mut3); background: var(--note-bg); border: 1px solid var(--note-bd);
-        }
-
-        /* ── Fiók: cégadatok ── */
-        .hero { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 18px 0; border-bottom: 1px solid var(--line); }
-        .hero-name { font-size: 19px; font-weight: 800; color: var(--h); overflow-wrap: anywhere; }
-        .hero-main { min-width: 0; flex: 1 1 160px; }
-        .ok-line { color: var(--ok); font-size: 12.5px; font-weight: 700; }
-        .miss-line { color: var(--warn); font-size: 12.5px; font-weight: 700; }
-        .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-        .frow { padding: 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
-        .fk { font-size: 12px; color: var(--mut2); margin-bottom: 3px; }
-        .fv { font-size: 14.5px; font-weight: 600; color: var(--h); overflow-wrap: anywhere; }
-        .fv.miss { color: var(--ic-r); }
-
-        /* ── Munkavállalói fiók ── */
-        .worker-card { max-width: 520px; margin: 30px auto 0; text-align: center; border: 1px solid var(--cardb2); background: var(--card2); border-radius: 20px; padding: 38px 34px; }
-        .worker-ic {
-            width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center;
-            background: rgba(192,132,252,0.14); border: 1px solid rgba(192,132,252,0.5); font-size: 26px;
-        }
-        .worker-card h1 { font-size: 22px; margin-bottom: 12px; }
-        .worker-card p { font-size: 14.5px; line-height: 1.6; color: var(--mut3); margin-bottom: 10px; }
-        .worker-card p.small { font-size: 13px; color: var(--mut2); }
-        .worker-card .btn { max-width: 260px; margin-left: auto; margin-right: auto; display: block; }
-
-        /* ── Program: ár-részletezés, kedvezmény, alapító kártya, értesítő sávok, meghívás, nyilvános számlálók ── */
-        .pkg .pn { font-size: 11px; color: var(--mut2); margin-top: 2px; }
-        .sum-sub { font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; color: var(--mut2); text-transform: uppercase; margin: 12px 0 8px; }
-        .sum-row.neg, .sum-row.neg span:last-child { color: var(--ok); font-weight: 700; }
-        .sum-row.muted { color: var(--mut3); }
-        .sum-div { border-top: 1px dashed var(--line3); margin: 12px 0 10px; }
-        .sum-load { font-size: 12.5px; color: var(--mut2); margin: 8px 0 0; }
-        .disc-toggle {
-            display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
-            border: 1px solid var(--okb-bd); background: var(--okb-bg); border-radius: 12px; padding: 11px 12px; margin: 0 0 14px;
-        }
-        .disc-toggle.off { border-color: var(--line3); background: transparent; }
-        .disc-toggle b { display: block; color: var(--h); font-size: 13.5px; margin-bottom: 2px; }
-        .disc-toggle .s { display: block; font-size: 12px; color: var(--mut3); line-height: 1.45; }
-        .cb {
-            width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; border-radius: 5px; border: 2px solid var(--mut2);
-            display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: transparent;
-        }
-        .disc-toggle.on .cb { background: var(--ok); border-color: var(--ok); color: #04210F; }
-        html[data-theme="light"] .disc-toggle.on .cb { color: #fff; }
-
-        .founder { border: 1px solid var(--okb-bd); background: var(--okb-bg); border-radius: 16px; padding: 18px 20px; margin: 0 0 20px; }
-        .founder .sec { color: var(--ok); margin-bottom: 8px; }
-        .founder h3 { font-size: 17px; color: var(--h); margin-bottom: 6px; }
-        .founder p { font-size: 13.5px; color: var(--mut3); line-height: 1.55; }
-        .founder .btn { margin-top: 14px; max-width: 320px; }
-        .founder-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .founder-actions .btn { width: auto; flex: 1 1 160px; }
-        .founder .error-box { margin-top: 12px; }
-
-        .banners { display: grid; gap: 12px; margin-bottom: 24px; }
-        .banner { display: flex; gap: 14px; align-items: flex-start; border: 1px solid var(--cardb2); background: var(--card2); border-radius: 16px; padding: 16px 18px; }
-        .banner.ok { border-color: var(--okb-bd); background: var(--okb-bg); }
-        .banner.warn { border-color: var(--warn-bd); background: var(--wb-bg); }
-        .banner.pro { border-color: var(--note-bd); background: var(--note-bg); }
-        .bi { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; background: rgba(192,132,252,0.16); color: var(--acc); }
-        .banner.ok .bi { background: var(--ok-bg); color: var(--ok); }
-        .banner.warn .bi { background: var(--ic-wbg); color: var(--ic-w); }
-        .bb { min-width: 0; flex: 1; }
-        .bt { font-size: 14.5px; font-weight: 800; color: var(--h); overflow-wrap: anywhere; }
-        .bm { font-size: 13px; color: var(--mut3); line-height: 1.5; margin-top: 3px; }
-        .bar { height: 8px; border-radius: 6px; background: var(--line2); overflow: hidden; margin-top: 12px; }
-        .bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #8B2FC9, #D946EF); }
-        .banner.ok .bar i { background: linear-gradient(90deg, #0DAA70, #00EDA0); }
-        .banner.warn .bar i { background: linear-gradient(90deg, #ffb020, #ff7a5c); }
-        .bx { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-        .ok-box + .tiles, .error-box + .tiles { margin-top: 16px; }
-        .todo-btns { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
-        .tab-badge.ok { background: var(--ok-bg); color: var(--ok); }
-
-        .tiles.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .tile.static { cursor: default; }
-        .tile.static::after { content: none; }
-        .tile.static:hover { border-color: var(--cardb); }
-        .inv-link { margin-bottom: 22px; }
-        .inv-steps { margin-top: 0; }
-        .invite-card { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 18px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--note-bd); background: var(--note-bg); }
-        .invite-card b { display: block; color: var(--h); font-size: 14px; margin-bottom: 2px; }
-        .invite-card span { font-size: 12.5px; color: var(--mut3); line-height: 1.45; }
-        .info-note a { color: var(--acc); }
-
-        /* ── Meghívás: állapotsávok, kuponmérő, belépő kártya lépései ── */
-        .banner.err { border-color: var(--err-bd); background: var(--err-bg); }
-        .banner.err .bi { background: var(--err-bg); color: var(--err-tx); }
-        .banner.static { margin: 12px 0 18px; }
-        .inv-code { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 15px 18px; margin-bottom: 20px; border: 1px dashed var(--line3); border-radius: 14px; }
-        .inv-code b { font-size: 20px; letter-spacing: 0.1em; color: var(--mut2); overflow-wrap: anywhere; }
-        .inv-code span { font-size: 12.5px; font-weight: 700; color: var(--mut2); }
-        .inv-code.full span { color: var(--err-tx); }
-        .inv-lock-btn { max-width: 320px; margin-top: 4px; }
-        .inv-lock-btn + .note { margin-bottom: 24px; }
-        .inv-meter { border: 1px solid var(--cardb2); background: var(--card); border-radius: 16px; padding: 18px 20px 16px; margin-bottom: 22px; }
-        .inv-meter.warn { border-color: var(--warn-bd); }
-        .inv-meter.full { border-color: var(--err-bd); }
-        .inv-mhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .inv-mcount { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mut3); }
-        .inv-mcount b { font-size: 22px; color: var(--h); }
-        .inv-meter.warn .inv-mcount b { color: var(--warn-t); }
-        .inv-meter.full .inv-mcount b { color: var(--err-tx); }
-        .inv-i { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--err-bd); background: var(--err-bg); color: var(--err-tx); font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; }
-        .inv-i:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-        .inv-pill { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 12px; white-space: nowrap; }
-        .inv-pill.ok { color: var(--ok); background: var(--ok-bg); }
-        .inv-pill.warn { color: var(--warn-t); background: var(--warn-bg); border: 1px solid var(--warn-bd); }
-        .inv-pill.err { color: var(--err-tx); background: var(--err-bg); border: 1px solid var(--err-bd); letter-spacing: 0.6px; }
-        .inv-pill.note { color: var(--mut); background: var(--chip); }
-        .inv-seg, .inv-scale { display: grid; gap: 12px; }
-        .inv-seg { padding: 5px; border-radius: 10px; }
-        .inv-meter.warn .inv-seg { box-shadow: 0 0 0 2px var(--warn-bd); }
-        .inv-meter.full .inv-seg { box-shadow: 0 0 0 2px var(--err-bd); }
-        .inv-scale { margin-top: 6px; padding: 0 5px; }
-        .inv-scale span { text-align: center; font-size: 11px; color: var(--mut2); }
-        .inv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-        .inv-pair i { display: block; height: 16px; border-radius: 4px; background: var(--surf2); border: 1px solid var(--line2); }
-        .inv-pair i.paid, .inv-key .k-paid { background: linear-gradient(90deg, #0DAA70, #00EDA0); border-color: transparent; }
-        .inv-pair i.pend, .inv-key .k-pend { background: repeating-linear-gradient(45deg, #C084FC 0 3px, #4B2C6B 3px 6px); border-color: transparent; }
-        html[data-theme="light"] .inv-pair i.pend, html[data-theme="light"] .inv-key .k-pend { background: repeating-linear-gradient(45deg, #8B2FC9 0 3px, #D9C4F5 3px 6px); }
-        .inv-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 12.5px; color: var(--mut3); }
-        .inv-key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-        .inv-mnote { margin-top: 12px; font-size: 12.5px; color: var(--mut2); line-height: 1.5; }
-        .inv-tip { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--err-bd); background: var(--err-bg); font-size: 13px; line-height: 1.55; color: var(--mut3); }
-        .inv-tip b { display: block; margin-bottom: 4px; color: var(--err-tx); }
-        .note.ok-note { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--okb-bd); background: var(--okb-bg); color: var(--okb-tx); }
-        .ref-box > b { color: var(--h); font-size: 16px; }
-        .ref-steps { display: grid; gap: 8px; margin: 14px 0 4px; }
-        .ref-st { display: flex; gap: 11px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line2); background: var(--surf); border-radius: 12px; }
-        .ref-n { flex: 0 0 22px; height: 22px; border-radius: 50%; background: var(--acc); color: #1A0B2E; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-        html[data-theme="light"] .ref-n { color: #fff; }
-        .ref-st strong { display: block; font-size: 13.5px; color: var(--h); }
-        .ref-st .t { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mut3); line-height: 1.45; }
-
-        .ref-box { max-width: 430px; margin: 24px auto 0; border: 1px solid var(--note-bd); background: var(--note-bg); border-radius: 20px; padding: 22px 24px; }
-        .ref-box + .center-card { margin-top: 16px; }
-        .ref-box p { font-size: 13.5px; color: var(--mut3); line-height: 1.55; margin-top: 6px; }
-        .ref-box .kv { margin-top: 12px; }
-        .pub-card { max-width: 430px; margin: 18px auto 0; border: 1px solid var(--cardb3); background: var(--card3); border-radius: 20px; padding: 22px 24px; }
-        .pub-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
-        .pub-t { text-align: center; border: 1px solid var(--line2); background: var(--surf); border-radius: 12px; padding: 12px 6px; min-width: 0; }
-        .pv { font-size: 24px; font-weight: 800; color: var(--h); line-height: 1.1; }
-        .pk { font-size: 11.5px; color: var(--mut2); margin-top: 4px; overflow-wrap: anywhere; }
-        /* ── Alapító helyek: élő számláló kártya (belépő oldal). Három állapot: normál (lila), „már csak ≤5” (borostyán), betelt (arany). ── */
-        .fk { --g1: #8B2FC9; --g2: #D946EF; --fk-tint: rgba(139,47,201,.28); --fk-tint2: rgba(217,70,239,.14); --fk-bd: var(--cardb3); --fk-sh: rgba(139,47,201,.16);
-            position: relative; overflow: hidden; max-width: 430px; margin: 18px auto 0; border-radius: 22px; padding: 20px 20px 18px; text-align: left;
-            border: 1px solid var(--fk-bd); box-shadow: 0 10px 36px var(--fk-sh);
-            background: radial-gradient(120% 90% at 0% 0%, var(--fk-tint), transparent 55%), radial-gradient(90% 80% at 100% 100%, var(--fk-tint2), transparent 60%), var(--card3); }
-        .fk.sur { --g1: #F59E0B; --g2: #F43F5E; --fk-tint: rgba(245,158,11,.20); --fk-tint2: rgba(244,63,94,.14); --fk-bd: rgba(245,158,11,.45); --fk-sh: rgba(244,63,94,.14); }
-        .fk.tele { --g1: #FBBF24; --g2: #F472B6; --fk-tint: rgba(251,191,36,.16); --fk-tint2: rgba(244,114,182,.14); --fk-bd: rgba(251,191,36,.40); --fk-sh: rgba(251,191,36,.12); }
-        html[data-theme="light"] .fk { --fk-tint: rgba(139,47,201,.10); --fk-tint2: rgba(217,70,239,.07); --fk-bd: #DDD6F1; --fk-sh: rgba(139,47,201,.10); }
-        html[data-theme="light"] .fk.sur { --g1: #D97706; --g2: #E11D48; --fk-tint: rgba(245,158,11,.13); --fk-tint2: rgba(244,63,94,.08); --fk-bd: #F0C27A; --fk-sh: rgba(244,63,94,.08); }
-        html[data-theme="light"] .fk.tele { --g1: #D97706; --g2: #DB2777; --fk-tint: rgba(251,191,36,.16); --fk-tint2: rgba(244,114,182,.10); --fk-bd: #F3D391; --fk-sh: rgba(251,191,36,.12); }
-        .fk-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-        .fk-badge { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; padding: 6px 11px; border-radius: 999px; background: linear-gradient(135deg, var(--g1), var(--g2)); }
-        .fk-live { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
-        .fk-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: fkPulz 1.8s infinite; }
-        .fk.tele .fk-live { color: var(--mut2); } .fk.tele .fk-live i { background: var(--mut2); animation: none; }
-        @keyframes fkPulz { 0% { box-shadow: 0 0 0 0 rgba(0,237,160,.55); } 70% { box-shadow: 0 0 0 9px rgba(0,237,160,0); } 100% { box-shadow: 0 0 0 0 rgba(0,237,160,0); } }
-        .fk-hero { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
-        .fk-big { font-size: 72px; font-weight: 900; line-height: .9; letter-spacing: -.04em; min-width: .9em; background: linear-gradient(135deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .fk.sur .fk-big { animation: fkDob 1.6s ease-in-out infinite; }
-        @keyframes fkDob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-        .fk-ht { font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--h); }
-        .fk-ht small { display: block; font-size: 13.5px; font-weight: 500; color: var(--mut3); margin-top: 3px; }
-        .fk-end { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; margin: 4px 0 6px; background: linear-gradient(135deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .fk-endsub { color: var(--mut3); margin-bottom: 18px; font-size: 14px; }
-        .fk-seats { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
-        .fk-seat { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--mut2); opacity: .75; border: 1.5px dashed var(--line3); }
-        .fk-seat.f { opacity: 1; color: #fff; border: 1.5px solid transparent; background: linear-gradient(135deg, var(--g1), var(--g2)); box-shadow: 0 2px 10px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25); animation: fkBe .45s cubic-bezier(.2,.9,.3,1.3) backwards; animation-delay: calc(var(--i) * 28ms); }
-        @keyframes fkBe { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .fk-seat.next { opacity: 1; color: var(--h); border: 1.5px solid var(--g2); animation: fkFeny 1.8s ease-in-out infinite; }
-        @keyframes fkFeny { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,70,239,0); } 50% { box-shadow: 0 0 14px 2px rgba(217,70,239,.5); } }
-        .fk.sur .fk-seat:not(.f) { border-color: rgba(245,158,11,.6); }
-        .fk.sur .fk-seat.next { animation-name: fkFeny2; }
-        @keyframes fkFeny2 { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); } 50% { box-shadow: 0 0 14px 2px rgba(244,63,94,.6); } }
-        .fk.tele .fk-seat.f { position: relative; }
-        .fk.tele .fk-seat.f::after { content: ""; position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); background-size: 250% 100%; animation: fkCsill 3.2s linear infinite; animation-delay: calc(var(--i) * 70ms); }
-        @keyframes fkCsill { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-        .fk-bar { height: 7px; border-radius: 99px; background: var(--line2); overflow: hidden; margin: 14px 0 8px; }
-        .fk-bar b { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--g1), var(--g2)); width: var(--w); transition: width .7s cubic-bezier(.2,.8,.2,1); }
-        .fk-barl { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--mut3); }
-        .fk-barl strong { color: var(--h); }
-        .fk-offer { margin-top: 16px; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--h); }
-        .fk-cond { margin-top: 6px; font-size: 12.5px; color: var(--mut2); line-height: 1.5; }
-        .fk details { margin-top: 12px; border-top: 1px solid var(--line2); padding-top: 10px; }
-        .fk summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--acc); list-style: none; display: flex; align-items: center; gap: 6px; }
-        .fk summary::-webkit-details-marker { display: none; }
-        .fk summary::before { content: "+"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--acc); font-size: 12px; line-height: 1; }
-        .fk details[open] summary::before { content: "\2013"; }
-        .fk details p { margin-top: 8px; font-size: 12.5px; color: var(--mut2); line-height: 1.55; }
-        @media (max-width: 460px) { .fk-seats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .fk-big { font-size: 62px; } }
-        @media (prefers-reduced-motion: reduce) { .fk *, .fk *::after { animation: none !important; transition: none !important; } }
-        @media (max-width: 600px) {
-            .ref-box, .pub-card { padding: 18px 16px; }
-            .banner { padding: 14px; gap: 12px; }
-            .pv { font-size: 20px; }
-            .tiles.three .tv { font-size: 22px; }
-            .tiles.three .tk { padding-right: 0; }
-        }
-
-        .footer { text-align: center; padding: 22px 24px 26px; border-top: 1px solid var(--line); color: var(--foot); font-size: 12px; line-height: 1.8; }
-        .footer b { color: var(--foot-b); font-weight: 700; }
-        .footer a { color: var(--foot); }
-        .footer .sep { opacity: 0.55; }
-        .footer .nw { white-space: nowrap; }
-        .todo-act { flex-shrink: 0; }
-
-        @media (max-width: 820px) {
-            .layout { grid-template-columns: minmax(0, 1fr); }
-            .side { position: static; }
-            .flow { flex-direction: column; }
-            .flow-st + .flow-st { border-left: none; border-top: 1px solid var(--line); }
-            .fgrid { grid-template-columns: minmax(0, 1fr); }
-            .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (max-width: 600px) {
-            main { padding: 24px 16px 48px; }
-            .header { padding: 12px 16px; position: static; } /* telefonon a fejléc (2-3 sor) ne foglalja a képernyőt görgetés közben */
-            .grid4 { grid-template-columns: repeat(2, 1fr); }
-            h1 { font-size: 22px; }
-            .center-card { padding: 24px 18px; }
-            .kv-row { flex-direction: column; align-items: flex-start; gap: 6px; }
-            .kv-v { text-align: left; justify-content: flex-start; }
-            .opt { flex-wrap: wrap; }
-            .opt-main { flex: 1 1 calc(100% - 40px); }
-            .badges { flex: 1 0 100%; justify-content: flex-start; padding-left: 28px; }
-            .nav-inner { padding: 0; }
-            .tab { padding: 14px 12px; font-size: 13.5px; }
-            .header-right { display: contents; }
-            .logo-area { order: 1; }
-            .tools { order: 2; gap: 6px; }
-            .who { order: 3; width: 100%; }
-            .header-inner { gap: 10px; }
-            .logo-area { gap: 8px; }
-            .logo-icon { width: 34px; height: 34px; font-size: 17px; border-radius: 9px; }
-            .logo-text { font-size: 19px; }
-            .biz { font-size: 10px; letter-spacing: 1.2px; padding: 2px 7px; }
-            .lang-btn { padding: 6px 8px; font-size: 12px; }
-            .theme-btn { width: 36px; height: 36px; }
-            .who .who-name { flex: 1; max-width: none; }
-            .card { padding: 2px 16px; }
-            .lrow { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .lrow-left { width: 100%; }
-            .lrow-side { justify-content: flex-start; }
-            .tiles { gap: 10px; }
-            .tile { padding: 14px 14px 12px; }
-            .tv { font-size: 26px; }
-            .tv.sm { font-size: 20px; }
-            .worker-card { padding: 30px 20px; }
-        }
-    </style>
+    <link rel="preload" href="../assets/font/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/business.css">
 </head>
 <body>
 
-<header class="header">
-    <div class="header-inner">
-        <a class="logo-area" href="https://getvjob.app">
-            <div class="logo-icon">V</div>
-            <span class="logo-text">VJob</span>
-            <span class="biz">BUSINESS</span>
-        </a>
-        <div class="header-right">
-            <div class="who acc" id="who" hidden>
-                <span id="who-av"></span>
-                <span class="who-name" id="who-name"></span>
-                <button class="link-btn" id="logout-btn" type="button"></button>
+<a class="ugro" id="ugro" href="#app"></a>
+
+<header class="fej sotet" id="fej">
+    <div class="fej-in tart">
+        <a class="marka" href="../" aria-label="VJob Business"><img src="../assets/img/v-jel.webp" width="192" height="158" alt=""><span class="marka-job">Job</span><span class="marka-b">Business</span></a>
+        <nav class="fej-nav" id="nav"></nav>
+        <div class="fej-jobb">
+            <select class="nyelv" id="nyelv" aria-label="Nyelv / Language / Sprache"><option value="hu">HU</option><option value="en">EN</option><option value="de">DE</option></select>
+            <button class="ikongomb tema" id="theme-btn" type="button"><svg class="ik i-nap" aria-hidden="true"><use href="../assets/ikonok.svg#nap"></use></svg><svg class="ik i-hold" aria-hidden="true"><use href="../assets/ikonok.svg#hold"></use></svg><span class="sr" id="tema-sz"></span></button>
+            <a class="szgomb feher segits" id="segits" href="mailto:info@getvjob.app"></a>
+            <div class="fiok" id="fiok" hidden>
+                <button class="fiok-gomb" id="fiok-gomb" type="button" aria-expanded="false" aria-controls="fiok-menu"><span id="who-av"></span><span class="fiok-nev" id="who-name"></span><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg#le"></use></svg></button>
+                <div class="fiok-menu" id="fiok-menu" hidden><p id="who-mail"></p><button id="logout-btn" type="button"><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg#ki"></use></svg><span id="logout-sz"></span></button></div>
             </div>
-            <div class="tools">
-            <button class="theme-btn" id="theme-btn" type="button">
-                <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-            </button>
-            <div class="lang-switcher">
-                <button class="lang-btn" type="button" data-lang="hu">HU</button>
-                <button class="lang-btn" type="button" data-lang="en">EN</button>
-                <button class="lang-btn" type="button" data-lang="de">DE</button>
-            </div>
-            </div>
+            <button class="ikongomb" id="menu-gomb" type="button" aria-expanded="false" aria-controls="nav"><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg#menu"></use></svg><span class="sr" id="menu-sz"></span></button>
         </div>
     </div>
 </header>
 
-<nav class="nav" id="nav" hidden></nav>
+<main id="app" tabindex="-1"></main>
+<p class="sr" id="hir" role="status"></p>
+<noscript><p class="tart" style="padding-block:40px">Az oldal használatához engedélyezze a JavaScriptet. · Please enable JavaScript to use this page. · Bitte aktivieren Sie JavaScript.</p></noscript>
 
-<main id="app" aria-live="polite"></main>
-<noscript><p class="center-text" style="padding:40px 24px">Az oldal használatához engedélyezze a JavaScriptet. · Please enable JavaScript to use this page.</p></noscript>
-
-<footer class="footer" id="footer"></footer>
+<footer class="lab sotet" id="footer"></footer>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
@@ -702,19 +79,19 @@
             loading: "Betöltés…",
             logout: "Kijelentkezés",
             refresh: "Frissítés",
-            loginTitle: "Bejelentkezés",
-            loginSub: "A VJob Business a hirdető cégek fiókja. Jelentkezzen be ugyanazzal a fiókkal, amellyel a VJob alkalmazást használja. Itt vásárolhat hirdetési csomagot, és követheti a hirdetéseit és a fizetéseit.",
+            loginTitle: "Céges belépés",
+            loginSub: "Használja ugyanazt a céges fiókot, amellyel a VJob appba is belép.",
             email: "E-mail cím",
             password: "Jelszó",
-            loginBtn: "Bejelentkezés",
-            loggingIn: "Bejelentkezés…",
+            loginBtn: "Belépés",
+            loggingIn: "Belépés…",
             forgot: "Elfelejtett jelszó?",
             forgotTitle: "Jelszó-visszaállítás",
             forgotSub: "Az e-mail címére elküldjük a jelszó-visszaállítás hivatkozását.",
             sendReset: "Hivatkozás küldése",
             sending: "Küldés…",
             resetSent: "Ha ehhez az e-mail címhez tartozik fiók, elküldtük a jelszó-visszaállító levelet.",
-            backToLogin: "Vissza a bejelentkezéshez",
+            backToLogin: "Vissza a belépéshez",
             errFill: "Kérjük, adja meg az e-mail címét és a jelszavát.",
             errCreds: "Hibás e-mail cím vagy jelszó.",
             errTooMany: "Túl sok próbálkozás. Kérjük, próbálja újra később.",
@@ -752,12 +129,10 @@
             reqBtn: "Fizetési adatok kérése",
             reqBusy: "Fizetési adatok kérése…",
             extendNote: (n) => `A hirdetés hátralévő ${n} napja hozzáadódik az új csomag idejéhez.`,
-            hlCapNote: "A csomaggal együtt vásárolt kiemelés legfeljebb a hirdetés lejáratáig tart.",
             fine: "Az „Összesen” a fizetendő összeg. A befizetés beérkezése után a hirdetés automatikusan aktiválódik. Aktiválás után a csomag nem téríthető vissza.",
             missingTitle: "Hiányzó számlázási adatok",
             missingText: (list) => `A díjbekérő kiállításához a következő adatok szükségesek: ${list}. Kérjük, egészítse ki őket az alkalmazásban a cégprofilnál, majd frissítse ezt az oldalt.`,
             fields: { companyName: "cégnév", taxId: "adószám", szamlazasiIranyitoszam: "számlázási irányítószám", szamlazasiVaros: "számlázási város", szamlazasiCim: "számlázási cím", contactEmail: "kapcsolattartó e-mail cím" },
-            bankTitle: "Utalja át az összeget",
             waiting: (n) => `Fizetésre vár · ${n} nap van hátra`,
             amount: "Összeg",
             alreadyPaid: "Már befizetve",
@@ -789,7 +164,6 @@
             tabOv: "Áttekintés",
             themeToLight: "Világos mód",
             themeToDark: "Sötét mód",
-            ovTitle: (n) => (n ? `Üdvözöljük, ${n}!` : "Üdvözöljük!"),
             ovSub: "A hirdetései és fizetései egy helyen.",
             tileActive: "Aktív hirdetés",
             tileActiveSub: (n) => `${n} hirdetésből`,
@@ -801,7 +175,6 @@
             tileAll: "Összes fizetés",
             tileAllSub: (n) => `ebből ${n} teljesítve`,
             tileAllNone: "Még nincs fizetés",
-            todoTitle: "Teendők",
             todoNoneTitle: "Minden rendben",
             todoNoneText: "Jelenleg nincs teendője.",
             todoBilling: "Hiányzó számlázási adatok",
@@ -811,9 +184,7 @@
             todoReappear: "Hosszabbítás után ismét megjelenik a munkakeresők között.",
             todoInactive: (cim) => `A „${cim}” hirdetés még nem aktív`,
             todoInactiveMeta: "Csomag vásárlása után jelenik meg a munkakeresők között.",
-            todoPaused: (cim) => `A „${cim}” hirdetés szüneteltetve van`,
             todoPausedMeta: (d) => `Az alkalmazásban újra bekapcsolhatja. Lejárat: ${d}`,
-            todoTransfer: (cim) => `Átutalás vár: ${cim}`,
             btnCompany: "Cégadatok",
             backOvTab: "Vissza az áttekintéshez",
             tabBuy: "Csomagvásárlás",
@@ -827,7 +198,6 @@
             pdfTooMany: "Rövid idő alatt túl sok letöltést kért. Kérjük, próbálja újra később.",
             tabPay: "Fizetések",
             tabCo: "Cégadatok",
-            openBadge: (n) => `${n} nyitott`,
             flow1T: "Csomag kiválasztása",
             flow1D: "Válassza ki a hirdetést és a hirdetési csomagot.",
             flow2T: "Banki átutalás",
@@ -859,7 +229,7 @@
             payNote: "Az átutalási adatok (összeg, számlaszám, közlemény) a nyitott fizetésnél bármikor megtekinthetők. A fizetési határidő 10 nap.",
             coTitle: "Cégadatok",
             coSub: "Ezek az adatok szerepelnek a díjbekérőn és a számlán. Kérjük, ellenőrizze őket vásárlás előtt.",
-            coAllOk: "✓ Minden szükséges adat megvan",
+            coAllOk: "Minden szükséges adat megvan",
             coSomeMissing: (n) => `Hiányzó adatok: ${n}`,
             coContact: (e) => `Kapcsolattartó: ${e}`,
             coName: "Cégnév",
@@ -881,7 +251,6 @@
             footerSeat: "Székhely: 3571 Alsózsolca, Dózsa György út 56.",
             footerReg: "Cégjegyzékszám: 05-09-021231",
             footerTax: "Adószám: 23149278-2-05",
-            footerContact: "Kapcsolat:",
             terms: "Általános szerződési feltételek",
             privacy: "Adatkezelési tájékoztató",
             packages: "Csomagok és árak",
@@ -896,7 +265,7 @@
             netSuffix: "nettó",
             listPrice: (net) => (net ? "Listaár (nettó)" : "Listaár (bruttó)"),
             euNote: "Másik uniós tagállami cégként a csomag nettó ára ugyanannyi, mint a magyar cégeké. Az ÁFÁ-t a fordított adózás szabályai szerint Ön számolja el.",
-            previewWait: "Az összeg számítása…",
+            previewWait: "Számítás…",
             previewFail: "Az összeg részletezése most nem tölthető be. A fizetendő összeget a díjbekérő tartalmazza; kedvezmény nélkül indul a fizetés.",
             previewRetry: "Újrapróbálás",
             discCoupon: "Meghívási kupon",
@@ -955,15 +324,10 @@
             pubCompanies: "Cég",
             pubWorkers: "Munkavállaló",
             pubAds: "Aktív hirdetés",
-            fkBadge: "Alapító program",
-            fkLive: "Élő adat",
-            fkClosedTag: "Lezárult",
-            fkLiveTip: "A számláló a szerver tényleges foglalási nyilvántartását mutatja",
             fkFree: "szabad hely",
             fkOf: (o) => `a ${o} alapító helyből`,
             fkLast: (n) => `Már csak ${n} hely!`,
             fkTakenWord: "lefoglalva",
-            fkLeft: (n) => `még ${n} szabad`,
             fkOffer: (o, nap) => `Az első ${o} cég az első hirdetését ${nap} napig ingyen használhatja.`,
             fkCond: "Feltételek: érvényes adószám és számlázási adatok, adószámonként egy alkalom (ÁSZF 10/A pont).",
             fkHow: "Hogyan számoljuk?",
@@ -1032,15 +396,56 @@
             refClosedText: "A meghívási program jelenleg nem elérhető, ezért ez a kód nem használható. A VJobra ettől még a megszokott módon regisztrálhat.",
             refTitle: "Meghívót kapott a VJobra",
             refText: "Egy cég meghívta Önt. A céges regisztráció a VJob alkalmazásban történik: a fiók létrehozásakor adja meg ezt a kódot a „Meghívó kód (nem kötelező)” mezőben.",
-            refLogin: "Ha már van fiókja, jelentkezzen be lent."
+            refLogin: "Ha már van fiókja, jelentkezzen be lent.",
+            // ── Az új felület szövegei ──
+            skip: "Ugrás a tartalomhoz",
+            menu: "Menü",
+            help: "Segítség",
+            navCompanies: "Cégeknek",
+            openWord: "nyitott fizetés",
+            pwShow: "Jelszó megjelenítése",
+            pwHide: "Jelszó elrejtése",
+            noAcc1: "Nincs még céges fiókja?",
+            noAcc2: "A VJob alkalmazásban tud regisztrálni. Az alkalmazás hamarosan letölthető a Google Playről.",
+            both1: "Kétoldalú",
+            both2: "érdeklődés",
+            both3: "Ön is kezdeményezhet. A jelölt is dönthet.",
+            both4: "Ha mindketten nyitottak a beszélgetésre, az appban üzenhetnek egymásnak.",
+            appCap: "VJob alkalmazás, tesztfiók",
+            appAlt: "A VJob alkalmazás Hirdetések képernyője: a cég hirdetései, állapotuk és a hozzájuk tartozó számok",
+            loadErrorText: "Kérjük, ellenőrizze az internetkapcsolatot, és próbálja újra.",
+            todoTransferN: (n) => (n === 1 ? "Egy hirdetés még átutalásra vár." : `${n} hirdetés még átutalásra vár.`),
+            soonIn: (n) => (n <= 1 ? "24 órán belül lejár" : `${n} nap múlva lejár`),
+            details: "Részletek",
+            allAds: (n) => `Összes hirdetés (${n})`,
+            colAd: "Hirdetés",
+            colPlace: "Helyszín",
+            colStatus: "Állapot",
+            colAct: "Művelet",
+            chooseAd: "Válassza ki, melyik hirdetéshez vásárol.",
+            otherAd: "Másik hirdetés",
+            buyWhat: "Mit szeretne vásárolni?",
+            noHl: "Kiemelés nélkül",
+            hlNoFit: "tovább tartana, mint a hirdetés",
+            pHlTooLong: "A kiválasztott kiemelés tovább tartana, mint a hirdetés. Kérjük, válasszon rövidebb kiemelést vagy hosszabb csomagot, vagy előbb hosszabbítsa meg a hirdetést.",
+            listTotal: "Listaár összesen",
+            nextStep: "A következő lépésben megkapja az átutalási adatokat, itt és e-mailben is.",
+            toSum: "Összegzés megtekintése",
+            flowTitle: "Hogyan történik a vásárlás?",
+            amountDetails: "Az összeg részletezése",
+            nowTitle: "Mi történik most?",
+            now1: "Utaljon a saját bankjából.",
+            now2: "Az összeg beérkezése után aktiválunk.",
+            notPaidYet: "Ez az oldal és a másolás még nem fizetés: az átutalást a saját bankjában kell elindítania.",
+            copyFail: "Nem sikerült másolni. Jelölje ki, és másolja kézzel."
         },
         en: {
             pageTitle: "VJob Business – Company account",
             loading: "Loading…",
             logout: "Log out",
             refresh: "Refresh",
-            loginTitle: "Log in",
-            loginSub: "VJob Business is the account area for advertising companies. Log in with the same account you use in the VJob app. Here you can purchase advertising packages and keep track of your job ads and payments.",
+            loginTitle: "Company login",
+            loginSub: "Use the same company account you use to log in to the VJob app.",
             email: "Email address",
             password: "Password",
             loginBtn: "Log in",
@@ -1089,12 +494,10 @@
             reqBtn: "Get payment details",
             reqBusy: "Getting payment details…",
             extendNote: (n) => `The ad's remaining ${n} ${n === 1 ? "day is" : "days are"} added to the duration of the new package.`,
-            hlCapNote: "A highlight purchased together with a package lasts at most until the ad expires.",
             fine: "The total is the amount to be paid. The ad is activated automatically once the payment has arrived. Non-refundable after activation.",
             missingTitle: "Missing billing details",
             missingText: (list) => `The following details are needed to issue the proforma invoice: ${list}. Please complete them in the app, in the company profile, and then refresh this page.`,
             fields: { companyName: "company name", taxId: "tax number", szamlazasiIranyitoszam: "billing postal code", szamlazasiVaros: "billing city", szamlazasiCim: "billing address", contactEmail: "contact email address" },
-            bankTitle: "Transfer the amount",
             waiting: (n) => `Payment pending · ${n} ${n === 1 ? "day" : "days"} left`,
             amount: "Amount",
             alreadyPaid: "Already paid",
@@ -1126,7 +529,6 @@
             tabOv: "Overview",
             themeToLight: "Light mode",
             themeToDark: "Dark mode",
-            ovTitle: (n) => (n ? `Welcome, ${n}!` : "Welcome!"),
             ovSub: "Your job ads and payments in one place.",
             tileActive: "Active job ads",
             tileActiveSub: (n) => `of ${n} ${n === 1 ? "job ad" : "job ads"}`,
@@ -1138,7 +540,6 @@
             tileAll: "All payments",
             tileAllSub: (n) => `${n} completed`,
             tileAllNone: "No payments yet",
-            todoTitle: "To do",
             todoNoneTitle: "All good",
             todoNoneText: "There is nothing to do right now.",
             todoBilling: "Missing billing details",
@@ -1148,9 +549,7 @@
             todoReappear: "After extending it, it will appear to job seekers again.",
             todoInactive: (cim) => `Your job ad “${cim}” is not active yet`,
             todoInactiveMeta: "It appears to job seekers once you have purchased a package.",
-            todoPaused: (cim) => `Your job ad “${cim}” is paused`,
             todoPausedMeta: (d) => `You can turn it back on in the app. Expires: ${d}`,
-            todoTransfer: (cim) => `Transfer pending: ${cim}`,
             btnCompany: "Company details",
             backOvTab: "Back to the overview",
             tabBuy: "Buy a package",
@@ -1164,7 +563,6 @@
             pdfTooMany: "You have requested too many downloads in a short time. Please try again later.",
             tabPay: "Payments",
             tabCo: "Company details",
-            openBadge: (n) => `${n} open`,
             flow1T: "Choose a package",
             flow1D: "Choose the job ad and the advertising package.",
             flow2T: "Bank transfer",
@@ -1196,7 +594,7 @@
             payNote: "The transfer details (amount, account number, payment reference) can be viewed at any time for an open payment. The payment deadline is 10 days.",
             coTitle: "Company details",
             coSub: "These details appear on the proforma invoice and the invoice. Please check them before purchasing.",
-            coAllOk: "✓ All required details are present",
+            coAllOk: "All required details are complete",
             coSomeMissing: (n) => `Missing details: ${n}`,
             coContact: (e) => `Contact: ${e}`,
             coName: "Company name",
@@ -1218,7 +616,6 @@
             footerSeat: "Registered seat: 3571 Alsózsolca, Dózsa György út 56., Hungary",
             footerReg: "Company registration number: 05-09-021231",
             footerTax: "Tax number: 23149278-2-05",
-            footerContact: "Contact:",
             terms: "Terms and conditions",
             privacy: "Privacy policy",
             packages: "Packages and prices",
@@ -1233,7 +630,7 @@
             netSuffix: "net",
             listPrice: (net) => (net ? "List price (net)" : "List price (gross)"),
             euNote: "As a company from another EU member state, the net price of a package is the same as for Hungarian companies. VAT is accounted for by you under the reverse-charge rules.",
-            previewWait: "Calculating the amount…",
+            previewWait: "Calculating…",
             previewFail: "The price breakdown cannot be loaded right now. The amount payable is shown on the proforma invoice; the payment will start without a discount.",
             previewRetry: "Try again",
             discCoupon: "Referral coupon",
@@ -1292,15 +689,10 @@
             pubCompanies: "Companies",
             pubWorkers: "Job seekers",
             pubAds: "Active listings",
-            fkBadge: "Founder programme",
-            fkLive: "Live data",
-            fkClosedTag: "Closed",
-            fkLiveTip: "The counter shows the server's actual booking records",
             fkFree: "places left",
             fkOf: (o) => `of ${o} founder places`,
             fkLast: (n) => `Only ${n} left!`,
             fkTakenWord: "taken",
-            fkLeft: (n) => `${n} left`,
             fkOffer: (o, nap) => `The first ${o} companies can use their first ad free for ${nap} days.`,
             fkCond: "Conditions: a valid tax number and billing details, once per tax number (Terms, section 10/A).",
             fkHow: "How do we count?",
@@ -1369,19 +761,60 @@
             refClosedText: "The invitation programme is not available at the moment, so this code cannot be used. You can still register for VJob the usual way.",
             refTitle: "You have been invited to VJob",
             refText: "A company has invited you. Company registration is done in the VJob app: when creating your account, enter this code in the “Invite code (optional)” field.",
-            refLogin: "If you already have an account, log in below."
+            refLogin: "If you already have an account, log in below.",
+            // ── Az új felület szövegei ──
+            skip: "Skip to content",
+            menu: "Menu",
+            help: "Help",
+            navCompanies: "For companies",
+            openWord: "open payments",
+            pwShow: "Show password",
+            pwHide: "Hide password",
+            noAcc1: "No company account yet?",
+            noAcc2: "You can register in the VJob app. The app will soon be available on Google Play.",
+            both1: "Interest on",
+            both2: "both sides",
+            both3: "You can make the first move. Candidates decide, too.",
+            both4: "If both sides are open to talking, you can message each other in the app.",
+            appCap: "VJob app, test account",
+            appAlt: "The Job ads screen of the VJob app: the company's ads, their status and figures",
+            loadErrorText: "Please check your internet connection and try again.",
+            todoTransferN: (n) => (n === 1 ? "One ad is still waiting for a bank transfer." : `${n} ads are still waiting for a bank transfer.`),
+            soonIn: (n) => (n <= 1 ? "Expires within 24 hours" : `Expires in ${n} days`),
+            details: "Details",
+            allAds: (n) => `All ads (${n})`,
+            colAd: "Job ad",
+            colPlace: "Location",
+            colStatus: "Status",
+            colAct: "Action",
+            chooseAd: "Choose which ad you are buying for.",
+            otherAd: "Choose another ad",
+            buyWhat: "What would you like to buy?",
+            noHl: "No highlight",
+            hlNoFit: "would run longer than the ad",
+            pHlTooLong: "The selected highlight would run longer than the ad. Please choose a shorter highlight or a longer package, or extend the ad first.",
+            listTotal: "List price in total",
+            nextStep: "In the next step you get the transfer details, here and by email.",
+            toSum: "View summary",
+            flowTitle: "How does purchasing work?",
+            amountDetails: "Breakdown of the amount",
+            nowTitle: "What happens now?",
+            now1: "Make the transfer from your own bank.",
+            now2: "We activate once the amount has arrived.",
+            notPaidYet: "This page and copying the details are not a payment: you need to start the transfer at your own bank.",
+            copyFail: "Copying failed. Please select it and copy it manually."
         },
         de: {
             pageTitle: "VJob Business – Firmenkonto",
             loading: "Wird geladen…",
             logout: "Abmelden",
             refresh: "Aktualisieren",
-            loginTitle: "Anmelden",
-            loginSub: "VJob Business ist der Kontobereich für werbende Unternehmen. Melden Sie sich mit demselben Konto an, das Sie in der VJob-App verwenden. Hier können Sie Anzeigenpakete kaufen und Ihre Stellenanzeigen und Zahlungen im Blick behalten.",
+            loginTitle: "Firmen-Login",
+            loginSub: "Verwenden Sie dasselbe Firmenkonto, mit dem Sie sich auch in der VJob-App anmelden.",
             email: "E-Mail-Adresse",
             password: "Passwort",
             loginBtn: "Anmelden",
-            loggingIn: "Anmeldung läuft…",
+            loggingIn: "Anmeldung…",
             forgot: "Passwort vergessen?",
             forgotTitle: "Passwort zurücksetzen",
             forgotSub: "Wir senden den Link zum Zurücksetzen des Passworts an Ihre E-Mail-Adresse.",
@@ -1426,12 +859,10 @@
             reqBtn: "Zahlungsdaten anfordern",
             reqBusy: "Zahlungsdaten werden angefordert…",
             extendNote: (n) => `Die verbleibenden ${n} ${n === 1 ? "Tag" : "Tage"} der Anzeige werden zur Laufzeit des neuen Pakets addiert.`,
-            hlCapNote: "Eine zusammen mit einem Paket gekaufte Hervorhebung gilt höchstens bis zum Ablauf der Anzeige.",
             fine: "Die Gesamtsumme ist der zu zahlende Betrag. Nach Zahlungseingang wird die Anzeige automatisch aktiviert. Nach der Aktivierung nicht erstattungsfähig.",
             missingTitle: "Fehlende Rechnungsdaten",
             missingText: (list) => `Für die Ausstellung der Proforma-Rechnung werden folgende Angaben benötigt: ${list}. Bitte ergänzen Sie diese in der App im Unternehmensprofil und aktualisieren Sie dann diese Seite.`,
             fields: { companyName: "Firmenname", taxId: "Steuernummer", szamlazasiIranyitoszam: "Postleitzahl der Rechnungsadresse", szamlazasiVaros: "Ort der Rechnungsadresse", szamlazasiCim: "Rechnungsadresse", contactEmail: "Kontakt-E-Mail-Adresse" },
-            bankTitle: "Überweisen Sie den Betrag",
             waiting: (n) => `Zahlung ausstehend · noch ${n} ${n === 1 ? "Tag" : "Tage"}`,
             amount: "Betrag",
             alreadyPaid: "Bereits bezahlt",
@@ -1463,7 +894,6 @@
             tabOv: "Übersicht",
             themeToLight: "Heller Modus",
             themeToDark: "Dunkler Modus",
-            ovTitle: (n) => (n ? `Willkommen, ${n}!` : "Willkommen!"),
             ovSub: "Ihre Stellenanzeigen und Zahlungen an einem Ort.",
             tileActive: "Aktive Anzeigen",
             tileActiveSub: (n) => `von ${n} ${n === 1 ? "Anzeige" : "Anzeigen"}`,
@@ -1475,7 +905,6 @@
             tileAll: "Alle Zahlungen",
             tileAllSub: (n) => `davon ${n} abgeschlossen`,
             tileAllNone: "Noch keine Zahlungen",
-            todoTitle: "Aufgaben",
             todoNoneTitle: "Alles in Ordnung",
             todoNoneText: "Aktuell gibt es nichts zu erledigen.",
             todoBilling: "Fehlende Rechnungsdaten",
@@ -1485,9 +914,7 @@
             todoReappear: "Nach der Verlängerung erscheint sie wieder für Arbeitsuchende.",
             todoInactive: (cim) => `Ihre Anzeige „${cim}“ ist noch nicht aktiv`,
             todoInactiveMeta: "Sie erscheint für Arbeitsuchende, sobald Sie ein Paket gekauft haben.",
-            todoPaused: (cim) => `Ihre Anzeige „${cim}“ ist pausiert`,
             todoPausedMeta: (d) => `In der App können Sie sie wieder einschalten. Läuft ab: ${d}`,
-            todoTransfer: (cim) => `Überweisung ausstehend: ${cim}`,
             btnCompany: "Firmendaten",
             backOvTab: "Zurück zur Übersicht",
             tabBuy: "Paket kaufen",
@@ -1501,7 +928,6 @@
             pdfTooMany: "Sie haben in kurzer Zeit zu viele Downloads angefordert. Bitte versuchen Sie es später erneut.",
             tabPay: "Zahlungen",
             tabCo: "Firmendaten",
-            openBadge: (n) => `${n} offen`,
             flow1T: "Paket auswählen",
             flow1D: "Wählen Sie die Stellenanzeige und das Anzeigenpaket.",
             flow2T: "Banküberweisung",
@@ -1533,7 +959,7 @@
             payNote: "Die Überweisungsdaten (Betrag, Kontonummer, Verwendungszweck) können Sie bei einer offenen Zahlung jederzeit einsehen. Die Zahlungsfrist beträgt 10 Tage.",
             coTitle: "Firmendaten",
             coSub: "Diese Angaben stehen auf der Proforma-Rechnung und der Rechnung. Bitte prüfen Sie sie vor dem Kauf.",
-            coAllOk: "✓ Alle erforderlichen Angaben sind vorhanden",
+            coAllOk: "Alle erforderlichen Angaben sind vorhanden",
             coSomeMissing: (n) => `Fehlende Angaben: ${n}`,
             coContact: (e) => `Kontakt: ${e}`,
             coName: "Firmenname",
@@ -1555,7 +981,6 @@
             footerSeat: "Sitz: 3571 Alsózsolca, Dózsa György út 56., Ungarn",
             footerReg: "Handelsregisternummer: 05-09-021231",
             footerTax: "Steuernummer: 23149278-2-05",
-            footerContact: "Kontakt:",
             terms: "Allgemeine Geschäftsbedingungen",
             privacy: "Datenschutzerklärung",
             packages: "Pakete und Preise",
@@ -1570,7 +995,7 @@
             netSuffix: "netto",
             listPrice: (net) => (net ? "Listenpreis (netto)" : "Listenpreis (brutto)"),
             euNote: "Als Unternehmen aus einem anderen EU-Mitgliedstaat zahlen Sie für ein Paket denselben Nettopreis wie ungarische Unternehmen. Die Mehrwertsteuer rechnen Sie nach den Regeln des Reverse-Charge-Verfahrens selbst ab.",
-            previewWait: "Betrag wird berechnet…",
+            previewWait: "Wird berechnet…",
             previewFail: "Die Aufschlüsselung des Betrags kann derzeit nicht geladen werden. Der zu zahlende Betrag steht auf der Proforma-Rechnung; die Zahlung wird ohne Rabatt gestartet.",
             previewRetry: "Erneut versuchen",
             discCoupon: "Einladungs-Gutschein",
@@ -1629,15 +1054,10 @@
             pubCompanies: "Unternehmen",
             pubWorkers: "Arbeitnehmer",
             pubAds: "Aktive Anzeigen",
-            fkBadge: "Gründerprogramm",
-            fkLive: "Live-Daten",
-            fkClosedTag: "Beendet",
-            fkLiveTip: "Der Zähler zeigt die tatsächlichen Buchungen auf dem Server",
             fkFree: "freie Plätze",
             fkOf: (o) => `von ${o} Gründerplätzen`,
             fkLast: (n) => (n === 1 ? "Nur noch 1 Platz!" : `Nur noch ${n} Plätze!`),
             fkTakenWord: "vergeben",
-            fkLeft: (n) => `noch ${n} frei`,
             fkOffer: (o, nap) => `Die ersten ${o} Unternehmen können ihre erste Anzeige ${nap} Tage kostenlos nutzen.`,
             fkCond: "Bedingungen: gültige Steuernummer und Rechnungsdaten, einmal pro Steuernummer (AGB, Punkt 10/A).",
             fkHow: "Wie zählen wir?",
@@ -1706,7 +1126,48 @@
             refClosedText: "Das Einladungsprogramm ist derzeit nicht verfügbar, daher kann dieser Code nicht verwendet werden. Sie können sich trotzdem wie gewohnt bei VJob registrieren.",
             refTitle: "Sie wurden zu VJob eingeladen",
             refText: "Ein Unternehmen hat Sie eingeladen. Die Registrierung als Unternehmen erfolgt in der VJob-App: Geben Sie diesen Code beim Erstellen Ihres Kontos im Feld „Einladungscode (optional)“ ein.",
-            refLogin: "Wenn Sie bereits ein Konto haben, melden Sie sich unten an."
+            refLogin: "Wenn Sie bereits ein Konto haben, melden Sie sich unten an.",
+            // ── Az új felület szövegei ──
+            skip: "Zum Inhalt springen",
+            menu: "Menü",
+            help: "Hilfe",
+            navCompanies: "Für Unternehmen",
+            openWord: "offene Zahlungen",
+            pwShow: "Passwort anzeigen",
+            pwHide: "Passwort verbergen",
+            noAcc1: "Noch kein Firmenkonto?",
+            noAcc2: "Registrieren können Sie sich in der VJob-App. Die App ist bald bei Google Play erhältlich.",
+            both1: "Interesse auf",
+            both2: "beiden Seiten",
+            both3: "Sie können den ersten Schritt machen. Die Kandidaten entscheiden mit.",
+            both4: "Sind beide Seiten gesprächsbereit, können Sie sich in der App schreiben.",
+            appCap: "VJob-App, Testkonto (englische Ansicht)",
+            appAlt: "Der Bildschirm „Job ads“ der VJob-App: Anzeigen des Unternehmens, Status und Zahlen",
+            loadErrorText: "Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+            todoTransferN: (n) => (n === 1 ? "Für eine Anzeige steht die Überweisung noch aus." : `Für ${n} Anzeigen steht die Überweisung noch aus.`),
+            soonIn: (n) => (n <= 1 ? "Läuft in 24 Stunden ab" : `Läuft in ${n} Tagen ab`),
+            details: "Details",
+            allAds: (n) => `Alle Anzeigen (${n})`,
+            colAd: "Anzeige",
+            colPlace: "Ort",
+            colStatus: "Status",
+            colAct: "Aktion",
+            chooseAd: "Wählen Sie, für welche Anzeige Sie kaufen.",
+            otherAd: "Andere Anzeige",
+            buyWhat: "Was möchten Sie kaufen?",
+            noHl: "Ohne Hervorhebung",
+            hlNoFit: "würde länger laufen als die Anzeige",
+            pHlTooLong: "Die gewählte Hervorhebung würde länger laufen als die Anzeige. Bitte wählen Sie eine kürzere Hervorhebung oder ein längeres Paket, oder verlängern Sie zuerst die Anzeige.",
+            listTotal: "Listenpreis gesamt",
+            nextStep: "Im nächsten Schritt erhalten Sie die Überweisungsdaten, hier und per E-Mail.",
+            toSum: "Zur Zusammenfassung",
+            flowTitle: "Wie läuft der Kauf ab?",
+            amountDetails: "Aufschlüsselung des Betrags",
+            nowTitle: "Wie geht es jetzt weiter?",
+            now1: "Überweisen Sie über Ihre eigene Bank.",
+            now2: "Nach Zahlungseingang aktivieren wir.",
+            notPaidYet: "Diese Seite und das Kopieren sind noch keine Zahlung: Die Überweisung starten Sie bei Ihrer eigenen Bank.",
+            copyFail: "Kopieren fehlgeschlagen. Bitte markieren und manuell kopieren."
         }
     };
 
@@ -1752,6 +1213,9 @@
         founderErr: null,
         invTip: false,        // a kuponmérő „Mit jelent a maximum?” magyarázata nyitva van-e
         refKod: refKodBeolvas(),
+        adLista: null,        // a vásárlásnál nyitva van-e a hirdetések listája (null: több hirdetésnél igen, amíg nem választott)
+        hlNyitva: false,      // a vásárlásnál nyitva van-e a kiemelések listája
+        hasznalta: false,     // történt-e már kattintás vagy billentyűleütés (addig nem visszük el a fókuszt)
         eloValasztottHirdetes: new URLSearchParams(location.search).get("hirdetes")
     };
     // Az e-mailben kapott hivatkozás (?hirdetes=…) egyből a vásárláshoz visz.
@@ -1776,7 +1240,8 @@
         }
         for (const kid of kids.flat()) {
             if (kid === null || kid === undefined || kid === false) continue;
-            e.append(typeof kid === "object" ? kid : document.createTextNode(String(kid)));
+            // Az „e-mail” szó ne törjön ketté a kötőjelnél (U+2060: láthatatlan, a törést tiltó jel).
+            e.append(typeof kid === "object" ? kid : document.createTextNode(String(kid).replace(/\b(e-)(mail)/gi, "$1\u2060$2")));
         }
         return e;
     }
@@ -1797,12 +1262,12 @@
     }
 
     function dateText(ms) {
-        return new Date(ms).toLocaleDateString(LOCALE[S.lang], { year: "numeric", month: "long", day: "numeric" });
+        return new Date(ms).toLocaleDateString(LOCALE[S.lang], { year: "numeric", month: "long", day: "numeric" }).replace(/ /g, "\u00a0"); // nem törik szét a sor végén
     }
 
     /** A meghívási időszak napjai budapesti naptár szerint (a határnapot nem csúsztatja el a böngésző időzónája). */
     function dateTextBp(ms) {
-        return new Date(ms).toLocaleDateString(LOCALE[S.lang], { year: "numeric", month: "long", day: "numeric", timeZone: "Europe/Budapest" });
+        return new Date(ms).toLocaleDateString(LOCALE[S.lang], { year: "numeric", month: "long", day: "numeric", timeZone: "Europe/Budapest" }).replace(/ /g, "\u00a0"); // nem törik szét a sor végén
     }
 
     function daysUntil(ms) {
@@ -1836,6 +1301,7 @@
             const kert = S.eloValasztottHirdetes && d.hirdetesek.find((x) => x.id === S.eloValasztottHirdetes);
             const fizetesreSzorulo = d.hirdetesek.find((x) => !(x.aktiv && x.lejaratMs > Date.now()));
             S.adId = (kert || fizetesreSzorulo || d.hirdetesek[0]).id;
+            if (kert) S.adLista = false;
             S.eloValasztottHirdetes = null;
         }
         const info = adInfo(ad());
@@ -1848,7 +1314,7 @@
         if (S.mode === "kiemeles" && !S.hl) S.hl = (d.arak.kiemelesek[0] || {}).kod || "";
     }
 
-    const TABS = ["ov", "buy", "ads", "pay", "inv", "co"];
+    const TABS = ["ov", "ads", "buy", "pay", "inv", "co"];
     const TAB_LABEL = { ov: "tabOv", buy: "tabBuy", ads: "tabAds", pay: "tabPay", inv: "tabInv", co: "tabCo" };
     const SOON_DAYS = 3; // ennyi napon belül lejáró hirdetést "hamarosan lejár"-nak jelzünk
 
@@ -1908,6 +1374,8 @@
         S.adId = hirdetes.id;
         S.mode = mod;
         S.hl = "";
+        S.adLista = false;
+        S.hlNyitva = false;
         setMsg(null);
         ensureSelection();
         S.tab = "buy";
@@ -1926,6 +1394,7 @@
             BILLING_DETAILS_MISSING: L.pBilling,
             COMPANY_NOT_VERIFIED: L.pNotVerified,
             HIGHLIGHT_NEEDS_ACTIVE_AD: L.pNeedsActive,
+            HIGHLIGHT_LONGER_THAN_AD: L.pHlTooLong,
             AD_REMOVED: L.pAdRemoved,
             PAYMENT_ALREADY_OPEN: L.pAlreadyOpen,
             TOO_MANY_OPEN_PAYMENTS: L.pTooMany,
@@ -2077,16 +1546,16 @@
         if (!al || !founderEligibleAd(x)) return null;
         const b = pb();
         const megerosit = S.founderConfirm === x.id;
-        return h("div", { class: "founder" },
-            h("div", { class: "sec" }, L.founderLeft(al.szabad, al.osszes)),
-            h("h3", null, L.founderTitle(b.ingyenesNap)),
+        return h("section", { class: "alapito egy" }, h("div", null,
+            h("h2", null, L.founderTitle(b.ingyenesNap)),
+            h("p", null, h("strong", null, L.founderLeft(al.szabad, al.osszes))),
             h("p", null, megerosit ? L.founderConfirm(b.ingyenesNap) : L.founderText(b.ingyenesNap)),
-            S.founderErr ? h("div", { class: "error-box", role: "alert" }, S.founderErr) : null,
+            S.founderErr ? uzenet("hiba", S.founderErr) : null,
             megerosit
-                ? h("div", { class: "founder-actions" },
-                    h("button", { class: "btn", type: "button", disabled: S.founderBusy, onclick: () => activateFounder(x) }, S.founderBusy ? L.founderBusy : L.founderConfirmBtn),
-                    h("button", { class: "btn secondary", type: "button", disabled: S.founderBusy, onclick: () => { S.founderConfirm = null; render(); } }, L.founderCancel))
-                : h("button", { class: "btn", type: "button", onclick: () => { S.founderErr = null; S.founderConfirm = x.id; render(); } }, L.founderBtn));
+                ? h("div", { class: "gombok" },
+                    h("button", { class: "gomb", type: "button", "data-f": "alapito", disabled: S.founderBusy, onclick: () => activateFounder(x) }, S.founderBusy ? L.founderBusy : L.founderConfirmBtn),
+                    h("button", { class: "gomb vonalas", type: "button", disabled: S.founderBusy, onclick: () => { S.founderConfirm = null; render(); } }, L.founderCancel))
+                : h("button", { class: "gomb", type: "button", "data-f": "alapito", onclick: () => { S.founderErr = null; S.founderConfirm = x.id; render(); } }, L.founderBtn, ik("nyil", "i-nyil"))));
     }
 
     async function activateFounder(x) {
@@ -2110,7 +1579,8 @@
     }
 
     // ── Áttekintés: visszaszámláló sávok ──
-    function programBanners() {
+    /** alapitoNelkul: az alapító ajánlat ilyenkor már a kiemelt teendő, nem ismételjük meg. */
+    function programBanners(alapitoNelkul) {
         const L = t();
         const pr = S.prog;
         if (!pr || pr.munkavallalo) return null;
@@ -2118,7 +1588,7 @@
         const b = pb();
         const d = S.data;
         const lista = [];
-        const gomb = (felirat, fn, elsodleges) => h("button", { class: "mbtn" + (elsodleges ? " primary" : ""), type: "button", onclick: fn }, felirat);
+        const gomb = (felirat, fn) => szGomb(felirat, fn);
         const sav = mkBar;
         const banner = mkBanner;
 
@@ -2128,17 +1598,17 @@
             if (sm.allapot === "regisztralt" && sm.hataridoMs > now) {
                 const nap = daysUntil(sm.hataridoMs);
                 if (sm.rendelve === true) {
-                    lista.push(banner("ok", "✓", L.guestOrderedTitle(b), L.guestOrderedMeta(b), null, [gomb(L[TAB_LABEL.pay], () => goTab("pay"), true)]));
+                    lista.push(banner("ok", "pipa", L.guestOrderedTitle(b), L.guestOrderedMeta(b), null, [gomb(L[TAB_LABEL.pay], () => goTab("pay"))]));
                 } else {
                     const surgos = nap <= 3;
-                    lista.push(banner(surgos ? "warn" : "ok", "%",
+                    lista.push(banner(surgos ? "warn" : "ok", "kupon",
                         surgos ? L.guestWarnTitle(nap) : L.guestTitle(nap, b),
                         surgos ? L.guestWarnMeta(dateText(sm.hataridoMs)) : L.guestMeta(dateText(sm.hataridoMs), b),
                         sav((sm.hataridoMs - now) / (b.meghivottRendelesNap * DAY)),
-                        [gomb(L.btnShop, () => goTab("buy"), true)]));
+                        [gomb(L.btnShop, () => goTab("buy"))]));
                 }
             } else if (sm.allapot === "lejart" && now <= sm.hataridoMs + 7 * DAY) {
-                lista.push(banner("pro", "ⓘ", L.guestExpTitle, L.guestExpMeta(b)));
+                lista.push(banner("", "info", L.guestExpTitle, L.guestExpMeta(b)));
             }
         }
 
@@ -2146,7 +1616,7 @@
         const szabadIdoBanner = !!al && al.aktivalva === true && al.ingyenesVegeMs > now;
         if (szabadIdoBanner) {
             const nap = daysUntil(al.ingyenesVegeMs);
-            lista.push(banner("ok", "★", L.bnFreeTitle(nap),
+            lista.push(banner("ok", "ajandek", L.bnFreeTitle(nap),
                 L.bnFreeMeta(dateText(al.ingyenesVegeMs)),
                 sav((al.ingyenesVegeMs - now) / (b.ingyenesNap * DAY)),
                 [gomb(L.btnShop, () => goTab("buy"))]));
@@ -2159,44 +1629,41 @@
             const elso = kuponok[0];
             const nap = daysUntil(elso.lejarMs);
             const surgos = nap <= 14;
-            lista.push(banner(surgos ? "warn" : "pro", "%", L.bnCouponTitle(kuponok.length, elso.szazalek),
+            lista.push(banner(surgos ? "warn" : "", "kupon", L.bnCouponTitle(kuponok.length, elso.szazalek),
                 L.bnCouponMeta(dateText(elso.lejarMs), nap) + (surgos && nyitottMenu ? ` ${L.bnCouponSoon(b.kuponDb)}` : ""),
                 sav((elso.lejarMs - now) / (b.kuponNap * DAY)),
-                [gomb(L.btnShop, () => goTab("buy"), true)].concat(nyitottMenu ? [gomb(L.btnInvite, () => goTab("inv"))] : [])));
+                [gomb(L.btnShop, () => goTab("buy"))].concat(nyitottMenu ? [gomb(L.btnInvite, () => goTab("inv"))] : [])));
         }
 
-        if (al && al.jogosult === true && al.aktivalva !== true) {
+        if (al && al.jogosult === true && al.aktivalva !== true && !alapitoNelkul) {
             const elsoHirdetes = d.hirdetesek.find((x) => founderEligibleAd(x));
-            lista.push(banner("ok", "★", L.bnFounderTitle(b.ingyenesNap),
+            lista.push(banner("ok", "ajandek", L.bnFounderTitle(b.ingyenesNap),
                 `${L.founderLeft(al.szabad, al.osszes)}. ${elsoHirdetes ? L.bnFounderTextAd : L.bnFounderTextNoAd}`, null,
-                elsoHirdetes ? [gomb(L.btnActivateFree, () => goBuy(elsoHirdetes, "csomag"), true)] : null));
+                elsoHirdetes ? [gomb(L.btnActivateFree, () => goBuy(elsoHirdetes, "csomag"))] : null));
         }
 
         // A közös meghívási időszak utolsó napjai: visszaszámláló (mindenkinél ugyanaz a záró nap).
         const vegeNap = nyitottMenu && mg.vegeMs > now ? daysUntil(mg.vegeMs) : 0;
         const vegeKozel = vegeNap > 0 && vegeNap <= b.meghivasFigyelmeztetesNap && mg.kuponSzabad > 0;
         if (vegeKozel) {
-            lista.push(banner("warn", "⏳", L.invEndTitle(vegeNap), L.invEndText(dateTextBp(mg.vegeMs)),
+            lista.push(banner("warn", "ora", L.invEndTitle(vegeNap), L.invEndText(dateTextBp(mg.vegeMs)),
                 sav((mg.vegeMs - now) / (b.meghivasFigyelmeztetesNap * DAY)),
-                [gomb(L.btnInvite, () => goTab("inv"), true)]));
+                [gomb(L.btnInvite, () => goTab("inv"))]));
         } else if (!kuponok.length && nyitottMenu && pr.meghivo && mg.kuponSzabad > 0) {
-            lista.push(banner("pro", "✉", L.bnInviteTitle, L.bnInviteText(b.kuponDb, b.kuponSzazalek), null, [gomb(L.btnInvite, () => goTab("inv"))]));
+            lista.push(banner("", "ajandek", L.bnInviteTitle, L.bnInviteText(b.kuponDb, b.kuponSzazalek), null, [gomb(L.btnInvite, () => goTab("inv"))]));
         }
-        return lista.length ? h("div", { class: "banners" }, lista) : null;
+        return lista.length ? lista : null;
     }
 
     /** A sáv (banner) és az idősáv közös építői (Áttekintés és Meghívás fül). */
     function mkBar(arany) {
-        return h("div", { class: "bar", role: "presentation" }, h("i", { style: `width:${Math.round(Math.min(1, Math.max(0, arany)) * 100)}%` }));
+        return h("div", { class: "csik", role: "presentation" }, h("i", { style: `width:${Math.round(Math.min(1, Math.max(0, arany)) * 100)}%` }));
     }
-    function mkBanner(osztaly, jel, cim, meta, savEl, gombok) {
-        return h("div", { class: `banner ${osztaly}` },
-            h("div", { class: "bi", "aria-hidden": "true" }, jel),
-            h("div", { class: "bb" },
-                h("div", { class: "bt" }, cim),
-                meta ? h("div", { class: "bm" }, meta) : null,
-                savEl || null,
-                gombok && gombok.length ? h("div", { class: "bx" }, gombok) : null));
+    function mkBanner(osztaly, ikon, cim, meta, savEl, gombok) {
+        return h("section", { class: `sav ${osztaly}` },
+            ik(ikon),
+            h("div", null, h("strong", null, cim), meta ? h("p", null, meta) : null, savEl || null),
+            gombok && gombok.length ? h("div", { class: "gombok" }, gombok) : null);
     }
 
     /** A Meghívás fül csak akkor kell, ha van mit mutatni: kikapcsolt programnál kupon vagy meghívott nélkül elrejtjük. */
@@ -2222,42 +1689,34 @@
         const szabadHely = Math.max(0, Math.floor((max - foglalt) / db));
         const tele = foglalt >= max;
         const sarga = !tele && foglalt >= max - db;
-        const allapot = lezart ? "" : tele ? " full" : sarga ? " warn" : "";
-        const oszlopok = `grid-template-columns:repeat(${helyek}, minmax(0, 1fr))`;
         // A kitöltött párok száma a szerver kuponszámából jön (így a sáv mindig egyezik a kiírt számmal); a fizetett és a függő arányát a lista adja.
         const kitoltott = Math.min(helyek, Math.ceil(foglalt / db));
         const fizetettPar = Math.min(fizetett, kitoltott);
-        const parok = [];
-        for (let i = 0; i < helyek; i++) {
-            const osztaly = i < fizetettPar ? "paid" : i < kitoltott ? "pend" : "";
-            parok.push(h("span", { class: "inv-pair" }, h("i", { class: osztaly }), h("i", { class: osztaly })));
+        const helyekEl = [];
+        for (let i = 0; i < helyek * db; i++) {
+            const par = Math.floor(i / db);
+            helyekEl.push(h("i", { class: par < fizetettPar ? "f" : par < kitoltott ? "v" : null }));
         }
-        const pill = lezart ? h("span", { class: "inv-pill note" }, L.invPillEnded)
-            : tele ? h("span", { class: "inv-pill err" }, L.invPillFull)
-            : h("span", { class: "inv-pill " + (sarga ? "warn" : "ok") }, L.invPillRoom(szabadHely));
+        const pill = lezart ? allapotJel("", L.invPillEnded) : tele ? allapotJel("hiba", L.invPillFull) : allapotJel(sarga ? "warn" : "ok", L.invPillRoom(szabadHely));
         const infoGomb = !lezart && tele
-            ? h("button", { class: "inv-i", type: "button", "aria-label": L.invTipBtn, "aria-expanded": S.invTip ? "true" : "false", onclick: () => { S.invTip = !S.invTip; render(); } }, "i")
+            ? h("button", { class: "szgomb", type: "button", "data-f": "invtip", "aria-expanded": S.invTip ? "true" : "false", onclick: () => { S.invTip = !S.invTip; render(); } }, L.invTipBtn)
             : null;
-        return h("div", { class: "inv-meter" + allapot },
-            h("div", { class: "inv-mhead" },
-                h("div", { class: "inv-mcount" }, h("span", null, h("b", null, String(foglalt)), ` / ${max} ${L.invMeterUnit}`), infoGomb),
-                pill),
-            h("div", { class: "inv-seg", style: oszlopok, role: "img", "aria-label": L.invMeterAria(foglalt, max) }, parok),
-            h("div", { class: "inv-scale", style: oszlopok, "aria-hidden": "true" }, parok.map((_, i) => h("span", null, String(i + 1)))),
-            fizetett + fuggo > 0 ? h("div", { class: "inv-key" },
-                fizetett > 0 ? h("span", null, h("i", { class: "k-paid" }), L.invKeyPaid(fizetett, fizetett * db)) : null,
-                fuggo > 0 ? h("span", null, h("i", { class: "k-pend" }), L.invKeyPend(fuggo, fuggo * db)) : null) : null,
-            h("div", { class: "inv-mnote" }, L.invMeterNote(b)),
-            !lezart && tele && S.invTip ? h("div", { class: "inv-tip" }, h("b", null, L.invTipBtn), L.invTip(b)) : null);
+        return h("section", { class: "kuponmero" },
+            h("div", { class: "felso" }, h("div", { class: "db" }, h("b", null, String(foglalt)), ` / ${max} ${L.invMeterUnit}`), pill),
+            h("div", { class: "helyek", style: `--db:${helyek * db}`, role: "img", "aria-label": L.invMeterAria(foglalt, max) }, helyekEl),
+            fizetett + fuggo > 0 ? h("div", { class: "kulcs" },
+                fizetett > 0 ? h("span", null, h("i"), L.invKeyPaid(fizetett, fizetett * db)) : null,
+                fuggo > 0 ? h("span", null, h("i", { class: "v" }), L.invKeyPend(fuggo, fuggo * db)) : null) : null,
+            h("p", { class: "jegyzet" }, L.invMeterNote(b)),
+            infoGomb,
+            !lezart && tele && S.invTip ? h("p", { class: "jegyzet" }, L.invTip(b)) : null);
     }
 
     function tabInv() {
         const L = t();
         const pr = S.prog;
         const b = pb();
-        if (!pr || !pr.meghivas) {
-            return h("div", null, topline(L.invTitle, L.invSub(b)), h("div", { class: "error-box", role: "alert" }, L.invLoadErr));
-        }
+        if (!pr || !pr.meghivas) return [lapFej(L.invTitle, L.invSub(b)), uzenet("hiba", L.invLoadErr)];
         const mg = pr.meghivas;
         const allapot = mg.allapot;
         const now = Date.now();
@@ -2272,73 +1731,62 @@
 
         // Állapotsáv a fül tetején
         let felso = null;
-        if (allapot === "kikapcsolva") felso = mkBanner("pro static", "ⓘ", L.invOffTitle, L.invOffText);
-        else if (allapot === "lezart") felso = mkBanner("pro static", "🔒", L.invEndedTitle, L.invEndedText(vege));
-        else if (allapot === "zarolt") felso = mkBanner("pro static", "🔒", L.invLockedTitle, [L.invLockedText(b), L.invPeriod(kezdet, vege)].filter(Boolean).join(" "));
-        else if (allapot === "hamarosan") felso = mkBanner("pro static", "⏳", L.invSoonTitle, L.invSoonText(kezdet));
-        else if (tele) felso = mkBanner("err static", "⛔", L.invFullTitle, L.invFullText);
+        if (allapot === "kikapcsolva") felso = mkBanner("", "info", L.invOffTitle, L.invOffText);
+        else if (allapot === "lezart") felso = mkBanner("", "lakat", L.invEndedTitle, L.invEndedText(vege));
+        else if (allapot === "zarolt") felso = mkBanner("", "lakat", L.invLockedTitle, [L.invLockedText(b), L.invPeriod(kezdet, vege)].filter(Boolean).join(" "));
+        else if (allapot === "hamarosan") felso = mkBanner("", "ora", L.invSoonTitle, L.invSoonText(kezdet));
+        else if (tele) felso = mkBanner("hiba", "figy", L.invFullTitle, L.invFullText);
         else if (vegeKozel) {
-            felso = mkBanner("warn static", "⏳", L.invEndTitle(vegeNap), L.invEndText(vege),
+            felso = mkBanner("warn", "ora", L.invEndTitle(vegeNap), L.invEndText(vege),
                 mkBar((mg.vegeMs - now) / (b.meghivasFigyelmeztetesNap * DAY)));
         }
 
         // A kód: csak nyitott menünél látszik; zárolt, hamarosan és betelt állapotban halvány, nem másolható.
-        const halvany = (kod, felirat, osztaly) => h("div", { class: "inv-code dis" + (osztaly ? ` ${osztaly}` : "") }, h("b", null, kod), h("span", null, felirat));
+        const halvany = (kod, felirat) => h("div", { class: "kod-zart" }, h("b", null, kod), h("span", null, felirat));
         let kodResz = null;
         if (nyitott && pr.meghivo) {
             kodResz = tele
-                ? halvany(pr.meghivo.kod, L.invCodeFull, "full")
-                : h("div", { class: "kv inv-link" }, kv(L.invLinkKey, pr.meghivo.link, { masol: true }), kv(L.invCodeKey, pr.meghivo.kod, { masol: true, nagy: true }));
+                ? halvany(pr.meghivo.kod, L.invCodeFull)
+                : h("dl", { class: "kartya" }, kv(L.invLinkKey, pr.meghivo.link, { masol: true, kod: true }), kv(L.invCodeKey, pr.meghivo.kod, { masol: true, kod: true }));
         } else if (allapot === "zarolt") {
             kodResz = h("div", null, halvany("••••-••••", L.invCodeLocked),
-                h("button", { class: "btn inv-lock-btn", type: "button", onclick: () => goTab("buy") }, L.invLockedBtn),
-                h("p", { class: "note" }, L.invLockedNote));
+                h("button", { class: "gomb", type: "button", onclick: () => goTab("buy") }, L.invLockedBtn, ik("nyil", "i-nyil")),
+                h("p", { class: "jegyzet", style: "margin-top:14px" }, L.invLockedNote));
         } else if (allapot === "hamarosan") {
             kodResz = halvany("••••-••••", L.invCodeSoon);
         }
 
         const meter = nyitott || allapot === "lezart" ? invMeter(pr, b, allapot === "lezart") : null;
-
-        const lepesek = L.invSteps(b);
-        const folyamat = h("div", { class: "flow inv-steps" }, lepesek.map((l, i) => h("div", { class: "flow-st" + (i === lepesek.length - 1 ? " last" : "") },
-            h("div", { class: "flow-num" }, String(i + 1)),
-            h("div", null, h("b", null, l[0]), h("div", { class: "d" }, l[1])))));
         const mutatLepeseket = allapot === "zarolt" || allapot === "hamarosan" || nyitott;
+        const lepesek = h("section", { class: "utana szakasz" }, h("h2", { class: "szakasz-cim" }, L.invHowTitle),
+            h("ol", { class: "lepes" }, L.invSteps(b).map((l, i) => h("li", null, h("span", { class: "n" }, String(i + 1)), h("div", null, h("strong", null, l[0]), h("p", null, l[1]))))));
 
-        const kuponSorok = kuponok.map((k) => h("div", { class: "lrow" },
-            h("div", { class: "lrow-main" },
-                h("div", { class: "lrow-v" }, L.invCouponName(k.szazalek)),
-                h("div", { class: "lrow-meta" }, L.discExpires(dateText(k.lejarMs)))),
-            h("div", { class: "lrow-side" },
-                h("span", { class: "badge " + (k.allapot === "elerheto" ? "b-active" : k.allapot === "foglalt" ? "b-pending" : "b-expired") }, L.invCouponState[k.allapot] || k.allapot))));
+        const kuponSorok = kuponok.map((k) => h("li", null,
+            h("div", null, h("div", { class: "nev" }, L.invCouponName(k.szazalek)), h("div", { class: "meta" }, L.discExpires(dateText(k.lejarMs)))),
+            allapotJel(k.allapot === "elerheto" ? "ok" : k.allapot === "foglalt" ? "warn" : "", L.invCouponState[k.allapot] || k.allapot)));
 
         // A szerver a meghívott cég nevét nem adja ki (adatminimalizálás): csak sorszám, dátum és állapot (regisztrált / fizetett / lejárt).
         const allapotMeta = (m) => (m.allapot === "regisztralt" ? L.invListRegMeta(daysUntil(m.hataridoMs))
             : m.allapot === "fizetett" ? L.invListPaidMeta(b.kuponDb) : L.invListExpMeta(b.meghivottRendelesNap));
-        const meghivottSorok = meghivottak.map((m, i) => h("div", { class: "lrow" },
-            h("div", { class: "lrow-main" },
-                h("div", { class: "lrow-v" }, L.invListItem(Number.isFinite(m.sorszam) && m.sorszam > 0 ? m.sorszam : i + 1)),
-                h("div", { class: "lrow-meta" }, [m.ms > 0 ? dateText(m.ms) : null, allapotMeta(m)].filter(Boolean).join(" · "))),
-            h("div", { class: "lrow-side" },
-                h("span", { class: "badge " + (m.allapot === "fizetett" ? "b-active" : m.allapot === "regisztralt" ? "b-pending" : "b-expired") }, L.invListState[m.allapot] || m.allapot))));
+        const meghivottSorok = meghivottak.map((m, i) => h("li", null,
+            h("div", null,
+                h("div", { class: "nev" }, L.invListItem(Number.isFinite(m.sorszam) && m.sorszam > 0 ? m.sorszam : i + 1)),
+                h("div", { class: "meta" }, [m.ms > 0 ? dateText(m.ms) : null, allapotMeta(m)].filter(Boolean).join(" · "))),
+            allapotJel(m.allapot === "fizetett" ? "ok" : m.allapot === "regisztralt" ? "warn" : "", L.invListState[m.allapot] || m.allapot)));
         const mutatLista = meghivottSorok.length > 0 || nyitott || allapot === "lezart";
         const mutatKuponokat = kuponSorok.length > 0 || nyitott || allapot === "lezart" || allapot === "hamarosan";
+        const szakasz = (cim, sorok, ures, utana) => h("section", { class: "szakasz" }, h("h2", { class: "szakasz-cim" }, cim),
+            sorok.length ? h("ul", { class: "lista ketto" }, sorok) : h("p", { class: "halk" }, ures), sorok.length ? utana : null);
 
-        return h("div", null,
-            topline(L.invTitle, L.invSub(b)),
-            felso,
+        return [
+            lapFej(L.invTitle, L.invSub(b)),
+            felso ? h("div", { class: "savok" }, felso) : null,
             kodResz,
             meter,
-            mutatLepeseket ? [h("div", { class: "sec" }, L.invHowTitle), folyamat] : null,
-            mutatKuponokat ? [
-                h("div", { class: "sec" }, L.invCouponsTitle),
-                kuponSorok.length ? h("div", { class: "card" }, kuponSorok) : emptyBox(L.invCouponsTitle, L.invCouponsEmpty)] : null,
-            mutatLista ? [
-                h("div", { class: "sec", style: "margin-top:26px" }, L.invListTitle),
-                meghivottSorok.length ? h("div", { class: "card" }, meghivottSorok) : emptyBox(L.invListTitle, L.invListEmpty),
-                meghivottSorok.length ? h("div", { class: "info-note" }, h("span", { "aria-hidden": "true" }, "ⓘ"), h("span", null, L.invPrivacyNote)) : null] : null,
-            h("div", { class: "info-note" }, h("span", { "aria-hidden": "true" }, "ⓘ"),
-                h("span", null, `${L.invRules(b)} `, h("a", { href: "../terms.html" }, L.terms))));
+            mutatLepeseket ? lepesek : null,
+            mutatKuponokat ? szakasz(L.invCouponsTitle, kuponSorok, L.invCouponsEmpty) : null,
+            mutatLista ? szakasz(L.invListTitle, meghivottSorok, L.invListEmpty, h("p", { class: "jegyzet" }, L.invPrivacyNote)) : null,
+            h("p", { class: "jegyzet szabalyok" }, `${L.invRules(b)} `, h("a", { href: "../terms.html" }, L.terms))];
     }
 
     // ── Belépés oldal: meghívó kártya (?ref=) és élő, valós számlálók ──
@@ -2352,15 +1800,13 @@
         if (!S.refKod || !S.pubKesz) return null;
         const b = pb();
         const aktiv = S.pub && typeof S.pub.meghivasAktiv === "boolean" ? S.pub.meghivasAktiv : null; // jutalom-ígéret csak kifejezett "aktív" jelzésnél
-        if (aktiv === false) return h("div", { class: "ref-box" }, h("b", null, L.refClosedTitle), h("p", null, L.refClosedText));
-        return h("div", { class: "ref-box" },
-            h("b", null, L.refTitle),
-            h("p", null, aktiv === true ? L.refBenefit(b) : L.refText),
-            h("div", { class: "kv" }, kv(L.invCodeKey, S.refKod, { masol: true, nagy: true })),
-            h("div", { class: "ref-steps" }, L.refSteps.map((l, i) => h("div", { class: "ref-st" },
-                h("span", { class: "ref-n", "aria-hidden": "true" }, String(i + 1)),
-                h("div", null, h("strong", null, l[0]), h("span", { class: "t" }, l[1]))))),
-            h("p", { class: "fine" }, L.refLogin));
+        if (aktiv === false) return h("section", { class: "meghivott" }, h("h2", null, L.refClosedTitle), h("p", { class: "halk" }, L.refClosedText));
+        return h("section", { class: "meghivott" },
+            h("h2", null, L.refTitle),
+            h("p", { class: "halk" }, aktiv === true ? L.refBenefit(b) : L.refText),
+            h("dl", null, kv(L.invCodeKey, S.refKod, { masol: true, kod: true })),
+            h("div", { class: "utana" }, h("ol", { class: "lepes" }, L.refSteps.map((l, i) => h("li", null, h("span", { class: "n" }, String(i + 1)), h("div", null, h("strong", null, l[0]), h("p", null, l[1])))))),
+            h("p", { class: "halk" }, L.refLogin));
     }
 
     /** A nyilvános számlálók egyszer töltődnek be oldalbetöltésenként; ha nem érhetők el, a kártya egyszerűen nem jelenik meg. */
@@ -2387,26 +1833,17 @@
         const surgos = !tele && szabad <= 5;
         const nap = pb().ingyenesNap;
         const helyek = [];
-        for (let i = 1; i <= osszes; i++) {
-            helyek.push(h("span", { class: "fk-seat" + (i <= foglalt ? " f" : "") + (!tele && i === foglalt + 1 ? " next" : ""), style: `--i:${i}` }, String(i)));
-        }
-        return h("div", { class: "fk" + (tele ? " tele" : surgos ? " sur" : "") },
-            h("div", { class: "fk-top" },
-                h("span", { class: "fk-badge" }, L.fkBadge),
-                h("span", { class: "fk-live", title: L.fkLiveTip }, h("i"), tele ? L.fkClosedTag : L.fkLive)),
-            tele
-                ? [h("div", { class: "fk-end" }, L.fkEnd), h("div", { class: "fk-endsub" }, L.fkEndSub(fmt(osszes)))]
-                : h("div", { class: "fk-hero" },
-                    h("div", { class: "fk-big" }, fmt(szabad)),
-                    h("div", { class: "fk-ht" }, surgos ? L.fkLast(szabad) : L.fkFree, h("small", null, L.fkOf(fmt(osszes))))),
-            h("div", { class: "fk-seats", role: "img", "aria-label": L.pubFounderAria(foglalt, osszes) }, helyek),
-            h("div", { class: "fk-bar" }, h("b", { style: `--w:${osszes ? (foglalt / osszes) * 100 : 0}%` })),
-            h("div", { class: "fk-barl" },
-                h("span", null, h("strong", null, `${fmt(foglalt)} / ${fmt(osszes)}`), ` ${L.fkTakenWord}`),
-                h("span", null, tele ? "" : L.fkLeft(fmt(szabad)))),
-            tele ? null : h("div", { class: "fk-offer" }, L.fkOffer(fmt(osszes), nap)),
-            tele ? null : h("div", { class: "fk-cond" }, L.fkCond),
-            h("details", null, h("summary", null, L.fkHow), h("p", null, L.fkHowText)));
+        for (let i = 1; i <= osszes; i++) helyek.push(h("i", { class: i <= foglalt ? "f" : null }));
+        return h("section", { class: "alapito" + (surgos ? " keves" : "") },
+            h("div", null,
+                tele
+                    ? h("h2", null, L.fkEnd)
+                    : h("div", { class: "helyek-szam" }, h("b", null, fmt(szabad)), h("span", null, surgos ? L.fkLast(szabad) : L.fkFree, h("small", null, L.fkOf(fmt(osszes))))),
+                h("div", { class: "helyek", style: `--db:${osszes}`, role: "img", "aria-label": L.pubFounderAria(foglalt, osszes) }, helyek),
+                h("p", { class: "foglalt" }, `${fmt(foglalt)} / ${fmt(osszes)} ${L.fkTakenWord}`)),
+            h("div", null,
+                tele ? h("p", null, L.fkEndSub(fmt(osszes))) : [h("h2", null, L.fkOffer(fmt(osszes), nap)), h("p", null, L.fkCond)],
+                h("details", null, h("summary", null, L.fkHow), h("p", null, L.fkHowText))));
     }
 
     function pubCard() {
@@ -2420,39 +1857,140 @@
         const vanKozossegi = [p.cegek, p.munkavallalok, p.aktivHirdetesek].every((v) => typeof v === "number");
         // Az alapító kártya csak akkor, ha a szerver kiadja az `alapito` adatot (a program lezárása után nem adja ki).
         const blokkok = [];
-        if (vanKozossegi) {
-            blokkok.push(h("div", { class: "pub-card" },
-                h("div", { class: "sec" }, L.pubTitle),
-                h("div", { class: "pub-tiles" },
-                    [[L.pubCompanies, p.cegek], [L.pubWorkers, p.munkavallalok], [L.pubAds, p.aktivHirdetesek]].map(([k, v]) =>
-                        h("div", { class: "pub-t" }, h("div", { class: "pv" }, fmt(v)), h("div", { class: "pk" }, k))))));
-        }
         if (a) blokkok.push(founderLive(a));
-        return blokkok.length ? h("div", null, blokkok) : null;
+        if (vanKozossegi) {
+            blokkok.push(h("section", { class: "szakasz" }, h("h2", { class: "szakasz-cim" }, L.pubTitle),
+                h("div", { class: "merok harom" },
+                    [[L.pubCompanies, p.cegek], [L.pubWorkers, p.munkavallalok], [L.pubAds, p.aktivHirdetesek]].map(([k, v]) =>
+                        h("div", { class: "mero" }, h("span", { class: "v" }, fmt(v)), h("span", { class: "k" }, k))))));
+        }
+        return blokkok.length ? h("div", { class: "bel-alul" }, blokkok) : null;
     }
+
+    // ───────────────────────── A megjelenés közös építői ─────────────────────────
+    /** Ikon az assets/ikonok.svg-ből. Csak díszít: a jelentését mindig szöveg is kiírja. */
+    function ik(nev, osztaly) {
+        const NS = "http://www.w3.org/2000/svg";
+        const s = document.createElementNS(NS, "svg");
+        const u = document.createElementNS(NS, "use");
+        s.setAttribute("class", "ik" + (osztaly ? ` ${osztaly}` : ""));
+        s.setAttribute("aria-hidden", "true");
+        u.setAttribute("href", `../assets/ikonok.svg#${nev}`);
+        s.append(u);
+        return s;
+    }
+
+    /** Szöveges művelet (a sorok végén); a nyíl elhagyható, ha több művelet áll egymás mellett. */
+    function szGomb(felirat, fn, nyilNelkul) {
+        return h("button", { class: "szgomb", type: "button", onclick: fn }, felirat, nyilNelkul ? null : ik("nyil", "i-nyil"));
+    }
+
+    /** Üzenetdoboz: "" (figyelmeztetés) | hiba | ok | csendes. */
+    function uzenet(tipus, tartalom, ikon) {
+        return h("div", { class: "uzenet" + (tipus ? ` ${tipus}` : ""), role: tipus === "hiba" ? "alert" : tipus === "ok" ? "status" : null },
+            ik(ikon || (tipus === "ok" ? "pipa" : "figy")), h("div", null, tartalom));
+    }
+
+    /** Állapot-jelvény: "" (semleges) | ok | warn | hiba; az állapotot szöveg is kiírja. */
+    function allapotJel(tipus, szoveg) {
+        return h("span", { class: "allapot" + (tipus ? ` ${tipus}` : "") }, szoveg);
+    }
+
+    /** Egy hirdetés sora: név és részletek, helyszín, állapot, műveletek. */
+    function adSor(x, metak, jelek, muveletek, tobb) {
+        return h("li", { class: tobb ? "tobb" : null },
+            h("div", null, h("div", { class: "nev" }, x.pozicio || "—"),
+                metak.filter(Boolean).map((m, i) => h("div", { class: "meta" }, i === 0 && x.helyszin ? h("span", { class: "kicsiben" }, `${x.helyszin} · `) : null, m))),
+            h("div", { class: "hely" }, x.helyszin || ""),
+            h("div", { class: "jelek" }, jelek),
+            h("div", { class: "muv" }, muveletek));
+    }
+
+    /** A lista oszlopfejléce (kis képernyőn csak a cím látszik). */
+    function listaFej(osztaly, cim, hely, allapot, muvelet, nev) {
+        return h("div", { class: "lista-fej" + (osztaly ? ` ${osztaly}` : "") }, cim ? h("h2", null, cim) : h("span", null, nev || ""), h("span", null, hely), h("span", null, allapot), h("span", null, muvelet));
+    }
+
+    /** Űrlapmező felirattal, a felirat mellett kiegészítő gombbal; a jelszó megjeleníthető. */
+    function mezo(id, cimke, bevitel, mellette) {
+        const L = t();
+        let szem = null;
+        if (bevitel.type === "password") {
+            const sz = h("span", { class: "sr" }, L.pwShow);
+            szem = h("button", { class: "ikongomb", type: "button", "aria-controls": id }, ik("szem"), sz);
+            szem.addEventListener("click", () => {
+                const mutat = bevitel.type === "password";
+                bevitel.type = mutat ? "text" : "password";
+                sz.textContent = mutat ? L.pwHide : L.pwShow;
+                szem.querySelector("use").setAttribute("href", `../assets/ikonok.svg#${mutat ? "szem-ki" : "szem"}`);
+            });
+        }
+        return h("div", { class: "mezo" }, h("div", { class: "mezo-fej" }, h("label", { for: id }, cimke), mellette || null), h("div", { class: "bevitel" + (szem ? " szemes" : "") }, bevitel, szem));
+    }
+
+    const nyugodt = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fokusz = (kulcs) => { const e = document.querySelector(`[data-f="${kulcs}"]`); if (e) e.focus({ preventScroll: true }); };
+
+    /** Rövid közlés a képernyőolvasónak (összeg megérkezése, másolás); ugyanazt nem ismétli. */
+    function hirdet(szoveg) {
+        const e = $("hir");
+        if (e.textContent !== szoveg) e.textContent = szoveg;
+    }
+
+    /** Telefonon az alsó összegsáv csak addig látszik, amíg az összegzés a képernyő alatt van. */
+    let savFigyelo = null;
+    function savFigyel() {
+        if (savFigyelo) { savFigyelo.disconnect(); savFigyelo = null; }
+        const sav = $("fizsav");
+        const cel = $("osszegzes");
+        if (!sav || !cel) return;
+        const frissit = () => sav.classList.toggle("lathato", cel.getBoundingClientRect().top > window.innerHeight - 140);
+        frissit();
+        savFigyelo = new IntersectionObserver(frissit, { rootMargin: "0px 0px -140px 0px" });
+        savFigyelo.observe(cel);
+    }
+
+    function menuNyit(nyitva) {
+        $("fej").classList.toggle("nyitva", nyitva);
+        $("menu-gomb").setAttribute("aria-expanded", String(nyitva));
+        $("menu-gomb").querySelector("use").setAttribute("href", `../assets/ikonok.svg#${nyitva ? "bezar" : "menu"}`);
+    }
+    function fiokNyit(nyitva) {
+        $("fiok-menu").hidden = !nyitva;
+        $("fiok-gomb").setAttribute("aria-expanded", String(nyitva));
+    }
+    function menuZar() { menuNyit(false); fiokNyit(false); }
 
     // ───────────────────────── Nézetek ─────────────────────────
     function render() {
         const L = t();
         document.documentElement.lang = S.lang;
         document.title = L.pageTitle;
-        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === S.lang));
-        $("logout-btn").textContent = L.logout;
-        const tb = $("theme-btn");
-        const cimke = currentTheme() === "dark" ? L.themeToLight : L.themeToDark;
-        tb.setAttribute("aria-label", cimke);
-        tb.title = cimke;
+        $("nyelv").value = S.lang;
+        $("ugro").textContent = L.skip;
+        $("menu-sz").textContent = L.menu;
+        $("logout-sz").textContent = L.logout;
+        $("tema-sz").textContent = currentTheme() === "dark" ? L.themeToLight : L.themeToDark;
+        $("segits").textContent = L.help;
         renderFooter();
         const bejelentkezve = !!S.user && S.view !== "login" && S.view !== "forgot";
-        $("who").hidden = !bejelentkezve;
+        $("fiok").hidden = !bejelentkezve;
+        $("segits").hidden = bejelentkezve;
         $("who-name").textContent = (S.data && S.data.cegNev) || (S.user && S.user.email) || "";
+        $("who-mail").textContent = (S.user && S.user.email) || "";
         $("who-av").replaceChildren(bejelentkezve ? avatar() : "");
-        renderNav();
 
-        const app = $("app");
-        app.replaceChildren();
+        // Az újrarajzolás után a billentyűzetes fókusz ugyanarra az elemre kerül vissza (azonosító vagy data-f kulcs alapján).
+        const regi = document.activeElement;
+        const kulcs = regi && (regi.id ? `#${CSS.escape(regi.id)}` : regi.dataset && regi.dataset.f ? `[data-f="${CSS.escape(regi.dataset.f)}"]` : "");
+        renderNav();
         const nezetek = { loading: viewLoading, login: viewLogin, forgot: viewForgot, account: viewAccount, bank: viewBank, worker: viewWorker, error: viewError };
-        app.append((nezetek[S.view] || viewLoading)());
+        $("app").replaceChildren(h("div", { class: "lap tart" }, (nezetek[S.view] || viewLoading)()));
+        if (kulcs && document.activeElement !== regi) {
+            const uj = document.querySelector(kulcs);
+            if (uj) uj.focus({ preventScroll: true });
+        }
+        savFigyel();
     }
 
     function currentTheme() {
@@ -2468,54 +2006,57 @@
     /** Lábléc: a szolgáltató adatai (a Szolgáltató adatai az ÁSZF 1. pontjával egyeznek) és a jogi hivatkozások. */
     function renderFooter() {
         const L = t();
-        const pont = () => h("span", { class: "sep", "aria-hidden": "true" }, " · ");
-        // Az egyes adatok nem törhetnek szét sor közben (pl. az adószám); a sortörés csak az elválasztóknál lehet.
-        const nw = (...tartalom) => h("span", { class: "nw" }, ...tartalom);
-        $("footer").replaceChildren(
-            nw(h("b", null, L.footerBrand)), pont(), nw(L.footerCompany), h("br"),
-            L.footerSeat, pont(), nw(L.footerReg), pont(), nw(L.footerTax), h("br"),
-            nw(`${L.footerContact} `, h("a", { href: "mailto:info@getvjob.app" }, "info@getvjob.app")), pont(),
-            nw(h("a", { href: "../terms.html" }, L.terms)), pont(),
-            nw(h("a", { href: "../privacy-policy.html" }, L.privacy)), pont(),
-            nw(h("a", { href: "../csomagok.html" }, L.packages)));
+        const li = (href, felirat) => h("li", null, h("a", { href }, felirat));
+        $("footer").replaceChildren(h("div", { class: "lab-in tart" },
+            h("p", null, h("b", null, L.footerBrand), h("br"), L.footerCompany, h("br"), L.footerSeat, h("br"),
+                h("span", { class: "nt" }, L.footerReg), " · ", h("span", { class: "nt" }, L.footerTax)),
+            h("ul", null,
+                li("mailto:info@getvjob.app", "info@getvjob.app"),
+                li("../terms.html", L.terms), li("../privacy-policy.html", L.privacy), li(`../csomagok.html?lang=${S.lang}#arak`, L.packages))));
     }
 
-    /** A fülsor csak a céges fiók nézeteiben látszik (munkavállalónak és belépés előtt nem). */
+    /** A menü: belépve a fiók részei, belépés előtt a nyilvános oldalak. Telefonon a téma és a kijelentkezés is itt van. */
     function renderNav() {
         const L = t();
         const nav = $("nav");
-        const lathato = !!S.data && !S.data.munkavallalo && (S.view === "account" || S.view === "bank");
-        nav.hidden = !lathato;
-        nav.replaceChildren();
-        if (!lathato) return;
-        const nyitott = openPaymentCount();
-        const kuponDb = couponCount();
-        nav.append(h("div", { class: "nav-inner", role: "tablist", "aria-label": L.tabsLabel },
-            TABS.filter((k) => k !== "inv" || inviteTabVisible()).map((k) => h("button", {
-                class: "tab" + (S.tab === k ? " active" : ""), type: "button", role: "tab",
-                "aria-selected": S.tab === k ? "true" : "false", "data-tab": k,
-                onclick: () => goTab(k)
-            }, L[TAB_LABEL[k]], k === "pay" && nyitott > 0 ? h("span", { class: "tab-badge" }, L.openBadge(nyitott)) : null,
-                k === "inv" && kuponDb > 0 ? h("span", { class: "tab-badge ok" }, String(kuponDb)) : null))));
-        // Keskeny képernyőn a fülsor görgethető: az aktív fület a látható sávba hozzuk.
-        const sor = nav.firstChild;
-        const aktiv = sor && sor.querySelector(".tab.active");
-        if (aktiv) sor.scrollLeft = Math.max(0, aktiv.offsetLeft - (sor.clientWidth - aktiv.offsetWidth) / 2);
+        const belul = !!S.data && !S.data.munkavallalo && (S.view === "account" || S.view === "bank");
+        const bent = !!S.user && S.view !== "login" && S.view !== "forgot";
+        $("fej").classList.toggle("belul", belul);
+        nav.setAttribute("aria-label", belul ? L.tabsLabel : L.menu);
+        const elemek = [];
+        if (belul) {
+            const nyitott = openPaymentCount();
+            const kuponDb = couponCount();
+            TABS.filter((k) => k !== "inv" || inviteTabVisible()).forEach((k) => elemek.push(h("button", {
+                type: "button", "aria-current": S.tab === k ? "page" : null, "data-tab": k, "data-f": `tab-${k}`,
+                onclick: () => { menuZar(); goTab(k); }
+            }, L[TAB_LABEL[k]],
+                k === "pay" && nyitott > 0 ? h("span", { class: "jegy" }, String(nyitott), h("span", { class: "sr" }, ` ${L.openWord}`)) : null,
+                k === "inv" && kuponDb > 0 ? h("span", { class: "jegy zold" }, String(kuponDb), h("span", { class: "sr" }, ` ${L.invMeterUnit}`)) : null)));
+        } else if (!bent) {
+            elemek.push(h("a", { href: `../csomagok.html?lang=${S.lang}` }, L.navCompanies), h("a", { href: `../csomagok.html?lang=${S.lang}#arak` }, L.packages));
+        }
+        const sotet = currentTheme() === "dark";
+        elemek.push(h("button", { class: "csak-mobil", type: "button", "data-f": "tema-m", onclick: () => setTheme(sotet ? "light" : "dark") }, ik(sotet ? "nap" : "hold"), sotet ? L.themeToLight : L.themeToDark));
+        if (bent) elemek.push(h("button", { class: "csak-mobil", type: "button", onclick: () => { menuZar(); logout(); } }, ik("ki"), L.logout));
+        nav.replaceChildren(...elemek);
     }
 
     function show(view) {
         S.view = view;
         render();
         window.scrollTo(0, 0);
+        // Nézetváltás után a felolvasó és a billentyűzet az új oldal címétől folytatja (az első betöltéskor nem visszük el a fókuszt).
+        const cim = S.hasznalta && view !== "loading" ? $("app").querySelector("h1") : null;
+        if (cim) { cim.tabIndex = -1; cim.focus({ preventScroll: true }); }
     }
 
     function msgBox() {
-        if (!S.msg) return null;
-        return h("div", { class: S.msg.tipus === "ok" ? "ok-box" : "error-box", role: "alert" }, S.msg.szoveg);
+        return S.msg ? uzenet(S.msg.tipus === "ok" ? "ok" : "hiba", S.msg.szoveg) : null;
     }
 
     function viewLoading() {
-        return h("div", null, h("div", { class: "spinner" }), h("p", { class: "center-text" }, t().loading));
+        return h("div", { class: "tolt", role: "status", "data-tolt": "1" }, h("p", { class: "halk" }, t().loading), h("i"), h("i"), h("i"), h("i"));
     }
 
     function viewLogin() {
@@ -2523,15 +2064,12 @@
         const email = h("input", { type: "email", id: "login-email", autocomplete: "username", inputmode: "email", value: S.loginEmail });
         email.addEventListener("input", () => { S.loginEmail = email.value; });
         const pw = h("input", { type: "password", id: "login-pw", autocomplete: "current-password" });
-        const btn = h("button", { class: "btn", type: "submit", disabled: S.busy }, S.busy ? L.loggingIn : L.loginBtn);
+        const btn = h("button", { class: "gomb teli", type: "submit", "data-f": "belep", disabled: S.busy }, S.busy ? L.loggingIn : L.loginBtn, ik("nyil", "i-nyil"));
         const form = h("form", { novalidate: true },
-            h("label", { for: "login-email" }, L.email), email,
-            h("label", { for: "login-pw" }, L.password), pw,
+            mezo("login-email", L.email, email),
+            mezo("login-pw", L.password, pw, h("button", { class: "szgomb", type: "button", onclick: () => { setMsg(null); show("forgot"); } }, L.forgot)),
             msgBox(),
-            btn,
-            h("div", { class: "row-links" },
-                h("button", { class: "link-btn", type: "button", onclick: () => { setMsg(null); show("forgot"); } }, L.forgot))
-        );
+            btn);
         form.addEventListener("submit", async (ev) => {
             ev.preventDefault();
             const e = email.value.trim();
@@ -2553,10 +2091,17 @@
                 render();
             }
         });
-        return h("div", null,
+        const kep = `../assets/img/app-hirdetesek-${S.lang === "hu" ? (currentTheme() === "light" ? "hu-vilagos" : "hu-sotet") : "en-sotet"}.webp`;
+        return [
             refBanner(),
-            h("div", { class: "center-card" }, h("h1", null, L.loginTitle), h("p", { class: "sub" }, L.loginSub), form),
-            pubCard());
+            h("div", { class: "belepes" },
+                h("div", { class: "bel-urlap" },
+                    h("h1", null, L.loginTitle), h("p", { class: "al" }, L.loginSub), form,
+                    h("p", { class: "alul" }, h("strong", null, L.noAcc1), L.noAcc2)),
+                h("section", { class: "bel-kep" },
+                    h("div", { class: "bel-kep-sz" }, h("h2", null, `${L.both1} `, h("em", null, L.both2)), h("p", null, L.both3), h("p", null, L.both4), h("p", { class: "cap" }, L.appCap)),
+                    h("div", { class: "telefon" }, h("img", { src: kep, width: "720", height: "1307", alt: L.appAlt, decoding: "async" })))),
+            pubCard()];
     }
 
     function viewForgot() {
@@ -2564,11 +2109,10 @@
         const email = h("input", { type: "email", id: "forgot-email", autocomplete: "username", inputmode: "email", value: S.loginEmail });
         email.addEventListener("input", () => { S.loginEmail = email.value; });
         const form = h("form", { novalidate: true },
-            h("label", { for: "forgot-email" }, L.email), email,
+            mezo("forgot-email", L.email, email),
             msgBox(),
-            h("button", { class: "btn", type: "submit", disabled: S.busy }, S.busy ? L.sending : L.sendReset),
-            h("div", { class: "row-links" },
-                h("button", { class: "link-btn", type: "button", onclick: () => { setMsg(null); show("login"); } }, L.backToLogin))
+            h("button", { class: "gomb teli", type: "submit", "data-f": "kuld", disabled: S.busy }, S.busy ? L.sending : L.sendReset, ik("nyil", "i-nyil")),
+            h("button", { class: "szgomb", type: "button", onclick: () => { setMsg(null); show("login"); } }, ik("vissza"), L.backToLogin)
         );
         form.addEventListener("submit", async (ev) => {
             ev.preventDefault();
@@ -2589,36 +2133,34 @@
             S.busy = false;
             render();
         });
-        return h("div", { class: "center-card" }, h("h1", null, L.forgotTitle), h("p", { class: "sub" }, L.forgotSub), form);
+        return h("div", { class: "bel-urlap magaban" }, h("h1", null, L.forgotTitle), h("p", { class: "al" }, L.forgotSub), form);
     }
 
     function viewError() {
         const L = t();
-        return h("div", { class: "center-text", style: "padding-top:60px" },
-            h("p", null, L.loadError),
-            h("button", { class: "btn", type: "button", onclick: loadData }, L.retry));
+        return h("div", { class: "kozepre" }, h("h1", null, L.loadError), h("p", null, L.loadErrorText),
+            h("button", { class: "gomb", type: "button", onclick: loadData }, L.retry, ik("nyil", "i-nyil")));
     }
 
-    function topline(cim, alcim) {
-        return h("div", { class: "topline" },
-            h("div", null, h("h1", null, cim), h("p", { class: "sub" }, alcim)),
-            h("button", { class: "link-btn", type: "button", onclick: loadData }, t().refresh));
+    function lapFej(cim, alcim, gomb) {
+        return h("div", { class: "lap-fej" },
+            h("div", null, h("h1", null, cim), alcim ? h("p", { class: "al" }, alcim) : null),
+            h("div", { class: "lap-gombok" }, h("button", { class: "szgomb", type: "button", onclick: loadData }, t().refresh), gomb || null));
     }
 
     function viewAccount() {
         if (S.tab === "inv" && !inviteTabVisible()) S.tab = "ov";
         const fulek = { ov: tabOv, buy: tabBuy, ads: tabAds, pay: tabPay, inv: tabInv, co: tabCo };
-        return h("div", { role: "tabpanel", id: "panel" }, (fulek[S.tab] || tabOv)());
+        return (fulek[S.tab] || tabOv)();
     }
 
     function viewWorker() {
         const L = t();
-        return h("div", { class: "worker-card" },
-            h("div", { class: "worker-ic", "aria-hidden": "true" }, "👤"),
+        return h("div", { class: "kozepre" },
             h("h1", null, L.workerTitle),
             h("p", null, L.workerText),
-            h("p", { class: "small" }, L.workerHint),
-            h("button", { class: "btn", type: "button", onclick: logout }, L.logout));
+            h("p", null, L.workerHint),
+            h("button", { class: "gomb", type: "button", onclick: logout }, L.logout, ik("ki")));
     }
 
     function describePurchase(vasarlasTipus, csomagKod, kiemelesKod) {
@@ -2638,20 +2180,21 @@
 
     function flowStrip() {
         const L = t();
-        return h("div", { class: "flow" },
-            h("div", { class: "flow-st" }, h("div", { class: "flow-num" }, "1"), h("div", null, h("b", null, L.flow1T), h("span", { class: "d" }, L.flow1D))),
-            h("div", { class: "flow-st" }, h("div", { class: "flow-num" }, "2"), h("div", null, h("b", null, L.flow2T), h("span", { class: "d" }, L.flow2D))),
-            h("div", { class: "flow-st last" }, h("div", { class: "flow-num" }, "✓"), h("div", null, h("b", null, L.flow3T), h("span", { class: "d" }, L.flow3D))));
+        return h("section", { class: "utana szakasz" }, h("h2", { class: "szakasz-cim" }, L.flowTitle),
+            h("ol", { class: "lepes" }, [[L.flow1T, L.flow1D], [L.flow2T, L.flow2D], [L.flow3T, L.flow3D]].map(([c, s], i) =>
+                h("li", null, h("span", { class: "n" }, String(i + 1)), h("div", null, h("strong", null, c), h("p", null, s))))));
     }
 
     function trustLines() {
         const L = t();
-        return h("div", { class: "trust" },
-            [L.trust1, L.trust2, L.trust3].map((sor) => h("div", { class: "tr" }, h("div", { class: "ck", "aria-hidden": "true" }, "✓"), h("div", null, sor))));
+        return h("ul", { class: "bizalom" }, [L.trust1, L.trust2, L.trust3].map((sor) => h("li", null, ik("pipa"), h("span", null, sor))));
     }
 
     // ── Áttekintés fül ──
-    /** Csempék + teendők. Csak olvas: minden művelet a többi fülre vagy az átutalási adatokra visz. */
+    /**
+     * Egy kiemelt teendő (a legfontosabb), alatta visszafogott számok, majd a hirdetések a valódi állapotukkal és a következő lépéssel.
+     * Csak olvas: minden művelet a többi fülre vagy az átutalási adatokra visz.
+     */
     function tabOv() {
         const L = t();
         const d = S.data;
@@ -2661,153 +2204,178 @@
         const allapotok = hirdetesek.map((x) => ({ x, allapot: adState(x, now), info: adInfo(x) }));
 
         const aktivak = allapotok.filter((e) => e.allapot === "active");
-        const hamarosan = aktivak.filter((e) => e.x.lejaratMs - now <= SOON_DAYS * DAY);
+        const hamarosan = aktivak.filter((e) => e.x.lejaratMs - now <= SOON_DAYS * DAY).sort((a, b) => a.x.lejaratMs - b.x.lejaratMs);
         const nyitottak = [];
         hirdetesek.forEach((x) => (x.nyitottFizetesek || []).forEach((f) => nyitottak.push({ f, x })));
-        const nyitottOsszeg = nyitottak.reduce((n, e) => n + (e.f.hatralevo > 0 ? e.f.hatralevo : e.f.osszeg), 0);
+        nyitottak.sort((a, b) => a.f.lejarMs - b.f.lejarMs);
+        const hatra = (f) => (f.hatralevo > 0 ? f.hatralevo : f.osszeg);
+        const nyitottOsszeg = nyitottak.reduce((n, e) => n + hatra(e.f), 0);
         const fizetesek = d.fizetesek || [];
         const teljesitett = fizetesek.filter((p) => p.statusz === "sikeres").length;
 
-        // A csempék kattinthatók: a hozzájuk tartozó fülre visznek.
-        const csempe = (kulcs, ertek, alcim, szin, ful) => h("button", { class: "tile", type: "button", onclick: () => goTab(ful) },
-            h("div", { class: "tk" }, kulcs),
-            h("div", { class: "tv" + (szin ? ` ${szin}` : "") }, ertek),
-            h("div", { class: "ts" }, alcim));
-        const csempek = h("div", { class: "tiles" },
-            csempe(L.tileActive, String(aktivak.length), L.tileActiveSub(hirdetesek.length), "g", "ads"),
-            csempe(L.tileSoon, String(hamarosan.length), L.tileSoonSub(SOON_DAYS), "o", "ads"),
-            csempe(L.tileOpen, String(nyitottak.length), nyitottak.length ? L.tileOpenSub(money(nyitottOsszeg)) : L.tileOpenNone, "p", "pay"),
-            csempe(L.tileAll, String(fizetesek.length), fizetesek.length ? L.tileAllSub(teljesitett) : L.tileAllNone, "", "pay"));
+        // A számok kattinthatók: a hozzájuk tartozó fülre visznek.
+        const mero = (ertek, kulcs, alcim, ful) => h("button", { class: "mero", type: "button", onclick: () => goTab(ful) },
+            h("span", { class: "v" }, String(ertek)), h("span", { class: "k" }, h("span", null, kulcs), h("span", { class: "s" }, alcim)));
+        const merok = hirdetesek.length || fizetesek.length ? h("div", { class: "merok" },
+            mero(aktivak.length, L.tileActive, L.tileActiveSub(hirdetesek.length), "ads"),
+            mero(hamarosan.length, L.tileSoon, L.tileSoonSub(SOON_DAYS), "ads"),
+            mero(nyitottak.length, L.tileOpen, nyitottak.length ? L.tileOpenSub(money(nyitottOsszeg)) : L.tileOpenNone, "pay"),
+            mero(fizetesek.length, L.tileAll, fizetesek.length ? L.tileAllSub(teljesitett) : L.tileAllNone, "pay")) : null;
 
-        // Teendők, fontossági sorrendben
-        const sorok = [];
-        const sor = (jel, jelOsztaly, cim, meta, gomb) => h("div", { class: "lrow" },
-            h("div", { class: "lrow-left" },
-                h("div", { class: "ic " + jelOsztaly, "aria-hidden": "true" }, jel),
-                h("div", { class: "lrow-main" }, h("div", { class: "lrow-v" }, cim), meta ? h("div", { class: "lrow-meta" }, meta) : null)),
-            gomb || null);
-        const gombEl = (felirat, fn, elsodleges) => h("button", { class: "mbtn todo-act" + (elsodleges ? " primary" : ""), type: "button", onclick: fn }, felirat);
-
-        if (hianyzik.length) {
-            sorok.push(sor("!", "r", L.todoBilling, L.todoBillingMeta(hianyzik.map((k) => L.fields[k] || k).join(", ")),
-                gombEl(L.btnCompany, () => goTab("co"))));
+        // A legfontosabb valódi teendő. Sorrend: nyitott fizetés (a legkorábbi határidejű) → hiányzó számlázási adat → hamarosan lejáró
+        // hirdetés → ingyenes alapító aktiválás → még nem aktív → lejárt hirdetés. A többi a hirdetések listájában látszik.
+        const teendo = (osztaly, ikon, cim, meta, felirat, fn, meta2) => h("section", { class: `teendo${osztaly ? ` ${osztaly}` : ""}` },
+            h("span", { class: "teendo-ik" }, ik(ikon)),
+            h("div", null, h("h2", null, cim), meta ? h("p", null, meta) : null, meta2 ? h("p", null, meta2) : null),
+            felirat ? h("div", { class: "teendo-g" }, h("button", { class: "gomb", type: "button", onclick: fn }, felirat, ik("nyil", "i-nyil"))) : null);
+        const vehetoIngyen = hirdetesek.find((x) => founderEligibleAd(x));
+        const inaktiv = allapotok.find((e) => e.allapot === "inactive" && e.info.csomagElerheto);
+        const lejart = allapotok.find((e) => e.allapot === "expired" && e.info.csomagElerheto);
+        let fo = null;
+        let foAlapito = false;
+        if (nyitottak.length) {
+            const { f, x } = nyitottak[0];
+            fo = teendo("", "ora", L.todoTransferN(nyitottak.length), adTitle(x),
+                L.btnTransfer, () => openBank(f, x), [`${L.remaining}: `, h("strong", { class: "szam" }, money(hatra(f))), ` · ${L.payDeadline(dateText(f.lejarMs))}`]);
+        } else if (hianyzik.length) {
+            fo = teendo("hiba", "figy", L.todoBilling, L.todoBillingMeta(hianyzik.map((k) => L.fields[k] || k).join(", ")), L.btnCompany, () => goTab("co"));
+        } else if (hamarosan.length) {
+            const e = hamarosan[0];
+            fo = teendo("", "ora", L.todoExpiring(e.x.pozicio || "—", Math.ceil((e.x.lejaratMs - now) / DAY)), L.adExpires(dateText(e.x.lejaratMs)), L.btnExtend, () => goBuy(e.x, "csomag"));
+        } else if (vehetoIngyen) {
+            const al = S.prog.alapito;
+            foAlapito = true;
+            fo = teendo("ok", "ajandek", L.bnFounderTitle(pb().ingyenesNap), `${L.founderLeft(al.szabad, al.osszes)}. ${L.bnFounderTextAd}`, L.btnActivateFree, () => goBuy(vehetoIngyen, "csomag"));
+        } else if (inaktiv) {
+            fo = teendo("", "info", L.todoInactive(inaktiv.x.pozicio || "—"), L.todoInactiveMeta, L.btnBuyPack, () => goBuy(inaktiv.x, "csomag"));
+        } else if (lejart) {
+            fo = teendo("", "ora", L.todoExpired(lejart.x.pozicio || "—"), `${L.adExpiredOn(dateText(lejart.x.lejaratMs))} · ${L.todoReappear}`, L.btnExtend, () => goBuy(lejart.x, "csomag"));
+        } else if (hirdetesek.length) {
+            fo = teendo("ok", "pipa", L.todoNoneTitle, L.todoNoneText);
         }
-        hamarosan.forEach((e) => {
+        const adatSav = hianyzik.length && nyitottak.length
+            ? mkBanner("hiba", "figy", L.todoBilling, L.todoBillingMeta(hianyzik.map((k) => L.fields[k] || k).join(", ")), null, [szGomb(L.btnCompany, () => goTab("co"))]) : null;
+        const savok = programBanners(foAlapito);
+
+        // Hirdetések: elöl, amivel dolga van
+        const sorrend = (e) => (e.info.nyitottak.length ? 0 : e.allapot === "active" ? (e.x.lejaratMs - now <= SOON_DAYS * DAY ? 1 : 5) : e.allapot === "inactive" ? 2 : e.allapot === "expired" ? 3 : 4);
+        const rendezett = allapotok.map((e, i) => ({ e, i })).sort((a, b) => sorrend(a.e) - sorrend(b.e) || a.i - b.i).map((y) => y.e);
+        const LEGFELJEBB = 6;
+        const sorok = rendezett.slice(0, LEGFELJEBB).map((e) => {
+            const s = sorrend(e);
+            const f = e.info.nyitottak[0];
             const nap = Math.ceil((e.x.lejaratMs - now) / DAY);
-            sorok.push(sor("!", "w", L.todoExpiring(e.x.pozicio || "—", nap), L.adExpires(dateText(e.x.lejaratMs)),
-                e.info.csomagElerheto ? gombEl(L.btnExtend, () => goBuy(e.x, "csomag")) : null));
+            const jel = s === 0 ? allapotJel("warn", L.pending) : s === 1 ? allapotJel("warn", L.soonIn(nap))
+                : allapotJel(e.allapot === "active" ? "ok" : e.allapot === "expired" ? "hiba" : "", L.adStatus[e.allapot]);
+            const meta = s === 0 ? L.payDeadline(dateText(f.lejarMs)) : e.allapot === "expired" ? L.adExpiredOn(dateText(e.x.lejaratMs))
+                : e.allapot === "inactive" ? L.adNeverPaid : e.allapot === "paused" ? L.todoPausedMeta(dateText(e.x.lejaratMs)) : L.adExpires(dateText(e.x.lejaratMs));
+            const muv = s === 0 ? szGomb(L.btnTransfer, () => openBank(f, e.x))
+                : s === 1 || e.allapot === "expired" ? szGomb(L.btnExtend, () => goBuy(e.x, "csomag"))
+                : e.allapot === "inactive" ? (founderEligibleAd(e.x) ? szGomb(L.btnActivateFree, () => goBuy(e.x, "csomag")) : szGomb(L.btnBuyPack, () => goBuy(e.x, "csomag")))
+                : szGomb(L.details, () => goTab("ads"));
+            return adSor(e.x, [meta], [jel], [muv]);
         });
-        nyitottak.forEach(({ f, x }) => {
-            sorok.push(sor("↗", "b", L.todoTransfer(adTitle(x)),
-                [h("span", { class: "mono" }, f.kozlemeny), ` · ${money(f.hatralevo > 0 ? f.hatralevo : f.osszeg)} · ${L.payDeadline(dateText(f.lejarMs))}`],
-                gombEl(L.btnTransfer, () => openBank(f, x))));
-        });
-        allapotok.forEach((e) => {
-            if (e.allapot === "expired") {
-                sorok.push(sor("+", "r", L.todoExpired(e.x.pozicio || "—"), `${L.adExpiredOn(dateText(e.x.lejaratMs))} · ${L.todoReappear}`,
-                    e.info.csomagElerheto ? gombEl(L.btnExtend, () => goBuy(e.x, "csomag"), true) : null));
-            } else if (e.allapot === "inactive") {
-                const ingyen = founderEligibleAd(e.x) ? gombEl(L.btnActivateFree, () => goBuy(e.x, "csomag"), true) : null;
-                const vasarol = e.info.csomagElerheto ? gombEl(L.btnBuyPack, () => goBuy(e.x, "csomag"), !ingyen) : null;
-                sorok.push(sor("+", "r", L.todoInactive(e.x.pozicio || "—"), L.todoInactiveMeta,
-                    ingyen || vasarol ? h("div", { class: "todo-btns" }, ingyen, vasarol) : null));
-            }
-        });
-        // A szüneteltetett hirdetés csak tájékoztatás (nincs teendő vele a weben), ezért a lista végére kerül.
-        allapotok.filter((e) => e.allapot === "paused").forEach((e) => {
-            sorok.push(sor("i", "b", L.todoPaused(e.x.pozicio || "—"), L.todoPausedMeta(dateText(e.x.lejaratMs)), null));
-        });
+        const lista = hirdetesek.length === 0 ? emptyBox(L.noAdsTitle, L.noAdsText) : h("section", { class: "szakasz" },
+            listaFej("", L.tabAds, L.colPlace, L.colStatus, L.colAct),
+            h("ul", { class: "lista" }, sorok),
+            hirdetesek.length > LEGFELJEBB ? h("div", { class: "lista-alja" }, szGomb(L.allAds(hirdetesek.length), () => goTab("ads"))) : null);
 
-        let teendok;
-        if (hirdetesek.length === 0) teendok = emptyBox(L.noAdsTitle, L.noAdsText);
-        else if (sorok.length === 0) teendok = emptyBox(L.todoNoneTitle, L.todoNoneText);
-        else teendok = h("div", { class: "card" }, sorok);
-
-        return h("div", null,
-            topline(L.ovTitle(d.cegNev || ""), L.ovSub),
+        return [
+            lapFej(L.tabOv, d.cegNev || L.ovSub, hirdetesek.length ? h("button", { class: "gomb vonalas", type: "button", onclick: () => goTab("buy") }, L.tabBuy, ik("nyil", "i-nyil")) : null),
             msgBox(),
-            csempek,
-            programBanners(),
-            h("div", { class: "sec" }, L.todoTitle),
-            teendok);
+            fo,
+            merok,
+            adatSav || savok ? h("div", { class: "savok" + (merok ? "" : " felul") }, adatSav, savok) : null,
+            lista];
     }
 
     function tabBuy() {
         const L = t();
         const d = S.data;
-        if (d.hirdetesek.length === 0) {
-            return h("div", null, topline(L.shopTitle, L.shopSub), flowStrip(),
-                h("div", { class: "empty-box" }, h("b", null, L.noAdsTitle), L.noAdsText));
-        }
+        if (d.hirdetesek.length === 0) return [lapFej(L.shopTitle, L.shopSub), emptyBox(L.noAdsTitle, L.noAdsText), flowStrip()];
         const kivalasztott = ad();
         const info = adInfo(kivalasztott);
         const hianyzik = d.hianyzoAdatok || [];
+        const utotag = isReverse() ? L.netSuffix : L.grossSuffix;
 
-        // 1. Hirdetés
-        const hirdetesLista = h("div", { role: "radiogroup", "aria-label": L.step1 },
-            d.hirdetesek.map((x) => {
-                const xi = adInfo(x);
-                const aktivMost = x.aktiv && x.lejaratMs > Date.now();
-                return h("button", {
-                    class: "opt" + (x.id === S.adId ? " sel" : ""), type: "button", role: "radio",
-                    "aria-checked": x.id === S.adId ? "true" : "false",
-                    onclick: () => { S.adId = x.id; S.mode = "csomag"; S.hl = ""; setMsg(null); ensureSelection(); render(); }
+        // 1. Hirdetés: a kiválasztott látszik, a többi a „Másik hirdetés” gombra nyílik ki.
+        const jelek = (x) => {
+            const xi = adInfo(x);
+            return [
+                x.aktiv && x.lejaratMs > Date.now() ? allapotJel("ok", `${L.statusActive} · ${L.daysLeft(xi.hatralevoNap)}`) : allapotJel("", L.statusInactive),
+                xi.nyitottak.length ? allapotJel("warn", L.pending) : null];
+        };
+        const listaNyitva = d.hirdetesek.length > 1 && S.adLista !== false;
+        const hirdetesResz = h("section", { class: "vas-lepes" }, h("h2", { class: "cim" }, L.step1, listaNyitva ? h("span", { class: "halk" }, L.chooseAd) : null),
+            listaNyitva
+                ? h("ul", { class: "valaszt" }, d.hirdetesek.map((x) => h("li", null, h("button", {
+                    class: "val hird", type: "button", "aria-current": x.id === S.adId ? "true" : null,
+                    onclick: () => { S.adId = x.id; S.mode = "csomag"; S.hl = ""; S.adLista = false; setMsg(null); ensureSelection(); render(); fokusz("masik"); }
                 },
-                    h("span", { class: "rad" }),
-                    h("span", { class: "opt-main" },
-                        h("span", { class: "opt-title", style: "display:block" }, [x.pozicio || "—", x.helyszin ? ` – ${x.helyszin}` : ""].join(""))),
-                    h("span", { class: "badges" },
-                        aktivMost
-                            ? h("span", { class: "badge b-active" }, `${L.statusActive} · ${L.daysLeft(xi.hatralevoNap)}`)
-                            : h("span", { class: "badge b-inactive" }, L.statusInactive),
-                        xi.nyitottak.length ? h("span", { class: "badge b-pending" }, L.pending) : null));
-            }));
+                    h("span", null, h("span", { class: "f" }, x.pozicio || "—"), x.helyszin ? h("span", { class: "m" }, x.helyszin) : null),
+                    h("span", { class: "j" }, jelek(x))))))
+                : h("div", { class: "doboz" },
+                    h("div", null, h("strong", null, kivalasztott.pozicio || "—"), kivalasztott.helyszin ? h("span", { class: "halk" }, kivalasztott.helyszin) : null),
+                    h("span", { class: "j" }, jelek(kivalasztott)),
+                    d.hirdetesek.length > 1 ? h("button", { class: "szgomb", type: "button", "data-f": "masik", onclick: () => { S.adLista = true; render(); } }, L.otherAd) : null));
 
         // Folyamatban lévő fizetések a kiválasztott hirdetésnél
-        const nyitottBlokkok = info.nyitottak.map((f) => h("div", { class: "open-box" },
-            h("div", { class: "t" }, L.openTitle),
-            h("div", { class: "m" }, L.openText(describePurchase(f.vasarlasTipus, f.csomagKod, f.kiemelesKod), money(f.hatralevo > 0 ? f.hatralevo : f.osszeg))),
-            h("button", { class: "btn secondary", type: "button", onclick: () => openBank(f, kivalasztott) }, L.openShow)));
+        const nyitottBlokkok = info.nyitottak.map((f) => uzenet("", [h("strong", null, L.openTitle),
+            L.openText(describePurchase(f.vasarlasTipus, f.csomagKod, f.kiemelesKod), money(f.hatralevo > 0 ? f.hatralevo : f.osszeg)),
+            h("div", null, szGomb(L.openShow, () => openBank(f, kivalasztott)))], "ora"));
 
         // Mód: csomag / csak kiemelés
         const lehetoseg = [];
         if (info.csomagElerheto) lehetoseg.push("csomag");
         if (info.kiemelesElerheto) lehetoseg.push("kiemeles");
         const modok = lehetoseg.length > 1
-            ? h("div", { class: "modes", role: "tablist" }, lehetoseg.map((m) => h("button", {
-                class: "mode" + (S.mode === m ? " sel" : ""), type: "button", role: "tab", "aria-selected": S.mode === m ? "true" : "false",
-                onclick: () => { S.mode = m; if (m === "kiemeles" && !S.hl) S.hl = (d.arak.kiemelesek[0] || {}).kod || ""; setMsg(null); render(); }
-            }, m === "csomag" ? L.modePack : L.modeHl)))
+            ? h("fieldset", { class: "vas-lepes mod-lepes" }, h("legend", { class: "sr" }, L.buyWhat), h("div", { class: "modok" }, lehetoseg.map((m) => h("label", { class: "mod" },
+                h("input", {
+                    type: "radio", name: "mod", id: `mod-${m}`, checked: S.mode === m,
+                    onchange: () => { S.mode = m; if (m === "kiemeles" && !S.hl) S.hl = (d.arak.kiemelesek[0] || {}).kod || ""; setMsg(null); render(); }
+                }), m === "csomag" ? L.modePack : L.modeHl))))
             : null;
+
+        const csomag = lehetoseg.length > 0 && S.mode === "csomag" ? ar(d.arak.csomagok, S.pack) : null;
+        const kiemeles = lehetoseg.length > 0 && S.hl ? ar(d.arak.kiemelesek, S.hl) : null;
+        // A szerver a hirdetésnél tovább tartó kiemelést elutasítja (kiemelesBelefer, HIGHLIGHT_LONGER_THAN_AD): ugyanez a számítás itt csak
+        // a választékot jelzi előre; a döntés a szerveré.
+        const belefer = (k) => {
+            const most = Date.now();
+            const lejar = kivalasztott.lejaratMs || 0;
+            const vege = csomag ? Math.max(lejar, most) + csomag.nap * DAY : lejar;
+            return Math.max(kivalasztott.kiemelesLejaratMs || 0, most) + k.nap * DAY <= vege;
+        };
+        const tulHosszu = !!kiemeles && !belefer(kiemeles);
 
         let vasarlasResz;
         if (lehetoseg.length === 0) {
-            vasarlasResz = h("div", { class: "note" }, info.nyitottak.length ? L.allOpen : L.hlNeedsActive);
+            vasarlasResz = h("p", { class: "halk vas-lepes" }, info.nyitottak.length ? L.allOpen : L.hlNeedsActive);
         } else {
-            const csomagGrid = h("div", { class: "grid4" }, d.arak.csomagok.map((c) => h("button", {
-                class: "pkg" + (S.pack === c.kod ? " sel" : ""), type: "button", "aria-pressed": S.pack === c.kod ? "true" : "false",
-                onclick: () => { S.pack = c.kod; setMsg(null); render(); }
-            }, h("div", { class: "n" }, packName(c.kod)), h("div", { class: "d" }, durationText(c.nap)), h("div", { class: "pr" }, money(listShown(c.ar))), h("div", { class: "pn" }, isReverse() ? L.netSuffix : L.grossSuffix))));
-            const hlOpciok = [];
-            if (S.mode === "csomag") {
-                hlOpciok.push(h("button", {
-                    class: "pkg" + (S.hl === "" ? " sel" : ""), type: "button", "aria-pressed": S.hl === "" ? "true" : "false",
-                    onclick: () => { S.hl = ""; setMsg(null); render(); }
-                }, h("div", { class: "n" }, L.none), h("div", { class: "d" }, " "), h("div", { class: "pr" }, money(0)), h("div", { class: "pn" }, "\u00a0")));
-            }
-            d.arak.kiemelesek.forEach((k) => hlOpciok.push(h("button", {
-                class: "pkg" + (S.hl === k.kod ? " sel" : ""), type: "button", "aria-pressed": S.hl === k.kod ? "true" : "false",
-                onclick: () => { S.hl = k.kod; setMsg(null); render(); }
-            }, h("div", { class: "n" }, durationText(k.nap)), h("div", { class: "d" }, " "), h("div", { class: "pr" }, money(listShown(k.ar))), h("div", { class: "pn" }, isReverse() ? L.netSuffix : L.grossSuffix))));
-            vasarlasResz = h("div", null,
-                S.mode === "csomag" ? [h("div", { class: "step" }, L.step2), csomagGrid] : null,
-                h("div", { class: "step" }, S.mode === "csomag" ? L.step3 : L.step2hl),
-                h("div", { class: "grid4" }, hlOpciok));
+            const valasz = (nev, id, kijelolt, cim, kozep, osszeg, fn, tilt) => h("label", { class: "val" + (tilt ? " nem" : "") },
+                h("input", { type: "radio", name: nev, id, checked: kijelolt, disabled: tilt, onchange: fn }),
+                h("span", { class: "f" }, cim), h("span", { class: "m" }, kozep), h("span", { class: "a szam" }, osszeg));
+            const csomagResz = S.mode !== "csomag" ? null : h("fieldset", { class: "vas-lepes" },
+                h("legend", null, L.step2, h("span", { class: "halk" }, utotag)),
+                h("div", { class: "valaszt" }, d.arak.csomagok.map((c) => valasz("csomag", `cs-${c.kod}`, S.pack === c.kod, durationText(c.nap), packName(c.kod), money(listShown(c.ar)),
+                    () => { S.pack = c.kod; setMsg(null); render(); }))));
+            // A kiemelés külön, választható extra: alapból nincs kijelölve, és a listája csak kérésre nyílik ki.
+            const hlOpciok = d.arak.kiemelesek.map((k) => {
+                const nemFer = !belefer(k);
+                return valasz("kiemeles", `ki-${k.kod}`, S.hl === k.kod, durationText(k.nap), nemFer ? L.hlNoFit : "", `${S.mode === "csomag" ? "+" : ""}${money(listShown(k.ar))}`,
+                    () => { S.hl = k.kod; setMsg(null); render(); }, nemFer && S.hl !== k.kod);
+            });
+            if (S.mode === "csomag") hlOpciok.unshift(valasz("kiemeles", "ki-nincs", S.hl === "", L.noHl, "", money(0), () => { S.hl = ""; setMsg(null); render(); }));
+            const nyitva = S.mode === "kiemeles" || S.hlNyitva;
+            const kiemelesResz = h("fieldset", { class: "vas-lepes" },
+                h("legend", null, S.mode === "csomag" ? L.step3 : L.step2hl, S.mode === "kiemeles" ? h("span", { class: "halk" }, utotag) : null),
+                S.mode === "csomag" ? h("button", { class: "lenyit", type: "button", "data-f": "lenyit", "aria-expanded": nyitva ? "true" : "false", onclick: () => { S.hlNyitva = !S.hlNyitva; render(); } },
+                    h("span", null, kiemeles ? `${durationText(kiemeles.nap)}, +${money(listShown(kiemeles.ar))}` : L.noHl), ik("le")) : null,
+                nyitva ? h("div", { class: "valaszt" }, hlOpciok) : null);
+            vasarlasResz = [csomagResz, kiemelesResz];
         }
 
         // Összegzés
-        const csomag = lehetoseg.length > 0 && S.mode === "csomag" ? ar(d.arak.csomagok, S.pack) : null;
-        const kiemeles = lehetoseg.length > 0 && S.hl ? ar(d.arak.kiemelesek, S.hl) : null;
         ensurePreview();
         const pv = currentPreview();
         const kedv = pv && pv.kedvezmeny && pv.arKedvezmennyel ? pv.kedvezmeny : null;
@@ -2815,89 +2383,87 @@
         const A = pv ? (hasznal ? pv.arKedvezmennyel : pv.ar) : null;
         // A szerver figyelmeztetése (pl. a külföldi cég uniós adószáma még nincs jóváhagyva): ilyenkor a fizetés nem indítható.
         const figy = pv && pv.figyelmeztetes && pv.figyelmeztetes !== "BILLING_DETAILS_MISSING" ? pv.figyelmeztetes : null;
-        const lehetVenni = lehetoseg.length > 0 && hianyzik.length === 0 && (S.mode === "csomag" ? !!csomag : !!kiemeles) && !S.previewBusy && !figy;
+        const lehetVenni = lehetoseg.length > 0 && hianyzik.length === 0 && (S.mode === "csomag" ? !!csomag : !!kiemeles) && !S.previewBusy && !figy && !tulHosszu;
         const cimkek = [];
         if (csomag) cimkek.push(L.packageLine(packName(csomag.kod), durationText(csomag.nap)));
         if (kiemeles) cimkek.push(L.highlightLine(durationText(kiemeles.nap)));
-        const sor = (cimke, ertek, osztaly) => h("div", { class: "sum-row" + (osztaly ? ` ${osztaly}` : "") }, h("span", null, cimke), h("span", null, ertek));
-        const sorok = [h("div", { class: "sum-row" }, h("span", { class: "sum-ad" }, [kivalasztott.pozicio || "—", kivalasztott.helyszin ? ` – ${kivalasztott.helyszin}` : ""].join("")))];
+        const sor = (cimke, ertek, osztaly) => h("div", { class: osztaly || null }, h("dt", null, cimke), h("dd", null, ertek));
+        const sorok = [];
         let osszeg;
         if (A) {
             // A tételek és az összegek a szerver árelőnézetéből jönnek; a feliratot itt, a kiválasztott nyelven adjuk.
             const tetelek = A.sorok.filter((s) => !s.kedvezmeny);
             const kedvSor = A.sorok.find((s) => s.kedvezmeny);
-            sorok.push(h("div", { class: "sum-sub" }, A.fordAdozas ? L.itemsNet : L.itemsGross));
-            tetelek.forEach((s, i) => sorok.push(sor(cimkek[i] || s.nev, money(s.osszeg))));
-            if (hasznal && kedvSor) {
-                sorok.push(sor(L.discLine(L.discCoupon, kedv.szazalek), `−${money(Math.abs(kedvSor.osszeg))}`, "neg"));
-            }
-            sorok.push(h("div", { class: "sum-div" }));
-            sorok.push(sor(L.net, money(A.netto), "muted"));
-            sorok.push(sor(A.fordAdozas ? L.vatReverse : L.vatLine(A.afaSzazalek), money(A.afa), "muted"));
+            tetelek.forEach((s, i) => sorok.push(sor(cimkek[i] || s.nev, money(s.osszeg), "eros")));
+            if (csomag && !kiemeles) sorok.push(sor(L.btnHighlight, L.none, "halvany"));
+            if (hasznal && kedvSor) sorok.push(sor(L.discLine(L.discCoupon, kedv.szazalek), `−${money(Math.abs(kedvSor.osszeg))}`, "minusz"));
+            sorok.push(sor(L.net, money(A.netto), "halvany"), sor(A.fordAdozas ? L.vatReverse : L.vatLine(A.afaSzazalek), money(A.afa), "halvany"));
             osszeg = A.osszeg;
         } else {
-            // Amíg az árelőnézet tölt (vagy nem érhető el), a listaárat mutatjuk; a fizetendő összeget a szerver a díjbekérőn állítja elő.
+            // Amíg az árelőnézet tölt (vagy nem érhető el), csak listaárat mutatunk, listaárként megnevezve; a fizetendő összeget a szerver
+            // a díjbekérőn állítja elő.
             if (csomag) sorok.push(sor(cimkek[0], money(listShown(csomag.ar))));
             if (kiemeles) sorok.push(sor(cimkek[csomag ? 1 : 0], money(listShown(kiemeles.ar))));
             osszeg = (csomag ? listShown(csomag.ar) : 0) + (kiemeles ? listShown(kiemeles.ar) : 0);
         }
         const kapcsolo = kedv ? h("button", {
-            class: "disc-toggle " + (hasznal ? "on" : "off"), type: "button", role: "switch", "aria-checked": hasznal ? "true" : "false",
+            class: "kupon", type: "button", role: "switch", "data-f": "kupon", "aria-checked": hasznal ? "true" : "false",
             onclick: () => { S.useDiscount = !S.useDiscount; setMsg(null); render(); }
         },
-            h("span", { class: "cb", "aria-hidden": "true" }, "✓"),
+            h("span", { class: "kapcs", "aria-hidden": "true" }),
             h("span", null,
-                h("b", null, L.discToggleTitle(L.discCoupon, kedv.szazalek)),
-                h("span", { class: "s" }, [L.discExpires(dateText(kedv.lejarMs)),
+                h("strong", null, L.discToggleTitle(L.discCoupon, kedv.szazalek)),
+                h("span", null, [L.discExpires(dateText(kedv.lejarMs)),
                     pv.elerhetoKedvezmenyDb > 1 ? L.discMore(pv.elerhetoKedvezmenyDb - 1) : null].filter(Boolean).join(" · ")),
-                hasznal ? null : h("span", { class: "s" }, L.discOffHint))) : null;
+                hasznal ? null : h("span", null, L.discOffHint))) : null;
         const jegyzetek = [];
-        if (csomag && info.hatralevoNap > 0) jegyzetek.push(h("div", { class: "note" }, L.extendNote(info.hatralevoNap)));
-        // A szerver ugyanígy számol (szamoldAktivalast): a kiemelés vége = a mostani kiemelés vége és a MA közül a későbbi + a kiemelés napjai,
-        // de a csomaggal együtt vett kiemelés nem tarthat tovább az új lejáratnál (= a mostani lejárat és a MA közül a későbbi + a csomag napjai).
-        if (csomag && kiemeles) {
-            const most = Date.now();
-            const ujLejaratMs = Math.max(kivalasztott.lejaratMs || 0, most) + csomag.nap * DAY;
-            const ujKiemelesMs = Math.max(kivalasztott.kiemelesLejaratMs || 0, most) + kiemeles.nap * DAY;
-            if (ujKiemelesMs > ujLejaratMs) jegyzetek.push(h("div", { class: "note" }, L.hlCapNote));
-        }
+        if (csomag && info.hatralevoNap > 0) jegyzetek.push(uzenet("csendes", L.extendNote(info.hatralevoNap), "info"));
 
         // B: a meghívással regisztrált cég a csomag mellett látja, hogy a kifizetés után kupont kap (a szerver adja: kikapcsolt programnál nincs).
         const sajatMeghivas = S.prog && S.prog.sajatMeghivas;
         if (csomag && sajatMeghivas && sajatMeghivas.allapot === "regisztralt" && sajatMeghivas.hataridoMs > Date.now()) {
-            jegyzetek.push(h("div", { class: "note ok-note" }, L.guestBuyNote(daysUntil(sajatMeghivas.hataridoMs), pb())));
+            jegyzetek.push(uzenet("ok", L.guestBuyNote(daysUntil(sajatMeghivas.hataridoMs), pb()), "kupon"));
         }
-        if (A && A.fordAdozas) jegyzetek.push(h("div", { class: "note" }, L.euNote));
-        if (figy) jegyzetek.push(h("div", { class: "error-box", role: "alert" }, payError({ message: figy })));
-        if (S.previewBusy) {
-            jegyzetek.push(h("div", { class: "sum-load" }, L.previewWait));
-        } else if (S.previewHiba && lehetoseg.length > 0) {
-            jegyzetek.push(h("div", { class: "note" }, `${L.previewFail} `,
-                h("button", { class: "link-btn", type: "button", onclick: () => { ensurePreview(true); render(); } }, L.previewRetry)));
+        if (A && A.fordAdozas) jegyzetek.push(uzenet("csendes", L.euNote, "info"));
+        if (figy) jegyzetek.push(uzenet("hiba", payError({ message: figy })));
+        if (tulHosszu) {
+            jegyzetek.push(uzenet("hiba", L.pHlTooLong));
+        } else if (S.previewHiba && !S.previewBusy && lehetoseg.length > 0) {
+            jegyzetek.push(uzenet("", [L.previewFail, h("div", null, h("button", { class: "szgomb", type: "button", "data-f": "ujra", onclick: () => { ensurePreview(true); render(); } }, L.previewRetry))]));
         }
+        const osszegCimke = A || S.previewBusy ? L.total : L.listTotal;
+        if (A) hirdet(`${L.total}: ${money(osszeg)}`);
 
-        const osszegzes = h("div", { class: "sum" },
-            h("h3", null, L.summary), kapcsolo, sorok,
-            h("div", { class: "tot" }, h("span", null, L.total), h("span", null, money(osszeg))),
+        const osszegzes = h("aside", { class: "ossz-oszlop" }, h("section", { class: "ossz", id: "osszegzes" },
+            h("h2", { id: "ossz-cim", tabindex: "-1" }, L.summary),
+            h("p", { class: "ossz-ad" }, h("strong", null, adTitle(kivalasztott)), sorok.length ? h("span", { class: "halk" }, A ? (A.fordAdozas ? L.itemsNet : L.itemsGross) : L.listPrice(isReverse())) : null),
+            sorok.length ? h("dl", { class: "sorok" }, sorok) : null,
+            sorok.length ? h("dl", { class: "vegossz" }, h("dt", null, osszegCimke),
+                S.previewBusy ? h("dd", { class: "nincs", "data-tolt": "1" }, L.previewWait) : h("dd", { class: A ? null : "nincs" }, money(osszeg))) : null,
+            kapcsolo,
             jegyzetek,
+            h("div", { class: "utal" }, h("strong", null, L.flow2T), h("p", null, L.nextStep), h("p", null, L.fine)),
             msgBox(),
-            h("button", { class: "btn", type: "button", disabled: !lehetVenni || S.busy, onclick: requestPayment }, S.busy ? L.reqBusy : L.reqBtn),
-            h("p", { class: "fine" }, L.fine));
+            h("button", { class: "gomb teli", type: "button", "data-f": "fizet", disabled: !lehetVenni || S.busy, onclick: requestPayment }, S.busy ? L.reqBusy : L.reqBtn, ik("nyil", "i-nyil"))),
+            trustLines());
 
-        return h("div", null,
-            topline(L.shopTitle, L.shopSub),
+        // Telefonon alul az összeg és az összegzéshez ugró gomb. Nem rendel meg semmit, csak odavisz.
+        const sav = lehetoseg.length ? h("div", { class: "fizsav", id: "fizsav" },
+            h("div", null, h("span", { class: "halk" }, osszegCimke), h("b", null, S.previewBusy ? "…" : money(osszeg))),
+            h("button", { class: "gomb", type: "button", "data-f": "sav", onclick: () => { const c = $("ossz-cim"); $("osszegzes").scrollIntoView({ behavior: nyugodt() ? "auto" : "smooth", block: "start" }); c.focus({ preventScroll: true }); } }, L.toSum, ik("nyil", "i-nyil"))) : null;
+
+        return [
+            lapFej(L.shopTitle, L.shopSub),
+            hianyzik.length ? uzenet("", [h("strong", null, L.missingTitle), L.missingText(hianyzik.map((k) => L.fields[k] || k).join(", "))]) : null,
+            h("div", { class: "vas" },
+                h("div", null, hirdetesResz, nyitottBlokkok, founderCard(kivalasztott, info), modok, vasarlasResz),
+                osszegzes),
             flowStrip(),
-            hianyzik.length ? h("div", { class: "warn-box" }, h("b", null, L.missingTitle), h("br"),
-                L.missingText(hianyzik.map((k) => L.fields[k] || k).join(", "))) : null,
-            h("div", { class: "layout" },
-                h("div", null,
-                    h("div", { class: "step first" }, L.step1), hirdetesLista,
-                    nyitottBlokkok, founderCard(kivalasztott, info), modok, vasarlasResz),
-                h("aside", { class: "side" }, osszegzes, trustLines())));
+            sav];
     }
 
     function emptyBox(cim, szoveg) {
-        return h("div", { class: "empty-box" }, h("b", null, cim), szoveg);
+        return h("div", { class: "ures" }, h("strong", null, cim), h("p", null, szoveg));
     }
 
     // ── Hirdetéseim fül ──
@@ -2905,96 +2471,80 @@
         const L = t();
         const d = S.data;
         const now = Date.now();
-        const tartalom = d.hirdetesek.length === 0
-            ? emptyBox(L.noAdsTitle, L.noAdsText)
-            : h("div", { class: "card" }, d.hirdetesek.map((x) => {
-                const info = adInfo(x);
-                const allapot = adState(x, now);
-                const nyitott = info.nyitottak[0] || null;
-                const hasIdeje = x.lejaratMs > now;
+        if (d.hirdetesek.length === 0) return [lapFej(L.adsTitle, L.adsSub), emptyBox(L.noAdsTitle, L.noAdsText)];
+        const sorok = d.hirdetesek.map((x) => {
+            const info = adInfo(x);
+            const allapot = adState(x, now);
+            const nyitott = info.nyitottak[0] || null;
+            const hasIdeje = x.lejaratMs > now;
 
-                const elso = [];
-                if (allapot === "active" || allapot === "paused") {
-                    elso.push(L.adExpires(dateText(x.lejaratMs)));
-                    if (allapot === "active" && x.kiemelesLejaratMs > now) elso.push(L.adHlUntil(dateText(x.kiemelesLejaratMs)));
-                } else if (allapot === "expired") {
-                    elso.push(L.adExpiredOn(dateText(x.lejaratMs)));
-                } else if (!nyitott) {
-                    elso.push(L.adNeverPaid);
-                }
+            const elso = [];
+            if (allapot === "active" || allapot === "paused") {
+                elso.push(L.adExpires(dateText(x.lejaratMs)));
+                if (allapot === "active" && x.kiemelesLejaratMs > now) elso.push(L.adHlUntil(dateText(x.kiemelesLejaratMs)));
+            } else if (allapot === "expired") {
+                elso.push(L.adExpiredOn(dateText(x.lejaratMs)));
+            } else if (!nyitott) {
+                elso.push(L.adNeverPaid);
+            }
 
-                const gombok = [];
-                if (info.csomagElerheto) {
-                    if (!nyitott && founderEligibleAd(x)) {
-                        gombok.push(h("button", { class: "mbtn primary", type: "button", onclick: () => goBuy(x, "csomag") }, L.btnActivateFree));
-                    }
-                    gombok.push(h("button", {
-                        class: "mbtn" + (hasIdeje || founderEligibleAd(x) ? "" : " primary"), type: "button", onclick: () => goBuy(x, "csomag")
-                    }, hasIdeje ? L.btnExtend : L.btnBuyPack));
-                }
-                if (allapot === "active" && info.kiemelesElerheto) {
-                    gombok.push(h("button", { class: "mbtn", type: "button", onclick: () => goBuy(x, "kiemeles") }, L.btnHighlight));
-                }
-                if (nyitott) {
-                    gombok.push(h("button", { class: "mbtn", type: "button", onclick: () => openBank(nyitott, x) }, L.btnTransfer));
-                }
+            const gombok = [];
+            if (nyitott) gombok.push(szGomb(L.btnTransfer, () => openBank(nyitott, x)));
+            if (info.csomagElerheto) {
+                if (!nyitott && founderEligibleAd(x)) gombok.push(szGomb(L.btnActivateFree, () => goBuy(x, "csomag")));
+                gombok.push(szGomb(hasIdeje ? L.btnExtend : L.btnBuyPack, () => goBuy(x, "csomag"), allapot === "active" && info.kiemelesElerheto));
+            }
+            if (allapot === "active" && info.kiemelesElerheto) gombok.push(szGomb(L.btnHighlight, () => goBuy(x, "kiemeles"), true));
 
-                return h("div", { class: "lrow" },
-                    h("div", { class: "lrow-main" },
-                        h("div", { class: "lrow-v" }, adTitle(x)),
-                        elso.length ? h("div", { class: "lrow-meta" }, elso.join(" · ")) : null,
-                        nyitott ? h("div", { class: "lrow-meta" }, L.adTransfer(nyitott.kozlemeny, dateText(nyitott.lejarMs))) : null),
-                    h("div", { class: "lrow-side" },
-                        h("span", { class: "badge " + (allapot === "active" ? "b-active" : allapot === "paused" ? "b-expired" : "b-inactive") }, L.adStatus[allapot]),
-                        nyitott ? h("span", { class: "badge b-pending" }, L.pending) : null,
-                        gombok));
-            }));
-        return h("div", null, topline(L.adsTitle, L.adsSub), tartalom);
+            return adSor(x, [elso.join(" · "), nyitott ? L.adTransfer(nyitott.kozlemeny, dateText(nyitott.lejarMs)) : ""],
+                [allapotJel(allapot === "active" ? "ok" : allapot === "expired" ? "hiba" : "", L.adStatus[allapot]), nyitott ? allapotJel("warn", L.pending) : null], gombok, true);
+        });
+        return [lapFej(L.adsTitle, L.adsSub), listaFej("", null, L.colPlace, L.colStatus, L.colAct, L.colAd), h("ul", { class: "lista" }, sorok)];
     }
 
     // ── Fizetések fül ──
-    const PAY_BADGE = { varakozik: "b-pending", reszleges: "b-pending", sikeres: "b-active", lezarva: "b-expired", lejart: "b-expired" };
+    const PAY_BADGE = { varakozik: "warn", reszleges: "warn", sikeres: "ok", lezarva: "", lejart: "" };
 
     function tabPay() {
         const L = t();
         const d = S.data;
         const now = Date.now();
         const lista = d.fizetesek || [];
-        const tartalom = lista.length === 0
-            ? emptyBox(L.payEmptyTitle, L.payEmptyText)
-            : h("div", { class: "card" }, lista.map((p) => {
-                // Ha a határidő már lejárt, de a rendszer még nem zárta le, a cégnek már lejártként mutatjuk.
-                const statusz = p.statusz === "varakozik" && p.lejarMs > 0 && p.lejarMs <= now ? "lejart" : p.statusz;
-                const nyitott = statusz === "varakozik" || statusz === "reszleges" ? findOpenPayment(p.kozlemeny) : null;
-                const mit = describePurchase(p.vasarlasTipus, p.csomagKod, p.kiemelesKod);
-                const cim = [p.pozicio ? adTitle(p) : L.deletedAd, mit].filter(Boolean).join(" · ");
-                const pdfGomb = (tipus, felirat) => {
-                    const foglalt = S.pdfBusy === `${p.kozlemeny}|${tipus}`;
-                    return h("button", {
-                        class: "pdfbtn", type: "button", disabled: !!S.pdfBusy, "aria-label": `${felirat} PDF`,
-                        onclick: () => downloadPdf(p.kozlemeny, tipus)
-                    }, h("span", { class: "pdftag", "aria-hidden": "true" }, "PDF"), foglalt ? L.pdfBusy : felirat);
-                };
-                const metaReszek = [];
-                if (p.letrehozvaMs > 0) metaReszek.push(dateText(p.letrehozvaMs));
-                if (p.kedvezmenySzazalek > 0) metaReszek.push(L.discBadge(p.kedvezmenySzazalek));
-                if (nyitott) metaReszek.push(L.payDeadline(dateText(nyitott.f.lejarMs)));
-                return h("div", { class: "lrow" },
-                    h("div", { class: "lrow-main" },
-                        h("div", { class: "lrow-v" }, cim),
-                        h("div", { class: "lrow-meta" }, h("span", { class: "mono" }, p.kozlemeny), metaReszek.length ? ` · ${metaReszek.join(" · ")}` : ""),
-                        statusz === "reszleges" && p.befizetve > 0 ? h("div", { class: "lrow-meta" }, `${L.alreadyPaid}: ${money(p.befizetve)}`) : null),
-                    h("div", { class: "lrow-side" },
-                        h("span", { class: "amt" }, money(p.osszeg)),
-                        h("span", { class: "badge " + (PAY_BADGE[statusz] || "b-expired") }, L.payStatus[statusz] || statusz),
-                        p.szamlaPdf === true ? pdfGomb("szamla", L.pdfSzamla) : null,
-                        // A határidő után már lejártként mutatott fizetés díjbekérője hamarosan törlődik: nem kínáljuk fel.
-                        p.dijbekeroPdf === true && statusz !== "lejart" ? pdfGomb("dijbekero", L.pdfDijbekero) : null,
-                        nyitott ? h("button", { class: "mbtn", type: "button", onclick: () => openBank(nyitott.f, nyitott.hirdetes) }, L.btnTransfer) : null));
-            }));
         const vanPdf = lista.some((p) => p.szamlaPdf === true || p.dijbekeroPdf === true);
-        return h("div", null, topline(L.payTitle, vanPdf ? `${L.paySub} ${L.paySubPdf}` : L.paySub), msgBox(), tartalom,
-            lista.length ? h("div", { class: "info-note" }, h("span", { "aria-hidden": "true" }, "ⓘ"), h("span", null, L.payNote)) : null);
+        const fej = lapFej(L.payTitle, vanPdf ? `${L.paySub} ${L.paySubPdf}` : L.paySub);
+        if (lista.length === 0) return [fej, msgBox(), emptyBox(L.payEmptyTitle, L.payEmptyText)];
+        const sorok = lista.map((p) => {
+            // Ha a határidő már lejárt, de a rendszer még nem zárta le, a cégnek már lejártként mutatjuk.
+            const statusz = p.statusz === "varakozik" && p.lejarMs > 0 && p.lejarMs <= now ? "lejart" : p.statusz;
+            const nyitott = statusz === "varakozik" || statusz === "reszleges" ? findOpenPayment(p.kozlemeny) : null;
+            const pdfGomb = (tipus, felirat) => {
+                const kulcs = `${p.kozlemeny}|${tipus}`;
+                return h("button", {
+                    class: "szgomb", type: "button", "data-f": kulcs, disabled: !!S.pdfBusy, "aria-label": `${felirat} PDF, ${p.kozlemeny}`,
+                    onclick: () => downloadPdf(p.kozlemeny, tipus)
+                }, ik("dok"), S.pdfBusy === kulcs ? L.pdfBusy : felirat);
+            };
+            const metaReszek = [];
+            if (p.letrehozvaMs > 0) metaReszek.push(dateText(p.letrehozvaMs));
+            if (p.kedvezmenySzazalek > 0) metaReszek.push(L.discBadge(p.kedvezmenySzazalek));
+            if (nyitott) metaReszek.push(L.payDeadline(dateText(nyitott.f.lejarMs)));
+            return h("li", null,
+                h("div", null,
+                    h("div", { class: "nev" }, p.pozicio ? adTitle(p) : L.deletedAd),
+                    h("div", { class: "meta" }, describePurchase(p.vasarlasTipus, p.csomagKod, p.kiemelesKod)),
+                    h("div", { class: "meta" }, h("span", { class: "mono" }, p.kozlemeny), metaReszek.length ? ` · ${metaReszek.join(" · ")}` : ""),
+                    statusz === "reszleges" && p.befizetve > 0 ? h("div", { class: "meta" }, `${L.alreadyPaid}: ${money(p.befizetve)}`) : null),
+                h("div", { class: "osszeg szam" }, money(p.osszeg)),
+                allapotJel(PAY_BADGE[statusz] || "", L.payStatus[statusz] || statusz),
+                h("div", { class: "muv" },
+                    nyitott ? szGomb(L.btnTransfer, () => openBank(nyitott.f, nyitott.hirdetes)) : null,
+                    p.szamlaPdf === true ? pdfGomb("szamla", L.pdfSzamla) : null,
+                    // A határidő után már lejártként mutatott fizetés díjbekérője hamarosan törlődik: nem kínáljuk fel.
+                    p.dijbekeroPdf === true && statusz !== "lejart" ? pdfGomb("dijbekero", L.pdfDijbekero) : null));
+        });
+        return [fej, msgBox(),
+            h("div", { class: "lista-fej fiz" }, h("span", null, L.colAd), h("span", { class: "jobbra" }, L.amount), h("span", null, L.colStatus), h("span", null, L.colAct)),
+            h("ul", { class: "lista fiz" }, sorok), h("p", { class: "jegyzet lista-alja" }, L.payNote)];
     }
 
     // ── Cégadatok fül (csak megjelenítés; a módosítás az appban történik) ──
@@ -3004,55 +2554,46 @@
         const c = d.cegAdatok || {};
         const hianyzik = d.hianyzoAdatok || [];
         const hiany = (...kulcsok) => kulcsok.some((k) => hianyzik.includes(k));
-        const mezo = (cimke, ertek, hianyzo) => h("div", { class: "frow" },
-            h("div", { class: "fk" }, cimke),
-            hianyzo ? h("div", { class: "fv miss" }, L.coMissing) : h("div", { class: "fv" }, ertek || "—"));
+        const adat = (cimke, ertek, hianyzo) => h("div", null, h("dt", null, cimke), h("dd", { class: hianyzo ? "hiany" : null }, hianyzo ? L.coMissing : ertek || "—"));
         const szamlazasiCim = [[c.iranyitoszam, c.varos].filter(Boolean).join(" "), c.cim].filter(Boolean).join(", ");
-        const email = (S.user && S.user.email) || "";
-        const mezok = [
-            mezo(L.coName, c.cegNev, hiany("companyName")),
-            mezo(L.coTax, c.adoszam, hiany("taxId")),
-            c.kozossegiAdoszam ? mezo(L.coEuTax, c.kozossegiAdoszam, false) : null,
-            mezo(L.coAddress, szamlazasiCim, hiany("szamlazasiIranyitoszam", "szamlazasiVaros", "szamlazasiCim")),
-            mezo(L.coCountry, c.orszag, false),
-            mezo(L.coEmail, c.kapcsolatiEmail, hiany("contactEmail")),
-            mezo(L.coLogin, email, false)
-        ];
-        return h("div", null,
-            topline(L.coTitle, L.coSub),
-            hianyzik.length ? h("div", { class: "warn-box" }, h("b", null, L.missingTitle), h("br"),
-                L.missingText(hianyzik.map((k) => L.fields[k] || k).join(", "))) : null,
-            h("div", { class: "card" },
-                h("div", { class: "hero" },
-                    avatar("big-av"),
-                    h("div", { class: "hero-main" },
-                        h("div", { class: "hero-name" }, c.cegNev || "—"),
-                        c.kapcsolatiEmail ? h("div", { class: "lrow-meta" }, L.coContact(c.kapcsolatiEmail)) : null),
-                    hianyzik.length === 0
-                        ? h("div", { class: "ok-line" }, L.coAllOk)
-                        : h("div", { class: "miss-line" }, L.coSomeMissing(hianyzik.length))),
-                h("div", { class: "fgrid" }, mezok)),
-            h("div", { class: "info-note" }, h("span", { "aria-hidden": "true" }, "ⓘ"), h("span", null, L.coNote)));
+        return [
+            lapFej(L.coTitle, L.coSub),
+            hianyzik.length ? uzenet("", [h("strong", null, L.missingTitle), L.missingText(hianyzik.map((k) => L.fields[k] || k).join(", "))]) : null,
+            h("div", { class: "ceg-fej" }, avatar("nagy"),
+                h("div", null, h("strong", null, c.cegNev || "—"), c.kapcsolatiEmail ? h("span", { class: "halk" }, L.coContact(c.kapcsolatiEmail)) : null),
+                hianyzik.length === 0 ? allapotJel("ok", L.coAllOk) : allapotJel("hiba", L.coSomeMissing(hianyzik.length))),
+            h("dl", { class: "adatok" },
+                adat(L.coName, c.cegNev, hiany("companyName")),
+                adat(L.coTax, c.adoszam, hiany("taxId")),
+                c.kozossegiAdoszam ? adat(L.coEuTax, c.kozossegiAdoszam, false) : null,
+                adat(L.coAddress, szamlazasiCim, hiany("szamlazasiIranyitoszam", "szamlazasiVaros", "szamlazasiCim")),
+                adat(L.coCountry, c.orszag, false),
+                adat(L.coEmail, c.kapcsolatiEmail, hiany("contactEmail")),
+                adat(L.coLogin, (S.user && S.user.email) || "", false)),
+            h("p", { class: "jegyzet szabalyok" }, L.coNote)];
     }
 
+    /** Egy adatsor (név – érték), kérésre másológombbal; a másolás eredményét szöveg és a képernyőolvasó is jelzi. */
     function kv(kulcs, ertek, opts = {}) {
-        const masol = opts.masol;
-        const gomb = masol ? h("button", { class: "copy", type: "button" }, t().copy) : null;
+        const L = t();
+        const felirat = h("span", null, L.copy);
+        const gomb = opts.masol ? h("button", { class: "szgomb", type: "button", "data-f": `masol-${kulcs}` }, felirat, h("span", { class: "sr" }, `: ${kulcs}`)) : null;
+        const ertekEl = h("dd", { class: [opts.nagy ? "nagy" : "", opts.kod ? "kod" : "", opts.osszeg ? "osszeg" : ""].filter(Boolean).join(" ") || null }, ertek);
         if (gomb) {
             gomb.addEventListener("click", async () => {
                 let ok = false;
                 try { await navigator.clipboard.writeText(ertek); ok = true; } catch (e) {
                     try {
                         const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = ertek;
-                        document.body.append(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+                        document.body.append(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); gomb.focus({ preventScroll: true });
                     } catch (e2) { ok = false; }
                 }
-                if (ok) { gomb.textContent = t().copied; gomb.classList.add("done"); setTimeout(() => { gomb.textContent = t().copy; gomb.classList.remove("done"); }, 1800); }
+                hirdet(ok ? `${L.copied}: ${kulcs}` : L.copyFail);
+                if (ok) { felirat.textContent = L.copied; gomb.classList.add("kesz"); setTimeout(() => { felirat.textContent = L.copy; gomb.classList.remove("kesz"); }, 1800); }
+                else { felirat.textContent = L.copyFail; getSelection().selectAllChildren(ertekEl); }
             });
         }
-        return h("div", { class: "kv-row" },
-            h("span", { class: "kv-k" }, kulcs),
-            h("span", { class: "kv-v" + (opts.nagy ? " big" : "") }, ertek, gomb));
+        return h("div", { class: "kv" }, h("dt", null, kulcs), ertekEl, gomb ? h("dd", { class: "muv" }, gomb) : null);
     }
 
     function viewBank() {
@@ -3061,36 +2602,42 @@
         const fizetendo = b.hatralevo > 0 ? b.hatralevo : b.osszeg;
         // Az összeg részletezése (mint a díjbekérőn): csak ha a szerver adta (régi fizetéseknél hiányzik) és nincs részleges befizetés.
         const reszletes = !(b.befizetve > 0) && Number.isFinite(b.netto) && Number.isFinite(b.afa);
-        const sorok = [];
+        const sor = (cimke, ertek, osztaly) => h("div", { class: osztaly || null }, h("dt", null, cimke), h("dd", null, ertek));
+        const reszletek = [];
         if (reszletes) {
             if (b.kedvezmenySzazalek > 0 && Number.isFinite(b.listaAr)) {
-                sorok.push(kv(L.listPrice(b.fordAdozas), money(b.listaAr)), kv(L.bDiscount(b.kedvezmenySzazalek), `−${money(b.kedvezmenyOsszeg)}`));
+                reszletek.push(sor(L.listPrice(b.fordAdozas), money(b.listaAr)), sor(L.bDiscount(b.kedvezmenySzazalek), `−${money(b.kedvezmenyOsszeg)}`, "minusz"));
             }
-            sorok.push(kv(L.net, money(b.netto)), kv(b.fordAdozas ? L.vatReverse : L.vatLine(27), money(b.afa)));
+            reszletek.push(sor(L.net, money(b.netto), "halvany"), sor(b.fordAdozas ? L.vatReverse : L.vatLine(27), money(b.afa), "halvany"));
         }
-        if (b.befizetve > 0) sorok.push(kv(L.alreadyPaid, money(b.befizetve)), kv(L.remaining, money(fizetendo), { nagy: true }));
-        else sorok.push(kv(L.amount, money(fizetendo), { nagy: true }));
-        sorok.push(
+        const adatok = [
+            kv(b.befizetve > 0 ? L.remaining : L.amount, money(fizetendo), { nagy: true }),
+            b.befizetve > 0 ? kv(L.alreadyPaid, money(b.befizetve), { osszeg: true }) : null,
             kv(L.beneficiary, "Infinity Gold Kft."),
             kv(L.bankName, b.bankNev),
-            kv(L.account, b.bankszamlaszam, { masol: true }),
-            kv(L.reference, b.kozlemeny, { masol: true }),
-            kv(L.deadline, dateText(b.lejarMs)));
-        return h("div", { class: "bank-wrap" },
-            h("span", { class: "status-pill" }, L.waiting(daysUntil(b.lejarMs))),
-            h("h1", null, L.bankTitle),
-            h("p", { class: "sub" }, [b.hirdetesCim, describePurchase(b.vasarlasTipus, b.csomagKod, b.kiemelesKod)].filter(Boolean).join(" · ")),
-            h("div", { class: "kv" }, sorok),
-            h("p", { class: "note" }, L.refMust),
-            h("p", { class: "note" }, L.afterPay),
-            // C: a meghívással regisztrált cég a rendelés után is látja, hogy a kifizetés után kupont írunk jóvá.
-            (S.prog && S.prog.sajatMeghivas && S.prog.sajatMeghivas.allapot === "regisztralt" && b.vasarlasTipus !== "kiemeles")
-                ? h("div", { class: "note ok-note" }, L.guestBankNote(pb())) : null,
-            (S.prog && S.prog.meghivo && S.prog.meghivas && S.prog.meghivas.allapot === "nyitott" && S.prog.meghivas.kuponSzabad > 0) ? h("div", { class: "invite-card" },
-                h("div", null, h("b", null, L.bnInviteTitle), h("span", null, L.bnInviteText(pb().kuponDb, pb().kuponSzazalek))),
-                h("button", { class: "mbtn", type: "button", onclick: () => goTab("inv") }, L.btnInvite)) : null,
-            h("button", { class: "btn", type: "button", onclick: () => goTab(b.from || "buy") },
-                b.from === "ads" ? L.backAdsTab : b.from === "pay" ? L.backPayTab : b.from === "ov" ? L.backOvTab : L.backToAds));
+            kv(L.account, b.bankszamlaszam, { masol: true, kod: true }),
+            kv(L.reference, b.kozlemeny, { masol: true, kod: true }),
+            kv(L.deadline, dateText(b.lejarMs))];
+        const lepes = (n, cim, szoveg) => h("li", null, h("span", { class: "kor" }, String(n)), h("div", null, h("strong", null, cim), h("p", null, szoveg)));
+        const meghivasNyitva = S.prog && S.prog.meghivo && S.prog.meghivas && S.prog.meghivas.allapot === "nyitott" && S.prog.meghivas.kuponSzabad > 0;
+        return [
+            h("div", { class: "lap-fej" },
+                h("div", null, h("h1", null, L.btnTransfer), h("p", { class: "al" }, [b.hirdetesCim, describePurchase(b.vasarlasTipus, b.csomagKod, b.kiemelesKod)].filter(Boolean).join(" · ")), allapotJel("warn kicsiben", L.waiting(daysUntil(b.lejarMs)))),
+                allapotJel("warn", L.waiting(daysUntil(b.lejarMs)))),
+            h("div", { class: "utalas" },
+                h("div", null,
+                    h("dl", { class: "kartya" }, adatok),
+                    reszletek.length ? h("section", { class: "reszletek" }, h("h2", null, L.amountDetails), h("dl", { class: "sorok" }, reszletek)) : null),
+                h("section", { class: "mostmi" },
+                    h("h2", null, L.nowTitle),
+                    h("ol", null, lepes(1, L.now1, L.refMust), lepes(2, L.now2, L.afterPay)),
+                    uzenet("csendes", L.notPaidYet, "info"),
+                    // C: a meghívással regisztrált cég a rendelés után is látja, hogy a kifizetés után kupont írunk jóvá.
+                    (S.prog && S.prog.sajatMeghivas && S.prog.sajatMeghivas.allapot === "regisztralt" && b.vasarlasTipus !== "kiemeles")
+                        ? uzenet("ok", L.guestBankNote(pb()), "kupon") : null,
+                    h("button", { class: "gomb", type: "button", onclick: () => goTab(b.from || "buy") },
+                        b.from === "ads" ? L.backAdsTab : b.from === "pay" ? L.backPayTab : b.from === "ov" ? L.backOvTab : L.backToAds, ik("nyil", "i-nyil")))),
+            meghivasNyitva ? h("div", { class: "savok alul" }, mkBanner("", "ajandek", L.bnInviteTitle, L.bnInviteText(pb().kuponDb, pb().kuponSzazalek), null, [szGomb(L.btnInvite, () => goTab("inv"))])) : null];
     }
 
     function openBank(f, hirdetes) {
@@ -3170,16 +2717,32 @@
     }
 
     // ───────────────────────── Indítás ─────────────────────────
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
-        S.lang = b.dataset.lang;
+    $("nyelv").addEventListener("change", () => {
+        S.lang = $("nyelv").value;
         try { localStorage.setItem("vjob_lang", S.lang); } catch (e) { /* nem baj */ }
+        // Ha a címben van nyelv, az is kövesse a választást (frissítéskor különben a régi nyelv jönne vissza).
+        const cim = new URL(location.href);
+        if (cim.searchParams.has("lang")) { cim.searchParams.set("lang", S.lang); history.replaceState(null, "", cim); }
         render();
-    }));
+    });
     async function logout() {
         try { await signOut(auth); } catch (e) { /* az onAuthStateChanged úgyis kezeli */ }
     }
     $("logout-btn").addEventListener("click", logout);
     $("theme-btn").addEventListener("click", () => setTheme(currentTheme() === "dark" ? "light" : "dark"));
+    $("menu-gomb").addEventListener("click", () => menuNyit(!$("fej").classList.contains("nyitva")));
+    $("fiok-gomb").addEventListener("click", () => fiokNyit($("fiok-menu").hidden));
+    document.addEventListener("keydown", (e) => {
+        S.hasznalta = true;
+        if (e.key !== "Escape") return;
+        const gomb = !$("fiok-menu").hidden ? $("fiok-gomb") : $("fej").classList.contains("nyitva") ? $("menu-gomb") : null;
+        menuZar();
+        if (gomb) gomb.focus();
+    });
+    document.addEventListener("pointerdown", (e) => {
+        S.hasznalta = true;
+        if (!e.target.closest("#fiok")) fiokNyit(false);
+    });
 
     onAuthStateChanged(auth, (user) => {
         S.user = user;
