@@ -390,7 +390,7 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
     .par { gap: 10px; } .kocka { border-radius: 18px; } .kocka.hely { margin-top: 28px; } .kocka figcaption { padding: 60px 14px 14px; } .kocka strong { font-size: 1.125rem; } .kocka figcaption > span { font-size: .875rem; line-height: 1.4; display: block; }
     .csere { width: 58px; height: 58px; margin: -29px; border-width: 5px; top: calc(50% + 14px); } .csere .ik { width: 22px; height: 22px; } .par-lab { justify-content: flex-start; }
     .menet li { gap: 16px; } .artabla tbody th { padding-block: 18px; } .artabla td { font-size: 1rem; } .hogyan, .ossz, .kartya { border-radius: 20px; } .kiem-arak ul { display: grid; gap: 6px; } .kiem-arak li { display: flex; justify-content: space-between; }
-    .teendo { padding: 20px; gap: 14px; } .teendo-ik { width: 44px; height: 44px; } .teendo-ik .ik { width: 22px; height: 22px; } .teendo > div:not(.teendo-g) { flex-basis: calc(100% - 60px); } .teendo .gomb { min-width: 0; } .lap-fej { flex-wrap: nowrap; align-items: start; gap: 12px; } .lap-fej > div:first-child { flex: 1 1 auto; } .lap-fej > .allapot { display: none; } .allapot.kicsiben { display: inline-flex; margin-top: 14px; } .lap-gombok { flex: none; } .lap-gombok .gomb { display: none; }
+    .teendo { padding: 20px; gap: 14px; } .teendo-ik { width: 44px; height: 44px; } .teendo-ik .ik { width: 22px; height: 22px; } .teendo > div:not(.teendo-g) { flex-basis: calc(100% - 60px); } .teendo .gomb { min-width: 0; } .lap-fej { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0 12px; } .lap-fej > div:first-child { display: contents; } .lap-fej > div:first-child > * { grid-column: 1 / -1; } .lap-fej > div:first-child > h1 { grid-column: 1; } .lap-gombok { grid-column: 2; grid-row: 1; } .allapot.kicsiben { justify-self: start; } .lap-fej > .allapot { display: none; } .allapot.kicsiben { display: inline-flex; margin-top: 14px; } .lap-gombok { flex: none; } .lap-gombok .gomb { display: none; }
     .val { grid-template-columns: 22px minmax(0, 1fr) auto; padding: 12px 16px; gap: 0 14px; } .val .m { grid-column: 2; grid-row: 2; font-size: .9375rem; line-height: 1.35; } .val .f { grid-row: 1; } .val .a { grid-row: 1 / span 2; grid-column: 3; } .val input { grid-row: 1 / span 2; } .val.hird { grid-template-columns: minmax(0, 1fr); gap: 8px; } .val.hird .j { justify-content: flex-start; } .val .m:empty { display: none; }
     .doboz, .lenyit { padding-inline: 18px; } .kv { grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding-block: 14px; } .kv dt { grid-column: 1 / -1; font-size: .9375rem; } .meghivott .kv { grid-template-columns: minmax(0, auto) auto; }
     .bel-kep { grid-template-columns: minmax(0, 1fr); padding: 28px 24px 0; } .telefon { margin-inline: auto; width: min(100%, 280px); max-height: 360px; } .bel-kep-sz { padding-bottom: 8px; } .bel-kep-sz .cap { padding-top: 14px; }
@@ -404,7 +404,7 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
     h1 { font-size: 2rem; }
     h2, .arak-fej h2 { font-size: 1.5rem; }
     .fej-in, .lap-fej, .valto { flex-wrap: wrap; }
-    .lap-fej > div:first-child { flex-basis: 100%; }
+    .lap-fej > div:first-child > h1 { grid-column: 1 / -1; } .lap-gombok { grid-column: 1 / -1; grid-row: auto; }
     .lab .nt { white-space: normal; }
     .artabla thead { display: none; }
     .artabla tbody tr { display: grid; padding-block: 14px; border-bottom: 1px solid var(--vonal); }

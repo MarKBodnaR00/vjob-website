@@ -2444,7 +2444,8 @@
             jegyzetek,
             h("div", { class: "utal" }, h("strong", null, L.flow2T), h("p", null, L.nextStep), h("p", null, L.fine)),
             msgBox(),
-            h("button", { class: "gomb teli", type: "button", "data-f": "fizet", disabled: !lehetVenni || S.busy, onclick: requestPayment }, S.busy ? L.reqBusy : L.reqBtn, ik("nyil", "i-nyil"))),
+            // Ha ehhez a hirdetéshez ingyenes aktiválás jár, a fizetős gomb visszafogottabb (az ingyenes van elöl).
+            h("button", { class: "gomb teli" + (founderEligibleAd(kivalasztott) ? " vonalas" : ""), type: "button", "data-f": "fizet", disabled: !lehetVenni || S.busy, onclick: requestPayment }, S.busy ? L.reqBusy : L.reqBtn, ik("nyil", "i-nyil"))),
             trustLines());
 
         // Telefonon alul az összeg és az összegzéshez ugró gomb. Nem rendel meg semmit, csak odavisz.

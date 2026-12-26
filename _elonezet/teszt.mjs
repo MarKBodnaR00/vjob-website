@@ -244,6 +244,8 @@ T("billentyűzet: ugrás a tartalomhoz, menük, Escape", async (nyit) => {
 });
 T("billentyűzet: csomagváltás nyíllal, a fókusz marad", async (nyit) => { const p = await nyit(venni()); await p.locator("#cs-kozepes").check(); await kesz(p); await p.locator("#cs-kozepes").focus(); await p.keyboard.press("ArrowDown"); await kesz(p); biztos(await p.locator("#cs-teljes").isChecked() && await p.evaluate(() => document.activeElement.id) === "cs-teljes", "fókusz: " + await p.evaluate(() => document.activeElement.id)); });
 
+T("csökkentett mozgásnál minden azonnal a végső állapotban van", async (nyit) => { const p = await nyit("/csomagok.html", { reducedMotion: "reduce" }); biztos(await p.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length) === 0, "fut animáció"); for (const s of ["h1", "main img >> nth=0", "main img >> nth=1"]) biztos(await p.locator(s).first().evaluate((e) => { let o = 1; for (let x = e; x; x = x.parentElement) o *= +getComputedStyle(x).opacity; return o; }) === 1, "nem látszik: " + s); });
+
 // --resz=2/3: a tesztek egy része (így több ablakban, egyszerre futtatható)
 const [resz, ossz] = (process.argv.find((x) => x.startsWith("--resz=")) || "--resz=1/1").slice(7).split("/").map(Number);
 const sor = feladatok.filter((_f, i) => i % ossz === resz - 1);
