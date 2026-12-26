@@ -1,0 +1,13 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vjob-business-elonezet",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "_elonezet/szerver.mjs"
+      ],
+      "port": 8124
+    }
+  ]
+}
