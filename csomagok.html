@@ -1,903 +1,255 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" data-lang="hu" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VJob – Hirdetés-csomagok</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #07060E;
-            color: #e2e0f0;
-            min-height: 100vh;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #0D0B1E 0%, #1A0A2E 100%);
-            border-bottom: 1px solid rgba(180, 80, 255, 0.2);
-            padding: 20px 24px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(10px);
-        }
-
-        .header-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .logo-icon {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: 900;
-            color: white;
-            box-shadow: 0 0 20px rgba(180, 80, 255, 0.4);
-        }
-
-        .logo-text {
-            font-size: 22px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #C084FC, #E879F9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .lang-switcher {
-            display: flex;
-            gap: 6px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 10px;
-            padding: 4px;
-        }
-
-        .lang-btn {
-            padding: 6px 14px;
-            border: none;
-            border-radius: 7px;
-            background: transparent;
-            color: rgba(255,255,255,0.45);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .lang-btn.active {
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            color: white;
-            box-shadow: 0 2px 10px rgba(180, 80, 255, 0.4);
-        }
-
-        .lang-btn:hover:not(.active) {
-            color: rgba(255,255,255,0.75);
-            background: rgba(255,255,255,0.07);
-        }
-
-        .content {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 48px 24px 80px;
-        }
-
-        .hero {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, rgba(139,47,201,0.2), rgba(217,70,239,0.12));
-            border: 1px solid rgba(180,80,255,0.35);
-            border-radius: 20px;
-            padding: 6px 16px;
-            font-size: 12px;
-            color: #C084FC;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 18px;
-        }
-
-        .hero-title {
-            font-size: 34px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #C084FC, #E879F9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 10px;
-        }
-
-        .hero-subtitle {
-            font-size: 15px;
-            color: rgba(255,255,255,0.55);
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 18px;
-            padding: 24px 20px;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .card:hover {
-            border-color: rgba(180,80,255,0.4);
-            background: rgba(139,47,201,0.06);
-            transform: translateY(-3px);
-        }
-
-        .card.featured {
-            background: linear-gradient(160deg, rgba(139,47,201,0.18), rgba(217,70,239,0.1));
-            border: 2px solid rgba(217,70,239,0.5);
-            position: relative;
-        }
-
-        .card.featured:hover {
-            border-color: rgba(217,70,239,0.8);
-        }
-
-        .featured-badge {
-            position: absolute;
-            top: -13px;
-            left: 20px;
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            color: white;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 8px;
-        }
-
-        .card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            background: rgba(139,47,201,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-        }
-
-        .card-icon svg {
-            width: 20px;
-            height: 20px;
-            stroke: #C084FC;
-        }
-
-        .card.featured .card-icon {
-            background: rgba(217,70,239,0.22);
-        }
-
-        .card.featured .card-icon svg {
-            stroke: #E879F9;
-        }
-
-        .card-name {
-            font-size: 13px;
-            color: rgba(255,255,255,0.5);
-            font-weight: 600;
-        }
-
-        .card-price {
-            font-size: 26px;
-            font-weight: 800;
-            color: #fff;
-            margin: 8px 0 2px;
-        }
-
-        .card-duration {
-            font-size: 12px;
-            color: rgba(255,255,255,0.35);
-            margin-bottom: 18px;
-        }
-
-        .card-cta {
-            margin-top: auto;
-            display: block;
-            text-align: center;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 10px;
-            padding: 10px 12px;
-            color: rgba(255,255,255,0.8);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .card.featured .card-cta {
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            border: none;
-            color: white;
-            box-shadow: 0 4px 16px rgba(180,80,255,0.35);
-        }
-
-        .highlight-bar {
-            background: rgba(139,47,201,0.08);
-            border: 1px solid rgba(180,80,255,0.15);
-            border-radius: 16px;
-            padding: 18px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 40px;
-        }
-
-        .highlight-label {
-            font-size: 14px;
-            color: rgba(255,255,255,0.75);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .highlight-label svg {
-            width: 16px;
-            height: 16px;
-            stroke: #E879F9;
-            flex-shrink: 0;
-        }
-
-        .highlight-price {
-            font-size: 16px;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .highlight-price span {
-            font-size: 12px;
-            color: rgba(255,255,255,0.4);
-            font-weight: 400;
-        }
-
-        .download-section {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .download-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 16px;
-        }
-
-        .download-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .store-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            color: white;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 12px 24px;
-            border-radius: 12px;
-            text-decoration: none;
-            box-shadow: 0 4px 20px rgba(180,80,255,0.35);
-            transition: transform 0.2s;
-        }
-
-        .store-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .price-note {
-            font-size: 12.5px;
-            color: rgba(255,255,255,0.5);
-            line-height: 1.55;
-            text-align: center;
-            margin: -22px auto 36px;
-            max-width: 640px;
-        }
-
-        .prog-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 40px;
-        }
-
-        .prog-card {
-            background: rgba(139,47,201,0.08);
-            border: 1px solid rgba(180,80,255,0.2);
-            border-radius: 16px;
-            padding: 20px 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .prog-card.founder {
-            background: rgba(0,200,120,0.07);
-            border-color: rgba(0,200,120,0.3);
-        }
-
-        .prog-card h3 { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.35; }
-        .prog-card p { font-size: 13.5px; color: rgba(255,255,255,0.68); line-height: 1.6; }
-        .prog-card .fine { font-size: 12px; color: rgba(255,255,255,0.45); }
-        .prog-card .fine a { color: #C084FC; }
-        .prog-card .prog-cta { margin-top: auto; }
-
-        [data-when][hidden], [data-prog][hidden], .fk-slot[hidden] { display: none !important; }
-
-        /* ── Alapító helyek: élő számláló kártya. Csak akkor jelenik meg, ha a szerver kiadja az adatot (a program lezárása után nem adja). ── */
-        .fk-slot { max-width: 460px; margin: 0 auto 22px; }
-        .fk { --h: #fff; --mut2: rgba(255,255,255,.5); --mut3: rgba(255,255,255,.66); --line2: rgba(255,255,255,.12); --line3: rgba(255,255,255,.16); --acc: #C084FC; --ok: #00eda0;
-            --g1: #8B2FC9; --g2: #D946EF; --fk-tint: rgba(139,47,201,.28); --fk-tint2: rgba(217,70,239,.14); --fk-bd: rgba(136,0,255,.25); --fk-sh: rgba(139,47,201,.16);
-            position: relative; overflow: hidden; border-radius: 22px; padding: 20px 20px 18px; text-align: left;
-            border: 1px solid var(--fk-bd); box-shadow: 0 10px 36px var(--fk-sh);
-            background: radial-gradient(120% 90% at 0% 0%, var(--fk-tint), transparent 55%), radial-gradient(90% 80% at 100% 100%, var(--fk-tint2), transparent 60%), #0D0B1A; }
-        .fk.sur { --g1: #F59E0B; --g2: #F43F5E; --fk-tint: rgba(245,158,11,.20); --fk-tint2: rgba(244,63,94,.14); --fk-bd: rgba(245,158,11,.45); --fk-sh: rgba(244,63,94,.14); }
-        .fk.tele { --g1: #FBBF24; --g2: #F472B6; --fk-tint: rgba(251,191,36,.16); --fk-tint2: rgba(244,114,182,.14); --fk-bd: rgba(251,191,36,.40); --fk-sh: rgba(251,191,36,.12); }
-        .fk-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-        .fk-badge { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; padding: 6px 11px; border-radius: 999px; background: linear-gradient(135deg, var(--g1), var(--g2)); }
-        .fk-live { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
-        .fk-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: fkPulz 1.8s infinite; }
-        .fk.tele .fk-live { color: var(--mut2); } .fk.tele .fk-live i { background: var(--mut2); animation: none; }
-        @keyframes fkPulz { 0% { box-shadow: 0 0 0 0 rgba(0,237,160,.55); } 70% { box-shadow: 0 0 0 9px rgba(0,237,160,0); } 100% { box-shadow: 0 0 0 0 rgba(0,237,160,0); } }
-        .fk-hero { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
-        .fk-big { font-size: 72px; font-weight: 900; line-height: .9; letter-spacing: -.04em; min-width: .9em; background: linear-gradient(135deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .fk.sur .fk-big { animation: fkDob 1.6s ease-in-out infinite; }
-        @keyframes fkDob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-        .fk-ht { font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--h); }
-        .fk-ht small { display: block; font-size: 13.5px; font-weight: 500; color: var(--mut3); margin-top: 3px; }
-        .fk-end { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; margin: 4px 0 6px; background: linear-gradient(135deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .fk-endsub { color: var(--mut3); margin-bottom: 18px; font-size: 14px; }
-        .fk-seats { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
-        .fk-seat { aspect-ratio: 1; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--mut2); opacity: .75; border: 1.5px dashed var(--line3); }
-        .fk-seat.f { opacity: 1; color: #fff; border: 1.5px solid transparent; background: linear-gradient(135deg, var(--g1), var(--g2)); box-shadow: 0 2px 10px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25); animation: fkBe .45s cubic-bezier(.2,.9,.3,1.3) backwards; animation-delay: calc(var(--i) * 28ms); }
-        @keyframes fkBe { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .fk-seat.next { opacity: 1; color: var(--h); border: 1.5px solid var(--g2); animation: fkFeny 1.8s ease-in-out infinite; }
-        @keyframes fkFeny { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,70,239,0); } 50% { box-shadow: 0 0 14px 2px rgba(217,70,239,.5); } }
-        .fk.sur .fk-seat:not(.f) { border-color: rgba(245,158,11,.6); }
-        .fk.sur .fk-seat.next { animation-name: fkFeny2; }
-        @keyframes fkFeny2 { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); } 50% { box-shadow: 0 0 14px 2px rgba(244,63,94,.6); } }
-        .fk.tele .fk-seat.f { position: relative; }
-        .fk.tele .fk-seat.f::after { content: ""; position: absolute; inset: 0; border-radius: 7px; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); background-size: 250% 100%; animation: fkCsill 3.2s linear infinite; animation-delay: calc(var(--i) * 70ms); }
-        @keyframes fkCsill { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-        .fk-bar { height: 7px; border-radius: 99px; background: var(--line2); overflow: hidden; margin: 14px 0 8px; }
-        .fk-bar b { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--g1), var(--g2)); width: var(--w); }
-        .fk-barl { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--mut3); }
-        .fk-barl strong { color: var(--h); }
-        .fk-offer { margin-top: 16px; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--h); }
-        .fk-cond { margin-top: 6px; font-size: 12.5px; color: var(--mut2); line-height: 1.5; }
-        .fk details { margin-top: 12px; border-top: 1px solid var(--line2); padding-top: 10px; }
-        .fk summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--acc); list-style: none; display: flex; align-items: center; gap: 6px; }
-        .fk summary::-webkit-details-marker { display: none; }
-        .fk summary::before { content: "+"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--acc); font-size: 12px; line-height: 1; }
-        .fk details[open] summary::before { content: "\2013"; }
-        .fk details p { margin-top: 8px; font-size: 12.5px; color: var(--mut2); line-height: 1.55; }
-        @media (max-width: 460px) { .fk-seats { grid-template-columns: repeat(6, minmax(0, 1fr)); } .fk-big { font-size: 62px; } }
-        @media (prefers-reduced-motion: reduce) { .fk *, .fk *::after { animation: none !important; transition: none !important; } }
-
-        @media (max-width: 700px) {
-            .prog-grid { grid-template-columns: 1fr; }
-            .price-note { margin-top: -26px; }
-        }
-
-        .secure-note {
-            text-align: center;
-            font-size: 12px;
-            color: rgba(255,255,255,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .secure-note svg {
-            width: 13px;
-            height: 13px;
-            stroke: rgba(255,255,255,0.3);
-        }
-
-        .footer {
-            text-align: center;
-            padding: 24px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            color: rgba(255,255,255,0.2);
-            font-size: 12px;
-        }
-
-        .highlight-levels {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 18px;
-        }
-
-        .hl-chip {
-            font-size: 16px;
-            font-weight: 700;
-            color: #fff;
-            white-space: nowrap;
-        }
-
-        .hl-chip span {
-            font-size: 12px;
-            color: rgba(255,255,255,0.6);
-            font-weight: 400;
-        }
-
-        .how { margin-bottom: 36px; }
-
-        .how-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fff;
-            text-align: center;
-            margin-bottom: 16px;
-        }
-
-        .how-steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .how-step {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.09);
-            border-radius: 16px;
-            padding: 18px;
-        }
-
-        .how-n {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #8B2FC9, #D946EF);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-
-        .how-step h3 {
-            font-size: 14px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 6px;
-        }
-
-        .how-step p {
-            font-size: 12.5px;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.68);
-        }
-
-        .how-cta {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .good-to-know {
-            margin-top: 22px;
-            background: rgba(139,47,201,0.06);
-            border: 1px solid rgba(180,80,255,0.15);
-            border-radius: 16px;
-            padding: 18px 22px;
-        }
-
-        .good-to-know h3 {
-            font-size: 14px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .good-to-know ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .good-to-know li {
-            font-size: 12.5px;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.7);
-            display: flex;
-            gap: 8px;
-        }
-
-        .good-to-know li::before {
-            content: '•';
-            color: #E879F9;
-            flex-shrink: 0;
-        }
-
-        .good-to-know a { color: #C084FC; }
-
-        .lang-content { display: none; }
-        .lang-content.active { display: block; }
-
-        @media (max-width: 600px) {
-            .hero-title { font-size: 26px; }
-            .header-inner { flex-direction: column; align-items: flex-start; }
-            .how-steps { grid-template-columns: 1fr; }
-        }
-    </style>
-
-
-<!-- ─── /BARION PIXEL ─── -->
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Csomagok és árak – VJob Business</title>
+<meta name="description" content="Videós álláshirdetés a VJobon: hirdetési csomagok 24 órától 30 napig, bruttó árakkal. Fizetés banki átutalással, belépés a céges fiókba.">
+<script>
+    // Téma és nyelv a festés előtt, hogy ne villanjon. Nyelv: ?lang= → a korábbi választás → magyar. Téma: a korábbi választás → sötét.
+    (function () {
+        var gy = document.documentElement, tema = "dark", ny = new URLSearchParams(location.search).get("lang");
+        try {
+            if (localStorage.getItem("vjob_theme") === "light") tema = "light";
+            if (!/^(hu|en|de)$/.test(ny || "")) ny = localStorage.getItem("vjob_lang");
+        } catch (e) { /* nem baj */ }
+        if (!/^(hu|en|de)$/.test(ny || "")) ny = "hu";
+        gy.setAttribute("data-theme", tema); gy.setAttribute("data-lang", ny); gy.lang = ny;
+    })();
+</script>
+<link rel="preload" href="assets/font/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/business.css">
 </head>
 <body>
 
-<header class="header">
-    <div class="header-inner">
-        <div class="logo-area">
-            <div class="logo-icon">V</div>
-            <span class="logo-text">VJob</span>
-        </div>
-        <div class="lang-switcher">
-            <button class="lang-btn active" onclick="setLang('hu', this)">HU</button>
-            <button class="lang-btn" onclick="setLang('en', this)">EN</button>
-            <button class="lang-btn" onclick="setLang('de', this)">DE</button>
-        </div>
+<header class="fej sotet" id="fej">
+<div class="fej-in tart">
+    <a class="marka" href="./" aria-label="VJob Business"><img src="assets/img/v-jel.webp" width="192" height="158" alt=""><span class="marka-job">Job</span><span class="marka-b">Business</span></a>
+    <nav class="fej-nav" id="menu" aria-label="Menü">
+        <a href="#top" data-cel="top"><span data-ny="hu">Cégeknek</span><span data-ny="en" lang="en">For companies</span><span data-ny="de" lang="de">Für Unternehmen</span></a>
+        <a href="#arak" data-cel="arak"><span data-ny="hu">Csomagok és árak</span><span data-ny="en" lang="en">Packages and prices</span><span data-ny="de" lang="de">Pakete und Preise</span></a>
+        <a class="csak-mobil" href="business/?lang=hu" data-l><span data-ny="hu">Belépés a céges fiókba</span><span data-ny="en" lang="en">Log in to your company account</span><span data-ny="de" lang="de">Anmelden im Firmenkonto</span></a>
+        <button class="csak-mobil" type="button" data-tema><svg class="ik i-nap" aria-hidden="true"><use href="assets/ikonok.svg#nap"></use></svg><svg class="ik i-hold" aria-hidden="true"><use href="assets/ikonok.svg#hold"></use></svg><span data-ny="hu">Világos vagy sötét megjelenés</span><span data-ny="en" lang="en">Light or dark theme</span><span data-ny="de" lang="de">Helles oder dunkles Design</span></button>
+    </nav>
+    <div class="fej-jobb">
+        <select class="nyelv" id="nyelv" aria-label="Nyelv / Language / Sprache"><option value="hu">HU</option><option value="en">EN</option><option value="de">DE</option></select>
+        <button class="ikongomb tema" type="button" data-tema><svg class="ik i-nap" aria-hidden="true"><use href="assets/ikonok.svg#nap"></use></svg><svg class="ik i-hold" aria-hidden="true"><use href="assets/ikonok.svg#hold"></use></svg><span class="sr"><span data-ny="hu">Világos vagy sötét megjelenés</span><span data-ny="en" lang="en">Light or dark theme</span><span data-ny="de" lang="de">Helles oder dunkles Design</span></span></button>
+        <a class="gomb vonalas" href="business/?lang=hu" data-l><span data-ny="hu">Belépés</span><span data-ny="en" lang="en">Log in</span><span data-ny="de" lang="de">Anmelden</span><svg class="ik i-nyil" aria-hidden="true"><use href="assets/ikonok.svg#nyil"></use></svg></a>
+        <button class="ikongomb" id="menu-gomb" type="button" aria-expanded="false" aria-controls="menu"><svg class="ik" aria-hidden="true"><use href="assets/ikonok.svg#menu"></use></svg><span class="sr"><span data-ny="hu">Menü</span><span data-ny="en" lang="en">Menu</span><span data-ny="de" lang="de">Menü</span></span></button>
     </div>
+</div>
 </header>
 
-<div class="content">
+<main id="top">
 
-<!-- ═══════════════ HUNGARIAN ═══════════════ -->
-<div class="lang-content active" id="lang-hu">
-    <div class="hero">
-        <div class="hero-badge">HIRDETÉS-CSOMAGOK</div>
-        <div class="hero-title">Válassza ki a csomagját</div>
-        <div class="hero-subtitle">Adja fel hirdetését percek alatt, fizessen biztonságosan banki átutalással</div>
-    </div>
-
-    <div class="cards-grid">
-        <a class="card" href="business/?lang=hu">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-2 4-2 7a4 4 0 0 0 8 0c0-3-2-4-2-6 0 2-1 3-2 3 0-2 0-3-2-4z"></path><path d="M9 16a3 3 0 0 0 6 0c0-1.5-1-2.5-1-4-1 1-1.5 1.5-2 1.5-.5-1.5-1-2-1-3-1.5 1-2 3-2 5.5z"></path></svg></div>
-            <div class="card-name">Sürgős</div>
-            <div class="card-price">3 900 Ft</div>
-            <div class="card-duration">24 óra aktív</div>
-            <div class="card-cta">Vásárlás</div>
-        </a>
-        <a class="card" href="business/?lang=hu">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></div>
-            <div class="card-name">Rövid</div>
-            <div class="card-price">10 900 Ft</div>
-            <div class="card-duration">7 nap aktív</div>
-            <div class="card-cta">Vásárlás</div>
-        </a>
-        <a class="card featured" href="business/?lang=hu">
-            <div class="featured-badge">Legnépszerűbb</div>
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
-            <div class="card-name">Közepes</div>
-            <div class="card-price">18 900 Ft</div>
-            <div class="card-duration">14 nap aktív</div>
-            <div class="card-cta">Vásárlás</div>
-        </a>
-        <a class="card" href="business/?lang=hu">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l4 3 6-7 6 7 4-3-2 11H4L2 9z"></path></svg></div>
-            <div class="card-name">Teljes</div>
-            <div class="card-price">29 900 Ft</div>
-            <div class="card-duration">30 nap aktív</div>
-            <div class="card-cta">Vásárlás</div>
-        </a>
-    </div>
-
-    <div class="highlight-bar">
-        <span class="highlight-label"><svg viewBox="0 0 24 24" fill="#E879F9" stroke="none"><path d="M12 2.5l1.9 5.8a2.2 2.2 0 0 0 1.4 1.4l5.8 1.9-5.8 1.9a2.2 2.2 0 0 0-1.4 1.4L12 21.5l-1.9-5.8a2.2 2.2 0 0 0-1.4-1.4L2.9 12.4l5.8-1.9a2.2 2.2 0 0 0 1.4-1.4L12 2.5z"></path><path d="M5 3v3.5M3.25 4.75h3.5" stroke="#C084FC" stroke-width="1.5" stroke-linecap="round"></path><path d="M19 16.5v3.5M17.25 18.25h3.5" stroke="#C084FC" stroke-width="1.5" stroke-linecap="round"></path></svg>Kiemelés — extra láthatóság bármelyik csomag mellé</span>
-        <span class="highlight-levels"><span class="hl-chip">+3 490 Ft <span>/ 7 nap</span></span><span class="hl-chip">+5 990 Ft <span>/ 14 nap</span></span><span class="hl-chip">+10 990 Ft <span>/ 30 nap</span></span></span>
-    </div>
-
-    <div class="price-note">Az árak bruttó árak, a 27% ÁFÁ-t tartalmazzák. Másik uniós tagállami, közösségi adószámmal rendelkező cégnél ugyanezek nettó összege a fizetendő (fordított adózás).</div>
-
-    <div class="fk-slot" data-fk="hu" hidden></div>
-
-    <div class="prog-grid">
-        <div class="prog-card founder" data-when="open" hidden>
-            <h3>Alapító program: az első hirdetése 30 napig ingyenes</h3>
-            <p>Az első 30 cég az első hirdetését 30 napig ingyen használhatja (az ingyenes időszak az aktiváláskor indul, adószámonként egyszer vehető igénybe). Utána a hirdetés a szokásos módon inaktívvá válik, a folytatáshoz csomagot kell vásárolni; az ingyenes időszak nem alakul át automatikusan fizetős szolgáltatássá.</p>
-            <p class="fine">A részletes feltételeket az <a href="terms.html">ÁSZF</a> tartalmazza.</p>
-            <div class="prog-cta"><a class="store-btn" href="business/?lang=hu">Belépés és aktiválás</a></div>
-        </div>
-        <div class="prog-card" data-prog="invite" hidden>
-            <h3>Hívjon meg egy céget, és kapjon kupont</h3>
-            <p>Ha az Ön által meghívott cég a regisztrációtól számított 14 napon belül megrendeli és kifizeti az első hirdetési csomagját, Ön 2 db, a meghívott cég 1 db 15%-os kupont kap (60 napig érvényes, rendelésenként egy kupon használható). A meghívás az első fizetett csomag aktiválása után nyílik meg, mindenki számára ugyanabban a meghatározott időszakban működik, és meghívásokkal legfeljebb 10 kupont szerezhet. A meghívó linkjét belépés után a Meghívás fülön találja.</p>
-            <p class="fine">A részletes feltételeket az <a href="terms.html">ÁSZF</a> tartalmazza.</p>
-            <div class="prog-cta"><a class="store-btn" href="business/?lang=hu">Belépés</a></div>
+<!-- ═══ Céges bemutató ═══ -->
+<section class="nyito tart">
+<div class="nyito-racs">
+    <div>
+        <p class="kicker"><span data-ny="hu">Videós álláshirdetések</span><span data-ny="en" lang="en">Video job ads</span><span data-ny="de" lang="de">Stellenanzeigen mit Video</span></p>
+        <h1><span data-ny="hu">A jó jelölt <em>is választ.</em></span><span data-ny="en" lang="en">Good candidates <em>choose, too.</em></span><span data-ny="de" lang="de">Gute Leute <em>wählen auch.</em></span></h1>
+        <p class="bev"><span data-ny="hu">A jelölt videón mutatja meg, mihez ért. Ön bemutatja a munkahelyet és megadja a bért. Ha mindketten érdeklődnek, indulhat a beszélgetés.</span><span data-ny="en" lang="en">Candidates show on video what they can do. You present the workplace and state the pay. If both sides are interested, the conversation can start.</span><span data-ny="de" lang="de">Kandidaten zeigen im Video, was sie können. Sie stellen den Arbeitsplatz vor und nennen den Lohn. Haben beide Seiten Interesse, kann das Gespräch beginnen.</span></p>
+        <div class="nyito-gombok">
+            <a class="gomb" href="#arak"><span data-ny="hu">Csomagok és árak</span><span data-ny="en" lang="en">Packages and prices</span><span data-ny="de" lang="de">Pakete und Preise</span><svg class="ik i-nyil" aria-hidden="true"><use href="assets/ikonok.svg#nyil"></use></svg></a>
+            <a class="szgomb feher" href="business/?lang=hu" data-l><span data-ny="hu">Már van hirdetésem</span><span data-ny="en" lang="en">I already have an ad</span><span data-ny="de" lang="de">Ich habe schon eine Anzeige</span><svg class="ik i-nyil" aria-hidden="true"><use href="assets/ikonok.svg#nyil"></use></svg></a>
         </div>
     </div>
-
-    <div class="how">
-        <div class="how-title">Hogyan történik a vásárlás?</div>
-        <div class="how-steps"><div class="how-step"><div class="how-n">1</div><h3>Csomag kiválasztása</h3><p>Lépjen be ugyanazzal a fiókkal, mint az alkalmazásban, és válassza ki a hirdetést, a csomagot és – ha szeretné – a kiemelést. A végösszeget a fizetés előtt látja.</p></div><div class="how-step"><div class="how-n">2</div><h3>Banki átutalás</h3><p>Az átutalási adatokat a képernyőn és e-mailben is megkapja. A fizetési határidő 10 nap, a közlemény megadása kötelező.</p></div><div class="how-step"><div class="how-n">3</div><h3>Automatikus aktiválás</h3><p>A befizetés beérkezése után a hirdetés automatikusan aktiválódik, és e-mailben értesítjük.</p></div></div>
-        <div class="how-cta"><a class="store-btn" href="business/?lang=hu">Belépés és vásárlás</a></div>
-        <div class="good-to-know">
-            <h3>Jó tudni</h3>
-            <ul><li><span>A csomag nem automatikusan megújuló: lejáratkor a hirdetés inaktívvá válik. Hosszabbításnál a hirdetés hátralévő ideje hozzáadódik az új csomag idejéhez.</span></li><li><span>A kiemelés a csomaggal együtt, vagy aktív hirdetéshez külön is megvásárolható. A csomaggal együtt vett kiemelés legfeljebb a hirdetés lejáratáig tart.</span></li><li><span>Az aktivált csomag díja nem téríthető vissza (kivéve a Szolgáltatás technikai hibája esetén). Részletek: <a href="terms.html">ÁSZF</a> 10–11. pont.</span></li></ul>
+    <div>
+        <div class="par" id="par">
+            <figure class="kocka jelolt">
+                <img id="kep-jelolt" src="assets/img/jelolt-raktaros-550.webp" srcset="assets/img/jelolt-raktaros-360.webp 360w, assets/img/jelolt-raktaros-550.webp 550w" sizes="(max-width: 599px) 45vw, 320px" width="550" height="917" alt="" fetchpriority="high">
+                <figcaption><strong id="sz-jelolt">A jelölt</strong><span id="al-jelolt">Raktáros, Miskolc</span></figcaption>
+            </figure>
+            <figure class="kocka hely">
+                <img id="kep-hely" src="assets/img/munkahely-raktaros-550.webp" srcset="assets/img/munkahely-raktaros-360.webp 360w, assets/img/munkahely-raktaros-550.webp 550w" sizes="(max-width: 599px) 45vw, 320px" width="550" height="917" alt="">
+                <figcaption><strong><span data-ny="hu">A munkahely</span><span data-ny="en" lang="en">The workplace</span><span data-ny="de" lang="de">Der Arbeitsplatz</span></strong><span id="al-hely">Raktár, délelőtti műszak</span></figcaption>
+            </figure>
+            <span class="csere" aria-hidden="true"><svg class="ik" aria-hidden="true"><use href="assets/ikonok.svg#csere"></use></svg></span>
         </div>
+        <div class="par-lab"><span class="halk"><span data-ny="hu">Illusztráció</span><span data-ny="en" lang="en">Illustration</span><span data-ny="de" lang="de">Illustration</span></span><div class="valto" id="valto" role="group" aria-label="Példa"></div></div>
     </div>
-
-    <div class="download-section">
-        <div class="download-title">Töltse le a VJob alkalmazást</div>
-        <div class="download-buttons">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.vjob.app">Google Play</a>
-            <a class="store-btn" href="https://apps.apple.com/app/vjob/idXXXXXXXXX">App Store</a>
-        </div>
-    </div>
-
-    <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Biztonságos fizetés banki átutalással, a Számlázz.hu rendszerén keresztül · Az árak bruttó árak</div>
 </div>
+</section>
 
-<!-- ═══════════════ ENGLISH ═══════════════ -->
-<div class="lang-content" id="lang-en">
-    <div class="hero">
-        <div class="hero-badge">JOB POSTING PACKAGES</div>
-        <div class="hero-title">Choose your package</div>
-        <div class="hero-subtitle">Post your job listing in minutes, pay securely via bank transfer</div>
+<div class="tart"><div class="menet"><ol>
+    <li><span class="n">1</span><span><span data-ny="hu"><strong>Hirdetés</strong> <span class="halk">az alkalmazásban</span></span><span data-ny="en" lang="en"><strong>Job ad</strong> <span class="halk">in the app</span></span><span data-ny="de" lang="de"><strong>Anzeige</strong> <span class="halk">in der App</span></span></span></li>
+    <li><span class="n">2</span><span><span data-ny="hu"><strong>Csomagválasztás</strong> <span class="halk">itt, a weben</span></span><span data-ny="en" lang="en"><strong>Package</strong> <span class="halk">here, on the web</span></span><span data-ny="de" lang="de"><strong>Paketwahl</strong> <span class="halk">hier im Web</span></span></span></li>
+    <li><span class="n">3</span><span><span data-ny="hu"><strong>Aktiválás</strong> <span class="halk">az utalás beérkezése után</span></span><span data-ny="en" lang="en"><strong>Activation</strong> <span class="halk">once the transfer arrives</span></span><span data-ny="de" lang="de"><strong>Aktivierung</strong> <span class="halk">nach Zahlungseingang</span></span></span></li>
+</ol></div></div>
+
+<!-- ═══ Árlista – az árak forrása a szerver árlistája (functions/arlista.js az app repójában); a végösszeget mindig a szerver számolja. ═══ -->
+<section class="arak tart" id="arak">
+<div class="arak-fej">
+    <div>
+        <h2><span data-ny="hu">Hirdetési csomagok</span><span data-ny="en" lang="en">Ad packages</span><span data-ny="de" lang="de">Anzeigenpakete</span></h2>
+        <p><span data-ny="hu">Egy hirdetéshez válassza ki, mennyi ideig legyen látható.</span><span data-ny="en" lang="en">Choose how long one job ad should be visible.</span><span data-ny="de" lang="de">Wählen Sie, wie lange eine Stellenanzeige sichtbar sein soll.</span></p>
     </div>
-
-    <div class="cards-grid">
-        <a class="card" href="business/?lang=en">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-2 4-2 7a4 4 0 0 0 8 0c0-3-2-4-2-6 0 2-1 3-2 3 0-2 0-3-2-4z"></path><path d="M9 16a3 3 0 0 0 6 0c0-1.5-1-2.5-1-4-1 1-1.5 1.5-2 1.5-.5-1.5-1-2-1-3-1.5 1-2 3-2 5.5z"></path></svg></div>
-            <div class="card-name">Urgent</div>
-            <div class="card-price">3,900 HUF</div>
-            <div class="card-duration">Active for 24 hours</div>
-            <div class="card-cta">Buy</div>
-        </a>
-        <a class="card" href="business/?lang=en">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></div>
-            <div class="card-name">Short</div>
-            <div class="card-price">10,900 HUF</div>
-            <div class="card-duration">Active for 7 days</div>
-            <div class="card-cta">Buy</div>
-        </a>
-        <a class="card featured" href="business/?lang=en">
-            <div class="featured-badge">Most popular</div>
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
-            <div class="card-name">Medium</div>
-            <div class="card-price">18,900 HUF</div>
-            <div class="card-duration">Active for 14 days</div>
-            <div class="card-cta">Buy</div>
-        </a>
-        <a class="card" href="business/?lang=en">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l4 3 6-7 6 7 4-3-2 11H4L2 9z"></path></svg></div>
-            <div class="card-name">Full</div>
-            <div class="card-price">29,900 HUF</div>
-            <div class="card-duration">Active for 30 days</div>
-            <div class="card-cta">Buy</div>
-        </a>
-    </div>
-
-    <div class="highlight-bar">
-        <span class="highlight-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path></svg>Highlight — extra visibility for any package</span>
-        <span class="highlight-levels"><span class="hl-chip">+3,490 HUF <span>/ 7 days</span></span><span class="hl-chip">+5,990 HUF <span>/ 14 days</span></span><span class="hl-chip">+10,990 HUF <span>/ 30 days</span></span></span>
-    </div>
-
-    <div class="price-note">Prices are gross prices and include 27% VAT. For companies from another EU member state with an EU VAT number, the same amount net of VAT is payable (reverse charge).</div>
-
-    <div class="fk-slot" data-fk="en" hidden></div>
-
-    <div class="prog-grid">
-        <div class="prog-card founder" data-when="open" hidden>
-            <h3>Founder programme: your first ad is free for 30 days</h3>
-            <p>The first 30 companies can use their first ad free of charge for 30 days (the free period starts at activation and can be used once per tax number). After that the ad becomes inactive in the usual way and a package must be purchased to continue; the free period does not turn into a paid service automatically.</p>
-            <p class="fine">The detailed conditions are in the <a href="terms.html">Terms</a></p>
-            <div class="prog-cta"><a class="store-btn" href="business/?lang=en">Sign in and activate</a></div>
-        </div>
-        <div class="prog-card" data-prog="invite" hidden>
-            <h3>Invite a company and get coupons</h3>
-            <p>If the company you invite orders and pays for its first advertising package within 14 days of registering, you get 2 coupons and the invited company gets 1 coupon, worth 15% each (valid for 60 days, one coupon per order). Inviting opens after the activation of your first paid package, runs in the same fixed period for everyone, and you can earn at most 10 coupons through invitations. You can find your invite link in the Invite tab after signing in.</p>
-            <p class="fine">The detailed conditions are in the <a href="terms.html">Terms</a></p>
-            <div class="prog-cta"><a class="store-btn" href="business/?lang=en">Sign in</a></div>
-        </div>
-    </div>
-
-    <div class="how">
-        <div class="how-title">How does purchasing work?</div>
-        <div class="how-steps"><div class="how-step"><div class="how-n">1</div><h3>Choose a package</h3><p>Sign in with the same account you use in the app, then choose the job ad, the package and, if you wish, a highlight. You see the total before you pay.</p></div><div class="how-step"><div class="how-n">2</div><h3>Bank transfer</h3><p>You receive the transfer details on screen and by e-mail. The payment deadline is 10 days, and the payment reference is required.</p></div><div class="how-step"><div class="how-n">3</div><h3>Automatic activation</h3><p>Once the payment arrives, the ad is activated automatically and we notify you by e-mail.</p></div></div>
-        <div class="how-cta"><a class="store-btn" href="business/?lang=en">Sign in and purchase</a></div>
-        <div class="good-to-know">
-            <h3>Good to know</h3>
-            <ul><li><span>A package does not renew automatically: when it expires, the ad becomes inactive. When you extend, the ad's remaining time is added to the new package.</span></li><li><span>A highlight can be bought together with a package, or separately for an active ad. A highlight bought together with a package lasts at most until the ad expires.</span></li><li><span>The fee for an activated package is non-refundable (except in case of a technical fault of the Service). Details: <a href="terms.html">Terms</a>, sections 10–11.</span></li></ul>
-        </div>
-    </div>
-
-    <div class="download-section">
-        <div class="download-title">Download the VJob app</div>
-        <div class="download-buttons">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.vjob.app">Google Play</a>
-            <a class="store-btn" href="https://apps.apple.com/app/vjob/idXXXXXXXXX">App Store</a>
-        </div>
-    </div>
-
-    <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Secure payment via bank transfer, processed through Számlázz.hu · Prices shown are gross (VAT included, where applicable)</div>
+    <p class="jegyzet"><span data-ny="hu">Bruttó árak, forintban (HUF)</span><span data-ny="en" lang="en">Gross prices in Hungarian forints (HUF)</span><span data-ny="de" lang="de">Bruttopreise in ungarischen Forint (HUF)</span></p>
 </div>
-
-<!-- ═══════════════ GERMAN ═══════════════ -->
-<div class="lang-content" id="lang-de">
-    <div class="hero">
-        <div class="hero-badge">STELLENANZEIGEN-PAKETE</div>
-        <div class="hero-title">Wählen Sie Ihr Paket</div>
-        <div class="hero-subtitle">Veröffentlichen Sie Ihre Stellenanzeige in Minuten, bezahlen Sie sicher per Banküberweisung</div>
+<div class="arak-racs">
+<div>
+    <table class="artabla">
+        <thead><tr><th scope="col"><span data-ny="hu">Időtartam</span><span data-ny="en" lang="en">Duration</span><span data-ny="de" lang="de">Laufzeit</span></th><th scope="col"><span data-ny="hu">Csomag</span><span data-ny="en" lang="en">Package</span><span data-ny="de" lang="de">Paket</span></th><th scope="col" class="ar"><span data-ny="hu">Bruttó ár</span><span data-ny="en" lang="en">Gross price</span><span data-ny="de" lang="de">Bruttopreis</span></th></tr></thead>
+        <tbody>
+            <tr><th scope="row"><span data-ny="hu">24 óra</span><span data-ny="en" lang="en">24 hours</span><span data-ny="de" lang="de">24 Stunden</span></th><td><span data-ny="hu">Sürgős</span><span data-ny="en" lang="en">Urgent</span><span data-ny="de" lang="de">Dringend</span></td><td class="ar szam"><span data-ny="hu">3 900 Ft</span><span data-ny="en" lang="en">3,900 HUF</span><span data-ny="de" lang="de">3.900 Ft</span></td></tr>
+            <tr><th scope="row"><span data-ny="hu">7 nap</span><span data-ny="en" lang="en">7 days</span><span data-ny="de" lang="de">7 Tage</span></th><td><span data-ny="hu">Rövid</span><span data-ny="en" lang="en">Short</span><span data-ny="de" lang="de">Kurz</span></td><td class="ar szam"><span data-ny="hu">10 900 Ft</span><span data-ny="en" lang="en">10,900 HUF</span><span data-ny="de" lang="de">10.900 Ft</span></td></tr>
+            <tr><th scope="row"><span data-ny="hu">14 nap</span><span data-ny="en" lang="en">14 days</span><span data-ny="de" lang="de">14 Tage</span></th><td><span data-ny="hu">Közepes</span><span data-ny="en" lang="en">Medium</span><span data-ny="de" lang="de">Mittel</span></td><td class="ar szam"><span data-ny="hu">18 900 Ft</span><span data-ny="en" lang="en">18,900 HUF</span><span data-ny="de" lang="de">18.900 Ft</span></td></tr>
+            <tr><th scope="row"><span data-ny="hu">30 nap</span><span data-ny="en" lang="en">30 days</span><span data-ny="de" lang="de">30 Tage</span></th><td><span data-ny="hu">Teljes</span><span data-ny="en" lang="en">Full</span><span data-ny="de" lang="de">Voll</span></td><td class="ar szam"><span data-ny="hu">29 900 Ft</span><span data-ny="en" lang="en">29,900 HUF</span><span data-ny="de" lang="de">29.900 Ft</span></td></tr>
+        </tbody>
+    </table>
+    <div class="kiem-arak">
+        <h3><span data-ny="hu">Kiemelés</span><span data-ny="en" lang="en">Highlight</span><span data-ny="de" lang="de">Hervorhebung</span></h3><span class="halk"><span data-ny="hu">Választható extra</span><span data-ny="en" lang="en">Optional extra</span><span data-ny="de" lang="de">Optionales Extra</span></span>
+        <ul>
+            <li><span><span data-ny="hu">7 nap</span><span data-ny="en" lang="en">7 days</span><span data-ny="de" lang="de">7 Tage</span></span><b class="szam"><span data-ny="hu">+3 490 Ft</span><span data-ny="en" lang="en">+3,490 HUF</span><span data-ny="de" lang="de">+3.490 Ft</span></b></li>
+            <li><span><span data-ny="hu">14 nap</span><span data-ny="en" lang="en">14 days</span><span data-ny="de" lang="de">14 Tage</span></span><b class="szam"><span data-ny="hu">+5 990 Ft</span><span data-ny="en" lang="en">+5,990 HUF</span><span data-ny="de" lang="de">+5.990 Ft</span></b></li>
+            <li><span><span data-ny="hu">30 nap</span><span data-ny="en" lang="en">30 days</span><span data-ny="de" lang="de">30 Tage</span></span><b class="szam"><span data-ny="hu">+10 990 Ft</span><span data-ny="en" lang="en">+10,990 HUF</span><span data-ny="de" lang="de">+10.990 Ft</span></b></li>
+        </ul>
+        <p class="jegyzet"><span data-ny="hu">Extra láthatóság bármelyik csomag mellé. A választható időtartam a hirdetés lejáratától függ.</span><span data-ny="en" lang="en">Extra visibility for any package. The durations you can choose depend on when the ad expires.</span><span data-ny="de" lang="de">Zusätzliche Sichtbarkeit für jedes Paket. Die wählbare Dauer hängt vom Ablauf der Anzeige ab.</span></p>
+        <p class="jegyzet"><span data-ny="hu">Az árak bruttó árak, a 27% ÁFÁ-t tartalmazzák. Másik uniós tagállami, közösségi adószámmal rendelkező cégnél ugyanezek nettó összege a fizetendő (fordított adózás).</span><span data-ny="en" lang="en">Prices are gross prices and include 27% VAT. For companies from another EU member state with an EU VAT number, the same amount net of VAT is payable (reverse charge).</span><span data-ny="de" lang="de">Die Preise sind Bruttopreise und enthalten 27 % MwSt. Für Unternehmen aus einem anderen EU-Mitgliedstaat mit EU-Umsatzsteuer-ID ist derselbe Betrag netto zu zahlen (Reverse-Charge-Verfahren).</span></p>
     </div>
-
-    <div class="cards-grid">
-        <a class="card" href="business/?lang=de">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-2 4-2 7a4 4 0 0 0 8 0c0-3-2-4-2-6 0 2-1 3-2 3 0-2 0-3-2-4z"></path><path d="M9 16a3 3 0 0 0 6 0c0-1.5-1-2.5-1-4-1 1-1.5 1.5-2 1.5-.5-1.5-1-2-1-3-1.5 1-2 3-2 5.5z"></path></svg></div>
-            <div class="card-name">Dringend</div>
-            <div class="card-price">3.900 Ft</div>
-            <div class="card-duration">24 Stunden aktiv</div>
-            <div class="card-cta">Kaufen</div>
-        </a>
-        <a class="card" href="business/?lang=de">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></div>
-            <div class="card-name">Kurz</div>
-            <div class="card-price">10.900 Ft</div>
-            <div class="card-duration">7 Tage aktiv</div>
-            <div class="card-cta">Kaufen</div>
-        </a>
-        <a class="card featured" href="business/?lang=de">
-            <div class="featured-badge">Am beliebtesten</div>
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg></div>
-            <div class="card-name">Mittel</div>
-            <div class="card-price">18.900 Ft</div>
-            <div class="card-duration">14 Tage aktiv</div>
-            <div class="card-cta">Kaufen</div>
-        </a>
-        <a class="card" href="business/?lang=de">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l4 3 6-7 6 7 4-3-2 11H4L2 9z"></path></svg></div>
-            <div class="card-name">Voll</div>
-            <div class="card-price">29.900 Ft</div>
-            <div class="card-duration">30 Tage aktiv</div>
-            <div class="card-cta">Kaufen</div>
-        </a>
-    </div>
-
-    <div class="highlight-bar">
-        <span class="highlight-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path></svg>Hervorhebung — zusätzliche Sichtbarkeit für jedes Paket</span>
-        <span class="highlight-levels"><span class="hl-chip">+3.490 Ft <span>/ 7 Tage</span></span><span class="hl-chip">+5.990 Ft <span>/ 14 Tage</span></span><span class="hl-chip">+10.990 Ft <span>/ 30 Tage</span></span></span>
-    </div>
-
-    <div class="price-note">Die Preise sind Bruttopreise und enthalten 27 % MwSt. Für Unternehmen aus einem anderen EU-Mitgliedstaat mit EU-Umsatzsteuer-ID ist derselbe Betrag netto zu zahlen (Reverse-Charge-Verfahren).</div>
-
-    <div class="fk-slot" data-fk="de" hidden></div>
-
-    <div class="prog-grid">
-        <div class="prog-card founder" data-when="open" hidden>
-            <h3>Gründerprogramm: Ihre erste Anzeige ist 30 Tage kostenlos</h3>
-            <p>Die ersten 30 Unternehmen können ihre erste Anzeige 30 Tage lang kostenlos nutzen (der kostenlose Zeitraum beginnt mit der Aktivierung und ist pro Steuernummer einmal nutzbar). Danach wird die Anzeige wie üblich inaktiv, und zur Fortsetzung muss ein Paket gekauft werden; der kostenlose Zeitraum wird nicht automatisch zu einer kostenpflichtigen Leistung.</p>
-            <p class="fine">Die genauen Bedingungen stehen in den <a href="terms.html">AGB</a></p>
-            <div class="prog-cta"><a class="store-btn" href="business/?lang=de">Anmelden und aktivieren</a></div>
-        </div>
-        <div class="prog-card" data-prog="invite" hidden>
-            <h3>Laden Sie ein Unternehmen ein und erhalten Sie Gutscheine</h3>
-            <p>Bestellt und bezahlt das von Ihnen eingeladene Unternehmen sein erstes Anzeigenpaket innerhalb von 14 Tagen nach der Registrierung, erhalten Sie 2 Gutscheine und das eingeladene Unternehmen 1 Gutschein über je 15 % (60 Tage gültig, ein Gutschein pro Bestellung). Das Einladen wird nach der Aktivierung Ihres ersten bezahlten Pakets freigeschaltet, läuft für alle im selben festen Zeitraum, und durch Einladungen können Sie höchstens 10 Gutscheine erwerben. Ihren Einladungslink finden Sie nach der Anmeldung im Tab „Einladen“.</p>
-            <p class="fine">Die genauen Bedingungen stehen in den <a href="terms.html">AGB</a></p>
-            <div class="prog-cta"><a class="store-btn" href="business/?lang=de">Anmelden</a></div>
-        </div>
-    </div>
-
-    <div class="how">
-        <div class="how-title">Wie läuft der Kauf ab?</div>
-        <div class="how-steps"><div class="how-step"><div class="how-n">1</div><h3>Paket wählen</h3><p>Melden Sie sich mit demselben Konto wie in der App an und wählen Sie die Stellenanzeige, das Paket und – falls gewünscht – eine Hervorhebung. Den Gesamtbetrag sehen Sie vor der Zahlung.</p></div><div class="how-step"><div class="how-n">2</div><h3>Banküberweisung</h3><p>Die Überweisungsdaten erhalten Sie auf dem Bildschirm und per E-Mail. Die Zahlungsfrist beträgt 10 Tage, der Verwendungszweck ist erforderlich.</p></div><div class="how-step"><div class="how-n">3</div><h3>Automatische Aktivierung</h3><p>Nach Zahlungseingang wird die Anzeige automatisch aktiviert, und wir benachrichtigen Sie per E-Mail.</p></div></div>
-        <div class="how-cta"><a class="store-btn" href="business/?lang=de">Anmelden und kaufen</a></div>
-        <div class="good-to-know">
-            <h3>Gut zu wissen</h3>
-            <ul><li><span>Ein Paket verlängert sich nicht automatisch: Nach Ablauf wird die Anzeige inaktiv. Bei einer Verlängerung wird die verbleibende Laufzeit der Anzeige zum neuen Paket addiert.</span></li><li><span>Eine Hervorhebung kann zusammen mit einem Paket oder separat für eine aktive Anzeige gekauft werden. Eine zusammen mit einem Paket gekaufte Hervorhebung gilt höchstens bis zum Ablauf der Anzeige.</span></li><li><span>Das Entgelt für ein aktiviertes Paket ist nicht erstattungsfähig (außer bei einem technischen Fehler des Dienstes). Einzelheiten: <a href="terms.html">AGB</a>, Abschnitte 10–11.</span></li></ul>
-        </div>
-    </div>
-
-    <div class="download-section">
-        <div class="download-title">Laden Sie die VJob-App herunter</div>
-        <div class="download-buttons">
-            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.vjob.app">Google Play</a>
-            <a class="store-btn" href="https://apps.apple.com/app/vjob/idXXXXXXXXX">App Store</a>
-        </div>
-    </div>
-
-    <div class="secure-note"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Sichere Zahlung per Banküberweisung über Számlázz.hu · Die Preise sind Bruttopreise</div>
 </div>
-
+<aside class="hogyan">
+    <h3><span data-ny="hu">Hogyan hirdethet?</span><span data-ny="en" lang="en">How to advertise</span><span data-ny="de" lang="de">So schalten Sie Ihre Anzeige</span></h3>
+    <ol class="lepes">
+            <li><span class="n">1</span><div><strong><span data-ny="hu">Adja fel a hirdetést az appban.</span><span data-ny="en" lang="en">Post the ad in the app.</span><span data-ny="de" lang="de">Geben Sie die Anzeige in der App auf.</span></strong><p><span data-ny="hu">A videó mellett a bért is adja meg.</span><span data-ny="en" lang="en">Add the pay as well as the video.</span><span data-ny="de" lang="de">Geben Sie neben dem Video auch den Lohn an.</span></p></div></li>
+            <li><span class="n">2</span><div><strong><span data-ny="hu">Lépjen be itt, ugyanazzal a fiókkal.</span><span data-ny="en" lang="en">Log in here with the same account.</span><span data-ny="de" lang="de">Melden Sie sich hier mit demselben Konto an.</span></strong><p><span data-ny="hu">Válassza ki a hirdetést, a csomagot és – ha szeretné – a kiemelést. A végösszeget a fizetés előtt látja.</span><span data-ny="en" lang="en">Choose the job ad, the package and, if you wish, a highlight. You see the total before you pay.</span><span data-ny="de" lang="de">Wählen Sie die Stellenanzeige, das Paket und – falls gewünscht – eine Hervorhebung. Den Gesamtbetrag sehen Sie vor der Zahlung.</span></p></div></li>
+            <li><span class="n">3</span><div><strong><span data-ny="hu">Fizessen banki átutalással.</span><span data-ny="en" lang="en">Pay by bank transfer.</span><span data-ny="de" lang="de">Bezahlen Sie per Banküberweisung.</span></strong><p><span data-ny="hu">Az adatokat a képernyőn és <span class="nt">e-mailben</span> is megkapja, a fizetési határidő 10 nap. A befizetés beérkezése után a hirdetés automatikusan aktiválódik, és <span class="nt">e-mailben</span> értesítjük.</span><span data-ny="en" lang="en">You receive the details on screen and by <span class="nt">e-mail</span>; the payment deadline is 10 days. Once the payment arrives, the ad is activated automatically and we notify you by <span class="nt">e-mail</span>.</span><span data-ny="de" lang="de">Die Daten erhalten Sie auf dem Bildschirm und per <span class="nt">E-Mail</span>; die Zahlungsfrist beträgt 10 Tage. Nach Zahlungseingang wird die Anzeige automatisch aktiviert, und wir benachrichtigen Sie per <span class="nt">E-Mail</span>.</span></p></div></li>
+    </ol>
+    <a class="gomb teli" href="business/?lang=hu" data-l><span data-ny="hu">Belépés a céges fiókba</span><span data-ny="en" lang="en">Log in to your company account</span><span data-ny="de" lang="de">Anmelden im Firmenkonto</span><svg class="ik i-nyil" aria-hidden="true"><use href="assets/ikonok.svg#nyil"></use></svg></a>
+    <p class="jegyzet"><span data-ny="hu">Még nincs céges fiókja? A VJob alkalmazásban tud regisztrálni. Az alkalmazás hamarosan letölthető a Google Playről.</span><span data-ny="en" lang="en">No company account yet? You can register in the VJob app. The app will soon be available on Google Play.</span><span data-ny="de" lang="de">Noch kein Firmenkonto? Registrieren können Sie sich in der VJob-App. Die App ist bald bei Google Play erhältlich.</span></p>
+</aside>
 </div>
+</section>
 
+<div class="tobblet tart">
+    <!-- Az alapító program és a meghívás része csak a szerver élő jelzésére jelenik meg (lásd lent a kódot). -->
+    <section class="alapito" id="alapito" hidden></section>
+    <section class="meghivo" id="meghivo" hidden>
+        <h2><span data-ny="hu">Hívjon meg egy céget, és kapjon kupont</span><span data-ny="en" lang="en">Invite a company and get coupons</span><span data-ny="de" lang="de">Laden Sie ein Unternehmen ein und erhalten Sie Gutscheine</span></h2>
+        <div>
+            <p><span data-ny="hu">Ha az Ön által meghívott cég a regisztrációtól számított 14 napon belül megrendeli és kifizeti az első hirdetési csomagját, Ön 2 db, a meghívott cég 1 db 15%-os kupont kap (60 napig érvényes, rendelésenként egy kupon használható). A meghívás az első fizetett csomag aktiválása után nyílik meg, mindenki számára ugyanabban a meghatározott időszakban működik, és meghívásokkal legfeljebb 10 kupont szerezhet. A meghívó linkjét belépés után a Meghívás fülön találja.</span><span data-ny="en" lang="en">If the company you invite orders and pays for its first advertising package within 14 days of registering, you get 2 coupons and the invited company gets 1 coupon, worth 15% each (valid for 60 days, one coupon per order). Inviting opens after the activation of your first paid package, runs in the same fixed period for everyone, and you can earn at most 10 coupons through invitations. You can find your invite link in the Invite tab after signing in.</span><span data-ny="de" lang="de">Bestellt und bezahlt das von Ihnen eingeladene Unternehmen sein erstes Anzeigenpaket innerhalb von 14 Tagen nach der Registrierung, erhalten Sie 2 Gutscheine und das eingeladene Unternehmen 1 Gutschein über je 15 % (60 Tage gültig, ein Gutschein pro Bestellung). Das Einladen wird nach der Aktivierung Ihres ersten bezahlten Pakets freigeschaltet, läuft für alle im selben festen Zeitraum, und durch Einladungen können Sie höchstens 10 Gutscheine erwerben. Ihren Einladungslink finden Sie nach der Anmeldung im Tab „Einladen“.</span></p>
+            <p><span data-ny="hu">A részletes feltételeket az <a href="terms.html">ÁSZF</a> tartalmazza.</span><span data-ny="en" lang="en">The detailed conditions are in the <a href="terms.html">Terms</a>.</span><span data-ny="de" lang="de">Die genauen Bedingungen stehen in den <a href="terms.html">AGB</a>.</span></p>
+        </div>
+    </section>
+    <section class="jotudni">
+        <h2><span data-ny="hu">Jó tudni</span><span data-ny="en" lang="en">Good to know</span><span data-ny="de" lang="de">Gut zu wissen</span></h2>
+        <ul>
+            <li><span data-ny="hu">A csomag nem automatikusan megújuló: lejáratkor a hirdetés inaktívvá válik. Hosszabbításnál a hirdetés hátralévő ideje hozzáadódik az új csomag idejéhez.</span><span data-ny="en" lang="en">A package does not renew automatically: when it expires, the ad becomes inactive. When you extend, the ad's remaining time is added to the new package.</span><span data-ny="de" lang="de">Ein Paket verlängert sich nicht automatisch: Nach Ablauf wird die Anzeige inaktiv. Bei einer Verlängerung wird die verbleibende Laufzeit der Anzeige zum neuen Paket addiert.</span></li>
+            <li><span data-ny="hu">A kiemelés a csomaggal együtt, vagy aktív hirdetéshez külön is megvásárolható. A csomaggal együtt vett kiemelés legfeljebb a hirdetés lejáratáig tart.</span><span data-ny="en" lang="en">A highlight can be bought together with a package, or separately for an active ad. A highlight bought together with a package lasts at most until the ad expires.</span><span data-ny="de" lang="de">Eine Hervorhebung kann zusammen mit einem Paket oder separat für eine aktive Anzeige gekauft werden. Eine zusammen mit einem Paket gekaufte Hervorhebung gilt höchstens bis zum Ablauf der Anzeige.</span></li>
+            <li><span data-ny="hu">Az aktivált csomag díja nem téríthető vissza (kivéve a Szolgáltatás technikai hibája esetén). Részletek: <a href="terms.html">ÁSZF</a> 10–11. pont.</span><span data-ny="en" lang="en">The fee for an activated package is non-refundable (except in case of a technical fault of the Service). Details: <a href="terms.html">Terms</a>, sections 10–11.</span><span data-ny="de" lang="de">Das Entgelt für ein aktiviertes Paket ist nicht erstattungsfähig (außer bei einem technischen Fehler des Dienstes). Einzelheiten: <a href="terms.html">AGB</a>, Abschnitte 10–11.</span></li>
+            <li><span data-ny="hu">Biztonságos fizetés banki átutalással, a Számlázz.hu rendszerén keresztül. A közlemény megadása kötelező.</span><span data-ny="en" lang="en">Secure payment via bank transfer, processed through Számlázz.hu. The payment reference is required.</span><span data-ny="de" lang="de">Sichere Zahlung per Banküberweisung über Számlázz.hu. Der Verwendungszweck ist erforderlich.</span></li>
+        </ul>
+    </section>
+</div>
+</main>
 
-<footer class="footer">
-    © 2026 VJob. All rights reserved. · <a href="https://getvjob.app" style="color:rgba(255,255,255,0.2)">getvjob.app</a>
+<footer class="lab sotet">
+<div class="lab-in tart">
+    <p>© 2026 VJob <a href="mailto:info@getvjob.app" style="margin-left:18px">info@getvjob.app</a></p>
+    <ul>
+        <li><a href="./">getvjob.app</a></li>
+        <li><a href="terms.html"><span data-ny="hu">ÁSZF</span><span data-ny="en" lang="en">Terms</span><span data-ny="de" lang="de">AGB</span></a></li>
+        <li><a href="privacy-policy.html"><span data-ny="hu">Adatvédelem</span><span data-ny="en" lang="en">Privacy</span><span data-ny="de" lang="de">Datenschutz</span></a></li>
+    </ul>
+</div>
 </footer>
 
 <script>
-    function setLang(lang, btn) {
-        document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById('lang-' + lang).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    // A ?lang=hu|en|de paraméter előre kiválasztja a nyelvet (a vásárlási oldal is így hivatkozik ide)
+    // Nyelv, téma, menü és a nyitó két képe.
     (function () {
-        var lang = new URLSearchParams(window.location.search).get('lang');
-        if (lang !== 'hu' && lang !== 'en' && lang !== 'de') return;
-        var gomb = Array.prototype.find.call(document.querySelectorAll('.lang-btn'), function (b) {
-            return b.textContent.trim().toLowerCase() === lang;
+        var gy = document.documentElement, $ = function (id) { return document.getElementById(id); };
+        var CIM = { hu: "Csomagok és árak – VJob Business", en: "Packages and prices – VJob Business", de: "Pakete und Preise – VJob Business" };
+        var PELDA = {
+            raktaros: { hu: ["Raktáros", "A jelölt", "Raktáros, Miskolc", "Raktár, délelőtti műszak", "Fiatal raktáros a munkahelyén, a kamerába néz", "Raktár polcokkal, futószalagon dobozok"],
+                en: ["Warehouse", "The candidate", "Warehouse worker, Miskolc", "Warehouse, morning shift", "Young warehouse worker at work, looking into the camera", "Warehouse with shelves and boxes on a conveyor"],
+                de: ["Lager", "Der Kandidat", "Lagermitarbeiter, Miskolc", "Lager, Frühschicht", "Junger Lagermitarbeiter am Arbeitsplatz, blickt in die Kamera", "Lager mit Regalen, Kartons auf einem Förderband"] },
+            barista: { hu: ["Barista", "A jelölt", "Barista, Miskolc", "Kávézó, délutáni műszak", "Mosolygó barista kötényben egy kávézóban", "Kávézó pultja, kávét öntenek egy csészébe"],
+                en: ["Barista", "The candidate", "Barista, Miskolc", "Café, afternoon shift", "Smiling barista in an apron in a café", "Café counter, coffee being poured into a cup"],
+                de: ["Barista", "Die Kandidatin", "Barista, Miskolc", "Café, Spätschicht", "Lächelnde Barista mit Schürze in einem Café", "Tresen eines Cafés, Kaffee wird in eine Tasse gegossen"] },
+            grafikus: { hu: ["Grafikus", "A jelölt", "Grafikus, Eger", "Stúdió, rugalmas munkaidő", "Grafikus a stúdióban, a kamerába néz", "Stúdió asztala plakátokkal és nyomatokkal"],
+                en: ["Designer", "The candidate", "Graphic designer, Eger", "Studio, flexible hours", "Graphic designer in a studio, looking into the camera", "Studio desk with posters and prints"],
+                de: ["Grafik", "Die Kandidatin", "Grafikdesignerin, Eger", "Studio, flexible Arbeitszeit", "Grafikdesignerin im Studio, blickt in die Kamera", "Studiotisch mit Plakaten und Drucken"] }
+        };
+        var most = "raktaros";
+        function ny() { return gy.getAttribute("data-lang"); }
+        function kep(elem, nev, alt) {
+            var alap = "assets/img/" + nev + "-";
+            if (elem.getAttribute("src") !== alap + "550.webp") { elem.srcset = alap + "360.webp 360w, " + alap + "550.webp 550w"; elem.src = alap + "550.webp"; }
+            elem.alt = alt;
+        }
+        function pelda(nev) {
+            most = nev; var p = PELDA[nev][ny()];
+            kep($("kep-jelolt"), "jelolt-" + nev, p[4]); kep($("kep-hely"), "munkahely-" + nev, p[5]);
+            $("sz-jelolt").textContent = p[1]; $("al-jelolt").textContent = p[2]; $("al-hely").textContent = p[3];
+            Array.prototype.forEach.call($("valto").children, function (g) { g.setAttribute("aria-pressed", String(g.dataset.nev === nev)); g.textContent = PELDA[g.dataset.nev][ny()][0]; });
+        }
+        function nyelv(uj, kezzel) {
+            gy.setAttribute("data-lang", uj); gy.lang = uj; document.title = CIM[uj]; $("nyelv").value = uj;
+            // A belépés és a jogi oldalak is ugyanezen a nyelven nyíljanak
+            document.querySelectorAll("a[data-l]").forEach(function (a) { a.href = "business/?lang=" + uj; });
+            $("valto").setAttribute("aria-label", { hu: "Másik példa mutatása", en: "Show another example", de: "Anderes Beispiel zeigen" }[uj]);
+            $("menu").setAttribute("aria-label", { hu: "Menü", en: "Menu", de: "Menü" }[uj]);
+            pelda(most);
+            if (kezzel) {
+                try { localStorage.setItem("vjob_lang", uj); } catch (e) { /* nem baj */ }
+                var u = new URL(location.href); u.searchParams.set("lang", uj); history.replaceState(null, "", u);
+            }
+            document.dispatchEvent(new Event("vjob-nyelv"));
+        }
+        ["raktaros", "barista", "grafikus"].forEach(function (nev) {
+            var g = document.createElement("button"); g.type = "button"; g.dataset.nev = nev; g.addEventListener("click", function () { pelda(nev); }); $("valto").append(g);
         });
-        if (gomb) setLang(lang, gomb);
+        $("nyelv").addEventListener("change", function () { nyelv(this.value, true); });
+        document.querySelectorAll("[data-tema]").forEach(function (g) {
+            g.addEventListener("click", function () {
+                var t = gy.getAttribute("data-theme") === "light" ? "dark" : "light"; gy.setAttribute("data-theme", t);
+                try { localStorage.setItem("vjob_theme", t); } catch (e) { /* nem baj */ }
+            });
+        });
+        function menu(nyitva) { $("fej").classList.toggle("nyitva", nyitva); $("menu-gomb").setAttribute("aria-expanded", String(nyitva)); $("menu-gomb").querySelector("use").setAttribute("href", "assets/ikonok.svg#" + (nyitva ? "bezar" : "menu")); }
+        $("menu-gomb").addEventListener("click", function () { menu(!$("fej").classList.contains("nyitva")); });
+        $("menu").addEventListener("click", function (e) { if (e.target.closest("a")) menu(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("fej").classList.contains("nyitva")) { menu(false); $("menu-gomb").focus(); } });
+        // A menüben az éppen olvasott rész van megjelölve
+        if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (b) {
+                var arak = b[0].isIntersecting || b[0].boundingClientRect.top < 0;
+                document.querySelectorAll("[data-cel]").forEach(function (a) { if ((a.dataset.cel === "arak") === arak) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+            }, { rootMargin: "0px 0px -55% 0px" }).observe($("arak"));
+        }
+        nyelv(ny(), false);
+        if (location.hash !== "#arak") $("par").classList.add("mozog");
     })();
 </script>
 
 <script type="module">
-    // Élő, valós számláló az alapító helyekről, és a szerver élő jelzése a meghívó programról. Az alapító program kártyái CSAK akkor jelennek
-    // meg, ha a szerver kiadja az adatot és van szabad hely; a meghívó kártya CSAK akkor, ha a szerver kifejezetten aktívnak jelzi a programot
-    // (főkapcsoló BE és a közös meghívási időszakon belül vagyunk). Ha a lekérés sikertelen, egyik kártya sem látszik (nem ígérünk hamis jutalmat).
+    // Élő, valós számláló az alapító helyekről, és a szerver élő jelzése a meghívó programról. Az alapító program része CSAK akkor jelenik
+    // meg, ha a szerver kiadja az adatot; a meghívóé CSAK akkor, ha a szerver kifejezetten aktívnak jelzi a programot (főkapcsoló BE és a
+    // közös meghívási időszakon belül vagyunk). Ha a lekérés sikertelen, egyik sem látszik (nem ígérünk hamis jutalmat).
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-functions.js";
 
-    const NAP = 30;
     const T = {
-        hu: { badge: "Alapító program", live: "Élő adat", closed: "Lezárult", tip: "A számláló a szerver tényleges foglalási nyilvántartását mutatja",
-            free: "szabad hely", of: (o) => `a ${o} alapító helyből`, last: (n) => `Már csak ${n} hely!`, taken: "lefoglalva", left: (n) => `még ${n} szabad`,
-            offer: (o) => `Az első ${o} cég az első hirdetését ${NAP} napig ingyen használhatja.`,
-            cond: "Feltételek: érvényes adószám és számlázási adatok, adószámonként egy alkalom (ÁSZF 10/A pont).",
+        hu: { free: "szabad hely", of: (o) => `a ${o} alapító helyből`, last: (n) => `Már csak ${n} hely!`, taken: "hely lefoglalva",
+            cim: "Alapító program: az első hirdetése 30 napig ingyenes",
+            szoveg: "Az első 30 cég az első hirdetését 30 napig ingyen használhatja (az ingyenes időszak az aktiváláskor indul, adószámonként egyszer vehető igénybe). Utána a hirdetés a szokásos módon inaktívvá válik, a folytatáshoz csomagot kell vásárolni; az ingyenes időszak nem alakul át automatikusan fizetős szolgáltatássá.",
+            fine: ["A részletes feltételeket az ", "ÁSZF", " tartalmazza."], cta: "Belépés és aktiválás",
             how: "Hogyan számoljuk?",
             howText: "Egy hely akkor foglalódik le, amikor egy cég az első ingyenes hirdetését aktiválja (nem a regisztrációkor). A számot az oldal betöltésekor kérdezzük le a VJob szerverétől, és a szerver foglalási nyilvántartásából jön: minden foglalás automatikusan, sorszámmal és időponttal rögzül. A sorrendet az aktiválás időpontja dönti el.",
             end: "Betelt! Köszönjük a bizalmat.", endSub: (o) => `A ${o} alapító hely elfogyott, az alapító program lezárult.`,
             aria: (f, o) => `${o} alapító helyből ${f} foglalt`, locale: "hu-HU" },
-        en: { badge: "Founder programme", live: "Live data", closed: "Closed", tip: "The counter shows the server's actual booking records",
-            free: "places left", of: (o) => `of ${o} founder places`, last: (n) => `Only ${n} left!`, taken: "taken", left: (n) => `${n} left`,
-            offer: (o) => `The first ${o} companies can use their first ad free for ${NAP} days.`,
-            cond: "Conditions: a valid tax number and billing details, once per tax number (Terms, section 10/A).",
+        en: { free: "places left", of: (o) => `of ${o} founder places`, last: (n) => `Only ${n} left!`, taken: "places taken",
+            cim: "Founder programme: your first ad is free for 30 days",
+            szoveg: "The first 30 companies can use their first ad free of charge for 30 days (the free period starts at activation and can be used once per tax number). After that the ad becomes inactive in the usual way and a package must be purchased to continue; the free period does not turn into a paid service automatically.",
+            fine: ["The detailed conditions are in the ", "Terms", "."], cta: "Sign in and activate",
             how: "How do we count?",
             howText: "A place is taken when a company activates its first free ad (not at registration). We query the number from the VJob server when the page loads, and it comes from the server's booking records: every booking is recorded automatically with a sequence number and a timestamp. The order is decided by the time of activation.",
             end: "All taken! Thank you for your trust.", endSub: (o) => `All ${o} founder places are taken; the founder programme has closed.`,
             aria: (f, o) => `${f} of ${o} founder places taken`, locale: "en-GB" },
-        de: { badge: "Gründerprogramm", live: "Live-Daten", closed: "Beendet", tip: "Der Zähler zeigt die tatsächlichen Buchungen auf dem Server",
-            free: "freie Plätze", of: (o) => `von ${o} Gründerplätzen`, last: (n) => (n === 1 ? "Nur noch 1 Platz!" : `Nur noch ${n} Plätze!`), taken: "vergeben", left: (n) => `noch ${n} frei`,
-            offer: (o) => `Die ersten ${o} Unternehmen können ihre erste Anzeige ${NAP} Tage kostenlos nutzen.`,
-            cond: "Bedingungen: gültige Steuernummer und Rechnungsdaten, einmal pro Steuernummer (AGB, Punkt 10/A).",
+        de: { free: "freie Plätze", of: (o) => `von ${o} Gründerplätzen`, last: (n) => (n === 1 ? "Nur noch 1 Platz!" : `Nur noch ${n} Plätze!`), taken: "Plätze vergeben",
+            cim: "Gründerprogramm: Ihre erste Anzeige ist 30 Tage kostenlos",
+            szoveg: "Die ersten 30 Unternehmen können ihre erste Anzeige 30 Tage lang kostenlos nutzen (der kostenlose Zeitraum beginnt mit der Aktivierung und ist pro Steuernummer einmal nutzbar). Danach wird die Anzeige wie üblich inaktiv, und zur Fortsetzung muss ein Paket gekauft werden; der kostenlose Zeitraum wird nicht automatisch zu einer kostenpflichtigen Leistung.",
+            fine: ["Die genauen Bedingungen stehen in den ", "AGB", "."], cta: "Anmelden und aktivieren",
             how: "Wie zählen wir?",
             howText: "Ein Platz wird vergeben, wenn ein Unternehmen seine erste kostenlose Anzeige aktiviert (nicht bei der Registrierung). Die Zahl wird beim Laden der Seite vom VJob-Server abgefragt und stammt aus den Buchungsdaten des Servers: Jede Buchung wird automatisch mit laufender Nummer und Zeitstempel erfasst. Die Reihenfolge richtet sich nach dem Zeitpunkt der Aktivierung.",
             end: "Ausgebucht! Danke für Ihr Vertrauen.", endSub: (o) => `Alle ${o} Gründerplätze sind vergeben; das Gründerprogramm ist beendet.`,
@@ -912,50 +264,31 @@
         return e;
     }
 
-    function kartya(a, L) {
+    /** Az alapító program része: a foglalt és a szabad helyek a szerver adatából; betelt programnál a lezárás. */
+    function alapito(a, L, nyelv) {
         const fmt = (n) => new Intl.NumberFormat(L.locale).format(n);
-        const osszes = a.osszes;
-        const foglalt = Math.min(Math.max(0, a.foglalt), osszes);
-        const szabad = osszes - foglalt;
-        const tele = szabad <= 0, surgos = !tele && szabad <= 5;
-        const k = el("div", "fk" + (tele ? " tele" : surgos ? " sur" : ""));
-        const top = el("div", "fk-top");
-        top.append(el("span", "fk-badge", L.badge));
-        const live = el("span", "fk-live", null, { title: L.tip });
-        live.append(el("i"), document.createTextNode(tele ? L.closed : L.live));
-        top.append(live);
-        k.append(top);
-        if (tele) {
-            k.append(el("div", "fk-end", L.end), el("div", "fk-endsub", L.endSub(fmt(osszes))));
-        } else {
-            const hero = el("div", "fk-hero");
-            const ht = el("div", "fk-ht", surgos ? L.last(szabad) : L.free);
-            ht.append(el("small", null, L.of(fmt(osszes))));
-            hero.append(el("div", "fk-big", fmt(szabad)), ht);
-            k.append(hero);
+        const osszes = a.osszes, foglalt = Math.min(Math.max(0, a.foglalt), osszes), szabad = osszes - foglalt;
+        const tele = szabad <= 0, keves = !tele && szabad <= 5;
+        const bal = el("div"), jobb = el("div");
+        if (!tele) {
+            const sz = el("div", "helyek-szam"), k = el("span", null, keves ? L.last(szabad) : L.free);
+            k.append(el("small", null, L.of(fmt(osszes)))); sz.append(el("b", null, fmt(szabad)), k); bal.append(sz);
+        } else bal.append(el("h2", null, L.end));
+        const helyek = el("div", "helyek", null, { role: "img", "aria-label": L.aria(foglalt, osszes) });
+        helyek.style.setProperty("--db", osszes);
+        for (let i = 1; i <= osszes; i++) helyek.append(el("i", i <= foglalt ? "f" : null));
+        bal.append(helyek, el("p", "foglalt", `${fmt(foglalt)} / ${fmt(osszes)} ${L.taken}`));
+        const d = el("details"); d.append(el("summary", null, L.how), el("p", null, L.howText)); bal.append(d);
+        if (tele) jobb.append(el("p", null, L.endSub(fmt(osszes))));
+        else {
+            const f = el("p"); f.append(L.fine[0]); const link = el("a", null, L.fine[1], { href: "terms.html" }); f.append(link, L.fine[2]);
+            const g = el("a", "gomb vonalas", L.cta, { href: "business/?lang=" + nyelv });
+            jobb.append(el("h2", null, L.cim), el("p", null, L.szoveg), f, g);
         }
-        const seats = el("div", "fk-seats", null, { role: "img", "aria-label": L.aria(foglalt, osszes) });
-        for (let i = 1; i <= osszes; i++) {
-            const s = el("span", "fk-seat" + (i <= foglalt ? " f" : "") + (!tele && i === foglalt + 1 ? " next" : ""), String(i));
-            s.style.setProperty("--i", i);
-            seats.append(s);
-        }
-        const bar = el("div", "fk-bar");
-        const b = el("b");
-        b.style.setProperty("--w", (osszes ? foglalt / osszes * 100 : 0) + "%");
-        bar.append(b);
-        const barl = el("div", "fk-barl");
-        const bal = el("span");
-        bal.append(el("strong", null, fmt(foglalt) + " / " + fmt(osszes)), document.createTextNode(" " + L.taken));
-        barl.append(bal, el("span", null, tele ? "" : L.left(fmt(szabad))));
-        k.append(seats, bar, barl);
-        if (!tele) k.append(el("div", "fk-offer", L.offer(fmt(osszes))), el("div", "fk-cond", L.cond));
-        const d = el("details");
-        d.append(el("summary", null, L.how), el("p", null, L.howText));
-        k.append(d);
-        return k;
+        $a.replaceChildren(bal, jobb); $a.classList.toggle("keves", keves); $a.hidden = false;
     }
 
+    const $a = document.getElementById("alapito");
     try {
         const app = initializeApp({
             apiKey: "AIzaSyDsQ_0jpIyuy04SGQCn8VMEx3-0qzZxQdc",
@@ -966,26 +299,14 @@
         const fn = httpsCallable(getFunctions(app, "europe-west1"), "nyilvanosSzamlalok", { timeout: 15000 });
         const r = (await fn()).data;
         const a = r && r.alapito;
-        // A meghívó kártya csak kifejezetten aktív programnál látszik.
-        document.querySelectorAll('[data-prog="invite"]').forEach((e) => { e.hidden = !(r && r.meghivasAktiv === true); });
+        // A meghívó rész csak kifejezetten aktív programnál látszik.
+        document.getElementById("meghivo").hidden = !(r && r.meghivasAktiv === true);
         if (a && Number.isFinite(a.osszes) && a.osszes > 0 && Number.isFinite(a.foglalt)) {
-            // Az "ingyenes első hirdetés" kártya csak addig látszik, amíg van szabad hely.
-            const nyitva = a.foglalt < a.osszes;
-            document.querySelectorAll('[data-when="open"]').forEach((e) => { e.hidden = !nyitva; });
-            document.querySelectorAll("[data-fk]").forEach((box) => {
-                const L = T[box.dataset.fk];
-                if (!L) return;
-                box.replaceChildren(kartya(a, L));
-                box.hidden = false;
-            });
+            const rajzol = () => { const ny = document.documentElement.getAttribute("data-lang"); alapito(a, T[ny], ny); };
+            rajzol();
+            document.addEventListener("vjob-nyelv", rajzol);
         }
-    } catch (e) { /* számláló nélkül is teljes az oldal: a program-kártyák egyike sem látszik */ }
-    // Ha egy nyelv blokkjában egy kártya sem látszik, a rács eltűnik; ha egy látszik, teljes szélességű.
-    document.querySelectorAll(".prog-grid").forEach((g) => {
-        const lathato = g.querySelectorAll(".prog-card:not([hidden])").length;
-        g.style.display = lathato === 0 ? "none" : "";
-        g.style.gridTemplateColumns = lathato === 1 ? "1fr" : "";
-    });
+    } catch (e) { /* számláló nélkül is teljes az oldal: a programok egyike sem látszik */ }
 </script>
 
 </body>
