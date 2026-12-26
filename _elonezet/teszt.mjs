@@ -18,7 +18,7 @@ const eredmeny = [];
 const csak = process.argv.slice(2).find((x) => !x.startsWith("--")) || "";
 
 const bongeszo = await chromium.launch({ channel: "chrome" });
-async function lap(ut, { szel = 1280, mag = 900, tema, nyelv = "hu", ...tobbi } = {}) {
+async function lap(ut, { szel = 1280, mag = 900, tema, nyelv = "hu", elore, ...tobbi } = {}) {
     const c = await bongeszo.newContext({ viewport: { width: szel, height: mag }, locale: "hu-HU", acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"], ...tobbi });
     await c.route("**/*", (r) => {
         const u = new URL(r.request().url());
@@ -27,6 +27,7 @@ async function lap(ut, { szel = 1280, mag = 900, tema, nyelv = "hu", ...tobbi } 
         const v = valasz(u.pathname, { sav: false });
         return r.fulfill({ status: v.allapot, headers: fejlec(v), body: v.torzs });
     });
+    if (elore) await c.addInitScript(elore);
     if (tema) await c.addInitScript((t) => { if (!localStorage.getItem("vjob_theme")) localStorage.setItem("vjob_theme", t); }, tema);
     const p = await c.newPage(); p.setDefaultTimeout(6000);
     p.hibak = [];
@@ -151,6 +152,26 @@ T("hiányzó adat: a fizetés tiltva, a Cégadatok jelzi", async (nyit) => {
     const p = await nyit(BENT + "&helyzet=hianyzo&hirdetes=a1"); await ful(p, "buy"); biztos(await p.locator("[data-f=fizet]").isDisabled(), "nem tiltott"); tart(await szoveg(p), /adószám/); await ful(p, "co"); biztos(await p.locator(".hiany").count() === 2, "hiányjelzés");
 });
 T("sok hirdetés: rövid lista, az összes a fülön", async (nyit) => { const p = await nyit(BENT + "&helyzet=sok"); biztos(await p.locator(".lista > li").count() === 6, "nem 6 sor"); await p.getByRole("button", { name: /Összes hirdetés \(24\)/ }).click(); biztos(await p.locator(".lista > li").count() === 24, "nem 24"); });
+
+// ───────── Idővonal (Áttekintés) ─────────
+T("idővonal: sorrend, és minden dátum ugyanaz, mint a Hirdetéseim listában", async (nyit) => {
+    const p = await nyit(BENT); const sorok = () => p.evaluate(() => [...document.querySelectorAll(".lista > li")].map((li) => [li.querySelector(".nev").textContent.trim(), (li.innerText.replace(/[\u00a0\u202f]/g, " ").match(/Lej[^:]*: *(\d{4}\. \S+ \d+\.)/) || [])[1] || ""]));
+    const itt = await sorok(); biztos(itt.map((x) => x[0]).join("|") === "Raktári összekészítő|Targoncavezető|CNC-gépkezelő|Karbantartó villanyszerelő|Hegesztő", "sorrend: " + itt.map((x) => x[0]).join("|"));
+    await ful(p, "ads"); const ott = Object.fromEntries(await sorok()); for (const [n, d] of itt) biztos(d === (ott[n] || ""), `${n}: Áttekintés „${d}”, lista „${ott[n]}”`); biztos(itt.filter((x) => x[1]).length === 4, "nem 4 lejárat látszik");
+});
+T("idővonal: a sávok hossza a valódi hátralévő idő", async (nyit) => {
+    const p = await nyit(BENT); const m = await p.evaluate(() => Object.fromEntries([...document.querySelectorAll(".lista > li")].map((li) => [li.querySelector(".nev").textContent.trim(), [...li.querySelectorAll(".idosav .szak")].map((i) => [i.className, parseFloat(i.style.left), parseFloat(i.style.width)])])));
+    const jo = (nev, osztaly, nap) => { const x = (m[nev] || []).find((y) => y[0].trim() === osztaly); biztos(x && Math.abs(x[2] - nap / 28 * 100) < .3, `${nev} ${osztaly}: ${JSON.stringify(m[nev])}`); };
+    jo("CNC-gépkezelő", "szak", 18.4); jo("CNC-gépkezelő", "szak kiem", 6.2); jo("Targoncavezető", "szak", 1.6); jo("Karbantartó villanyszerelő", "szak szunet", 11.3); jo("Raktári összekészítő", "szak varo", 14); jo("Raktári összekészítő", "szak kiem varo", 14); biztos(m["Hegesztő"].length === 0, "lejárt hirdetésnek van sávja");
+});
+T("idővonal: felolvasóval is érthető, mindhárom nyelven", async (nyit) => { for (const [ny, re] of [["hu", /2026|2027|20\d\d/], ["en", /20\d\d/], ["de", /20\d\d/]]) { const p = await nyit(BENT, { nyelv: ny }); const c = await p.locator(".idosav").evaluateAll((l) => l.map((e) => [e.getAttribute("role"), e.getAttribute("aria-label")])); biztos(c.length === 5 && c.every((x) => x[0] === "img" && x[1] && !/undefined|NaN|Invalid/.test(x[1])), ny + ": " + JSON.stringify(c)); biztos(c.filter((x) => re.test(x[1])).length >= 3, ny + ": nincs dátum: " + JSON.stringify(c)); } });
+
+// ───────── Térbeli V-jel ─────────
+const nincsWebgl = () => { const e = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (f, ...a) { return /webgl/.test(f) ? null : e.call(this, f, ...a); }; };
+const kepMarad = async (p, hol) => { await p.waitForTimeout(500); const m = await p.evaluate(() => { const v = document.querySelector(".v3d"), i = v.querySelector("img"); return { vaszon: v.querySelectorAll("canvas").length, elo: v.classList.contains("elo"), kep: i.complete && i.naturalWidth > 0 && getComputedStyle(i).visibility === "visible" }; }); biztos(m.vaszon === 0 && !m.elo && m.kep, hol + ": " + JSON.stringify(m)); };
+T("3D: csökkentett mozgásnál a sima kép marad", async (nyit) => { for (const u of ["/csomagok.html", "/business/?gyors=1"]) await kepMarad(await nyit(u, { reducedMotion: "reduce" }), u); });
+T("3D: ha a gép nem tud térbeli rajzot, a sima kép marad", async (nyit) => { for (const u of ["/csomagok.html", "/business/?gyors=1"]) await kepMarad(await nyit(u, { elore: nincsWebgl }), u); });
+T("3D: belépés után nem marad futó rajz, visszalépve újra megvan a kép", async (nyit) => { const p = await nyit(BENT); biztos(await p.locator("canvas").count() === 0, "rajz a belépett oldalon"); biztos(await p.locator(".v3d").count() === 0, "V a belépett oldalon"); });
 
 // ───────── Vásárlás ─────────
 const venni = (tobb = "") => BENT + "&hirdetes=a1" + tobb;

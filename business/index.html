@@ -75,6 +75,14 @@
 
     const T = {
         hu: {
+            ivMa: "Ma",
+            ivFizetett: "Fizetett idő",
+            ivVaro: "Az átutalás után",
+            ivSzunet: "Szünetel",
+            ivFut: "fut eddig",
+            ivFutna: "az átutalás után eddig futna",
+            ivKiem: "kiemelés eddig",
+            ivNincs: "nincs futó idő",
             pageTitle: "VJob Business – Céges fiók",
             loading: "Betöltés…",
             logout: "Kijelentkezés",
@@ -192,7 +200,7 @@
             pdfDijbekero: "Díjbekérő",
             pdfSzamla: "Számla",
             pdfBusy: "Letöltés…",
-            paySubPdf: "A számlák és a díjbekérők a könyveléshez PDF-ben letölthetők.",
+            paySubPdf: "A számlák és a díjbekérők a könyveléshez PDF-\u2060ben letölthetők.",
             pdfNotAvailable: "Ez a dokumentum most nem érhető el. Kérjük, próbálja újra később, vagy írjon nekünk: info@getvjob.app.",
             pdfUnavailable: "A dokumentum letöltése most nem sikerült. Kérjük, próbálja újra néhány perc múlva.",
             pdfTooMany: "Rövid idő alatt túl sok letöltést kért. Kérjük, próbálja újra később.",
@@ -295,11 +303,11 @@
             founderBusy: "Aktiválás…",
             founderDone: (d) => `A hirdetése aktív. Az ingyenes időszak vége: ${d}`,
             bnFreeTitle: (n) => `Ingyenes időszak: még ${n} nap`,
-            bnCouponTitle: (db, sz) => `${db} db ${sz}%-os meghívási kuponja van`,
+            bnCouponTitle: (db, sz) => `${db} db ${sz}%-\u2060os meghívási kuponja van`,
             bnCouponMeta: (d, n) => `A legkorábbi kupon lejárata: ${d} (még ${n} nap). Hosszabbításra és kiemelésre is felhasználható.`,
             bnCouponSoon: (db) => `Használja fel a következő vásárlásánál, és hívjon meg gyorsan még egy céget: minden sikeres meghívásért újabb ${db} kupont kap.`,
             bnInviteTitle: "Hívjon meg egy céget, és kapjon kupont",
-            bnInviteText: (db, sz) => `Amikor a meghívott cég megvásárolja az első hirdetési csomagját, Ön ${db} db ${sz}%-os kupont kap.`,
+            bnInviteText: (db, sz) => `Amikor a meghívott cég megvásárolja az első hirdetési csomagját, Ön ${db} db ${sz}%-\u2060os kupont kap.`,
             bnFounderTitle: (nap) => `Alapító program: az első hirdetése ${nap} napig ingyenes`,
             bnFounderTextAd: "Aktiválja most az első hirdetését.",
             bnFounderTextNoAd: "Hozza létre az első hirdetését a VJob alkalmazásban, utána itt ingyen aktiválhatja.",
@@ -336,11 +344,11 @@
             fkEndSub: (o) => `A ${o} alapító hely elfogyott, az alapító program lezárult.`,
             pubFounderAria: (f, o) => `${o} alapító helyből ${f} foglalt`,
             bnFreeMeta: (vege) => `Az ingyenes időszak vége: ${vege} Utána a hosszabbítás fizetős.`,
-            invSub: (b) => `Hívjon meg másik céget a VJobra. Amikor a meghívott cég kifizeti az első hirdetési csomagját, Ön ${b.kuponDb} db, a meghívott ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap.`,
+            invSub: (b) => `Hívjon meg másik céget a VJobra. Amikor a meghívott cég kifizeti az első hirdetési csomagját, Ön ${b.kuponDb} db, a meghívott ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap.`,
             invSteps: (b) => [
                 ["Elküldi a linket", "Küldje el a meghívó linkjét a meghívni kívánt cégnek."],
                 ["A cég regisztrál", `A cég a VJob alkalmazásban hozza létre a céges fiókját, és a fiók létrehozásától számított ${b.meghivottRendelesNap} napon belül megadja az Ön meghívó kódját.`],
-                ["Ön és a meghívott is kupont kap", `Amikor a meghívott cég kifizeti az első hirdetési csomagját (a regisztrációtól számított ${b.meghivottRendelesNap} napon belül megrendelve), Ön ${b.kuponDb} db, ő ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap, ${b.kuponNap} napig érvényeset.`]
+                ["Ön és a meghívott is kupont kap", `Amikor a meghívott cég kifizeti az első hirdetési csomagját (a regisztrációtól számított ${b.meghivottRendelesNap} napon belül megrendelve), Ön ${b.kuponDb} db, ő ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap, ${b.kuponNap} napig érvényeset.`]
             ],
             invRules: (b) => `Egy cég csak egyszer lehet meghívott (adószám alapján), saját magát nem hívhatja meg. A meghívott a teljes árat fizeti; a kuponokat az első csomagja kifizetése után írjuk jóvá. Egy cég legfeljebb ${b.kuponMax} db meghívási kupont szerezhet. A kupon a rendelés végösszegéből vonódik le; rendelésenként egy kedvezmény használható, a kedvezmények nem vonhatók össze. A kupon hosszabbításra és kiemelésre is felhasználható. A részletes feltételeket az ÁSZF tartalmazza:`,
             invCouponsEmpty: "Még nincs kuponja. A kuponokat akkor írjuk jóvá, amikor egy meghívott cég kifizeti az első hirdetési csomagját.",
@@ -350,7 +358,7 @@
             invListExpMeta: (nap) => `nem rendelt ${nap} napon belül, a hely felszabadult`,
             invPeriod: (k, v) => (k && v ? `A meghívási időszak mindenkinél ugyanaz: ${k} – ${v}` : v ? `A meghívási időszak mindenkinél ugyanaz, utolsó napja: ${v}` : k ? `A meghívási időszak mindenkinél ugyanaz, kezdete: ${k}` : ""),
             invLockedTitle: "A meghívás az első fizetett csomagja aktiválása után nyílik meg.",
-            invLockedText: (b) => `Ha egy meghívott cég kifizeti az első csomagját, Ön ${b.kuponDb} db, ő ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap.`,
+            invLockedText: (b) => `Ha egy meghívott cég kifizeti az első csomagját, Ön ${b.kuponDb} db, ő ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap.`,
             invLockedNote: "Az ingyenes alapító hirdetés nem nyitja meg a menüt, csak az első fizetett hirdetési csomag.",
             invLockedBtn: "Csomagot vásárolok",
             invCodeLocked: "Zárolva",
@@ -374,19 +382,19 @@
             invTip: (b) => `Egy cég legfeljebb ${b.kuponMax} db meghívási kupont szerezhet (meghívottanként ${b.kuponDb} db, azaz legfeljebb ${Math.floor(b.kuponMax / b.kuponDb)} meghívott). A már felhasznált kuponok is beleszámítanak. Ha egy regisztrált meghívott ${b.meghivottRendelesNap} napon belül nem rendel, a helye felszabadul, és a kód újra fogad.`,
             invKeyPaid: (n, k) => `${n} fizetett · ${k} kupon jóváírva`,
             invKeyPend: (n, k) => `${n} regisztrált · ${k} kupon lefoglalva`,
-            invMeterNote: (b) => `A kuponok egyenként ${b.kuponSzazalek}%-osak, ${b.kuponNap} napig érvényesek, rendelésenként egy használható.`,
+            invMeterNote: (b) => `A kuponok egyenként ${b.kuponSzazalek}%-\u2060osak, ${b.kuponNap} napig érvényesek, rendelésenként egy használható.`,
             invMeterAria: (f, m) => `${m} kuponhelyből ${f} foglalt`,
-            guestTitle: (n, b) => `Rendeljen még ${n} napon belül: az első fizetése után ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap`,
+            guestTitle: (n, b) => `Rendeljen még ${n} napon belül: az első fizetése után ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap`,
             guestMeta: (d, b) => `Az első csomagot teljes áron fizeti. A kupont a következő rendelésénél használhatja (${b.kuponNap} napig érvényes). A rendelés (díjbekérő) leadásának határideje: ${d} Az átutalás utána is beérhet.`,
             guestWarnTitle: (n) => `Még ${n} nap: ha addig nem rendel, a kupon elmarad`,
             guestWarnMeta: (d) => `A rendelés (díjbekérő) leadásának határideje: ${d} Ha addig nem rendeli meg az első csomagját, a meghívás lejár, és a kupon elmarad.`,
-            guestOrderedTitle: (b) => `A rendelését rögzítettük: a kifizetés után ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap`,
+            guestOrderedTitle: (b) => `A rendelését rögzítettük: a kifizetés után ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap`,
             guestOrderedMeta: (b) => `Az átutalás beérkezése után a kupont automatikusan jóváírjuk. Az átutalás a ${b.meghivottRendelesNap} napos határidő után is beérhet, amíg a fizetési adatok érvényesek.`,
             guestExpTitle: "A meghívással járó kupon elmaradt",
             guestExpMeta: (b) => `A rendelést a regisztrációtól számított ${b.meghivottRendelesNap} napon belül kellett volna leadni. Minden más változatlanul működik.`,
-            guestBuyNote: (n, b) => `Meghívással regisztrált: a kifizetés után ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap. A kupont a következő rendelésénél használhatja, ${b.kuponNap} napig érvényes. A rendelést még ${n} napig adhatja le.`,
-            guestBankNote: (b) => `A rendelését rögzítettük. Az átutalás beérkezése után automatikusan jóváírunk Önnek ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont. Az átutalás a ${b.meghivottRendelesNap} napos határidő után is beérhet, amíg a fizetési adatok érvényesek.`,
-            refBenefit: (b) => `Ha az első hirdetési csomagját a regisztrációtól számított ${b.meghivottRendelesNap} napon belül megrendeli, és ki is fizeti, ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-os kupont kap a következő rendeléséhez (${b.kuponNap} napig érvényes).`,
+            guestBuyNote: (n, b) => `Meghívással regisztrált: a kifizetés után ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap. A kupont a következő rendelésénél használhatja, ${b.kuponNap} napig érvényes. A rendelést még ${n} napig adhatja le.`,
+            guestBankNote: (b) => `A rendelését rögzítettük. Az átutalás beérkezése után automatikusan jóváírunk Önnek ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont. Az átutalás a ${b.meghivottRendelesNap} napos határidő után is beérhet, amíg a fizetési adatok érvényesek.`,
+            refBenefit: (b) => `Ha az első hirdetési csomagját a regisztrációtól számított ${b.meghivottRendelesNap} napon belül megrendeli, és ki is fizeti, ${b.meghivottKuponDb} db ${b.kuponSzazalek}%-\u2060os kupont kap a következő rendeléséhez (${b.kuponNap} napig érvényes).`,
             refSteps: [
                 ["Töltse le az appot", "A VJob Android-alkalmazást"],
                 ["Hozza létre a céges fiókot", "A „Meghívó kód (nem kötelező)” mezőbe írja be a kódot"],
@@ -440,6 +448,14 @@
             copyFail: "Nem sikerült másolni. Jelölje ki, és másolja kézzel."
         },
         en: {
+            ivMa: "Today",
+            ivFizetett: "Paid time",
+            ivVaro: "After the transfer",
+            ivSzunet: "Paused",
+            ivFut: "runs until",
+            ivFutna: "would run after the transfer until",
+            ivKiem: "highlight until",
+            ivNincs: "no running time",
             pageTitle: "VJob Business – Company account",
             loading: "Loading…",
             logout: "Log out",
@@ -805,6 +821,14 @@
             copyFail: "Copying failed. Please select it and copy it manually."
         },
         de: {
+            ivMa: "Heute",
+            ivFizetett: "Bezahlte Zeit",
+            ivVaro: "Nach der Überweisung",
+            ivSzunet: "Pausiert",
+            ivFut: "läuft bis",
+            ivFutna: "liefe nach der Überweisung bis",
+            ivKiem: "Hervorhebung bis",
+            ivNincs: "keine laufende Zeit",
             pageTitle: "VJob Business – Firmenkonto",
             loading: "Wird geladen…",
             logout: "Abmelden",
@@ -1838,7 +1862,7 @@
             h("div", null,
                 tele
                     ? h("h2", null, L.fkEnd)
-                    : h("div", { class: "helyek-szam" }, h("b", null, fmt(szabad)), h("span", null, surgos ? L.fkLast(szabad) : L.fkFree, h("small", null, L.fkOf(fmt(osszes))))),
+                    : h("div", { class: "helyek-szam" }, h("b", null, fmt(szabad)), h("span", null, surgos ? L.fkLast(szabad) : L.fkFree, h("small", null, L.fkOf(fmt(osszes)))), nap === 30 ? h("img", { src: "../assets/img/ido-30.webp", width: "192", height: "160", alt: "" }) : null),
                 h("div", { class: "helyek", style: `--db:${osszes}`, role: "img", "aria-label": L.pubFounderAria(foglalt, osszes) }, helyek),
                 h("p", { class: "foglalt" }, `${fmt(foglalt)} / ${fmt(osszes)} ${L.fkTakenWord}`)),
             h("div", null,
@@ -1868,6 +1892,12 @@
     }
 
     // ───────────────────────── A megjelenés közös építői ─────────────────────────
+    /** A térbeli V-jel a belépő képernyőn: azonnal a kép látszik, az élő 3D csak a kirajzolás után töltődik be (ha a gép bírja). */
+    function vJel() {
+        const v = h("div", { class: "v3d", "aria-hidden": "true" }, h("img", { src: "../assets/img/v3d.webp", width: "720", height: "600", alt: "" }));
+        requestAnimationFrame(() => import("../assets/harom-d.js").then((m) => { if (v.isConnected) { m.harom(v, { nyito: !vJel.volt }); vJel.volt = true; } }).catch(() => { /* a kép marad */ }));
+        return v;
+    }
     /** Ikon az assets/ikonok.svg-ből. Csak díszít: a jelentését mindig szöveg is kiírja. */
     function ik(nev, osztaly) {
         const NS = "http://www.w3.org/2000/svg";
@@ -1904,6 +1934,42 @@
             h("div", { class: "hely" }, x.helyszin || ""),
             h("div", { class: "jelek" }, jelek),
             h("div", { class: "muv" }, muveletek));
+    }
+
+    // ───────────────────────── Idővonal ─────────────────────────
+    const rovidDatum = (ms) => new Date(ms).toLocaleDateString(LOCALE[S.lang], { month: "short", day: "numeric" }).replace(/ /g, "\u00a0");
+
+    /** Közös időskála a látható hirdetésekhez: legalább 28, legfeljebb 120 nap, egész lépésekre kerekítve. */
+    function idoSkala(vegek) {
+        const most = Date.now();
+        let n = Math.min(120, Math.max(28, Math.ceil((Math.max(0, ...vegek) - most) / DAY)));
+        const lep = n <= 35 ? 7 : n <= 70 ? 14 : 30;
+        n = Math.ceil(n / lep) * lep;
+        const jelek = [];
+        for (let i = 0; i < n; i += lep) jelek.push(i);
+        return { n, jelek, hely: (ms) => Math.max(0, Math.min(100, ((ms - most) / DAY / n) * 100)) };
+    }
+    /** Meddig futna a nyitott fizetés beérkezése után (ugyanaz a számítás, mint a szerveren). */
+    function nyitottVege(x) {
+        const f = (x.nyitottFizetesek || [])[0];
+        const most = Date.now();
+        const cs = f && f.csomagKod ? ar(S.data.arak.csomagok, f.csomagKod) : null;
+        const ki = f && f.kiemelesKod ? ar(S.data.arak.kiemelesek, f.kiemelesKod) : null;
+        return { hirdetes: cs ? Math.max(x.lejaratMs || 0, most) + cs.nap * DAY : 0, kiemeles: ki ? Math.max(x.kiemelesLejaratMs || 0, most) + ki.nap * DAY : 0 };
+    }
+    /** Egy hirdetés sávja: fizetett idő, kiemelés, szünet, és ami az átutalás után indul. Szövegben is elmondja. */
+    function idoSav(x, sk) {
+        const L = t();
+        const most = Date.now();
+        const v = nyitottVege(x);
+        const resz = [];
+        const mond = [];
+        const szakasz = (fajta, tol, ig) => { const a = sk.hely(tol), b = sk.hely(ig); if (b > a) resz.push(h("i", { class: "szak " + fajta, style: `left:${a}%;width:${b - a}%` })); };
+        if (x.lejaratMs > most) { szakasz(x.aktiv ? "" : "szunet", most, x.lejaratMs); mond.push(x.aktiv ? `${L.ivFut}: ${dateText(x.lejaratMs)}` : L.ivSzunet); }
+        if (x.kiemelesLejaratMs > most && x.lejaratMs > most) { szakasz("kiem", most, x.kiemelesLejaratMs); mond.push(`${L.ivKiem}: ${dateText(x.kiemelesLejaratMs)}`); }
+        if (v.hirdetes) { szakasz("varo", Math.max(x.lejaratMs || 0, most), v.hirdetes); mond.push(`${L.ivFutna}: ${dateText(v.hirdetes)}`); }
+        if (v.kiemeles) szakasz("kiem varo", Math.max(x.kiemelesLejaratMs || 0, most), v.kiemeles);
+        return h("div", { class: "idosav", role: "img", "aria-label": mond.join(", ") || L.ivNincs }, sk.jelek.map((d) => h("b", { style: `left:${(d / sk.n) * 100}%` })), resz);
     }
 
     /** A lista oszlopfejléce (kis képernyőn csak a cím látszik). */
@@ -2099,7 +2165,7 @@
                     h("h1", null, L.loginTitle), h("p", { class: "al" }, L.loginSub), form,
                     h("p", { class: "alul" }, h("strong", null, L.noAcc1), L.noAcc2)),
                 h("section", { class: "bel-kep" },
-                    h("div", { class: "bel-kep-sz" }, h("h2", null, `${L.both1} `, h("em", null, L.both2)), h("p", null, L.both3), h("p", null, L.both4), h("p", { class: "cap" }, L.appCap)),
+                    h("div", { class: "bel-kep-sz" }, h("h2", null, `${L.both1} `, h("em", null, L.both2)), h("p", null, L.both3), h("p", null, L.both4), vJel(), h("p", { class: "cap" }, L.appCap)),
                     h("div", { class: "telefon" }, h("img", { src: kep, width: "720", height: "1307", alt: L.appAlt, decoding: "async" })))),
             pubCard()];
     }
@@ -2257,10 +2323,12 @@
             ? mkBanner("hiba", "figy", L.todoBilling, L.todoBillingMeta(hianyzik.map((k) => L.fields[k] || k).join(", ")), null, [szGomb(L.btnCompany, () => goTab("co"))]) : null;
         const savok = programBanners(foAlapito);
 
-        // Hirdetések: elöl, amivel dolga van
-        const sorrend = (e) => (e.info.nyitottak.length ? 0 : e.allapot === "active" ? (e.x.lejaratMs - now <= SOON_DAYS * DAY ? 1 : 5) : e.allapot === "inactive" ? 2 : e.allapot === "expired" ? 3 : 4);
-        const rendezett = allapotok.map((e, i) => ({ e, i })).sort((a, b) => sorrend(a.e) - sorrend(b.e) || a.i - b.i).map((y) => y.e);
+        // Hirdetések idővonallal: elöl, amivel dolga van, utána a futók (a leghamarabb lejáró elöl), a végén a lejártak
+        const sorrend = (e) => (e.info.nyitottak.length ? 0 : e.allapot === "active" ? (e.x.lejaratMs - now <= SOON_DAYS * DAY ? 1 : 2) : e.allapot === "paused" ? 3 : e.allapot === "inactive" ? 4 : 5);
+        const rendezett = allapotok.map((e, i) => ({ e, i })).sort((a, b) => sorrend(a.e) - sorrend(b.e) || (sorrend(a.e) === 2 ? a.e.x.lejaratMs - b.e.x.lejaratMs : 0) || a.i - b.i).map((y) => y.e);
         const LEGFELJEBB = 6;
+        const latszik = rendezett.slice(0, LEGFELJEBB).map((e) => e.x);
+        const sk = idoSkala(latszik.flatMap((x) => [x.lejaratMs || 0, nyitottVege(x).hirdetes]));
         const sorok = rendezett.slice(0, LEGFELJEBB).map((e) => {
             const s = sorrend(e);
             const f = e.info.nyitottak[0];
@@ -2273,10 +2341,23 @@
                 : s === 1 || e.allapot === "expired" ? szGomb(L.btnExtend, () => goBuy(e.x, "csomag"))
                 : e.allapot === "inactive" ? (founderEligibleAd(e.x) ? szGomb(L.btnActivateFree, () => goBuy(e.x, "csomag")) : szGomb(L.btnBuyPack, () => goBuy(e.x, "csomag")))
                 : szGomb(L.details, () => goTab("ads"));
-            return adSor(e.x, [meta], [jel], [muv]);
+            return h("li", null,
+                h("div", null, h("div", { class: "nev" }, e.x.pozicio || "—"), h("div", { class: "meta" }, e.x.helyszin || "")),
+                idoSav(e.x, sk),
+                h("div", { class: "jelek" }, jel, h("div", { class: "meta" }, meta)),
+                h("div", { class: "muv" }, muv));
         });
-        const lista = hirdetesek.length === 0 ? emptyBox(L.noAdsTitle, L.noAdsText) : h("section", { class: "szakasz" },
-            listaFej("", L.tabAds, L.colPlace, L.colStatus, L.colAct),
+        const vanKiem = latszik.some((x) => (x.kiemelesLejaratMs > now && x.lejaratMs > now) || nyitottVege(x).kiemeles);
+        const jelmagy = h("ul", { class: "jelmagy" },
+            h("li", null, h("i", { class: "szak" }), L.ivFizetett),
+            vanKiem ? h("li", null, h("i", { class: "szak kiem" }), L.btnHighlight) : null,
+            latszik.some((x) => nyitottVege(x).hirdetes) ? h("li", null, h("i", { class: "szak varo" }), L.ivVaro) : null,
+            latszik.some((x) => !x.aktiv && x.lejaratMs > now) ? h("li", null, h("i", { class: "szak szunet" }), L.ivSzunet) : null);
+        const lista = hirdetesek.length === 0 ? emptyBox(L.noAdsTitle, L.noAdsText) : h("section", { class: "szakasz ido" },
+            h("div", { class: "ido-cim" }, h("h2", null, L.tabAds), jelmagy),
+            h("div", { class: "lista-fej", "aria-hidden": "true" }, h("span", null, L.colAd),
+                h("div", { class: "tengely" }, sk.jelek.map((d) => h("span", { style: `left:${(d / sk.n) * 100}%` }, d === 0 ? L.ivMa : rovidDatum(now + d * DAY)))),
+                h("span", null, L.colStatus), h("span", null, L.colAct)),
             h("ul", { class: "lista" }, sorok),
             hirdetesek.length > LEGFELJEBB ? h("div", { class: "lista-alja" }, szGomb(L.allAds(hirdetesek.length), () => goTab("ads"))) : null);
 
@@ -2464,7 +2545,7 @@
     }
 
     function emptyBox(cim, szoveg) {
-        return h("div", { class: "ures" }, h("strong", null, cim), h("p", null, szoveg));
+        return h("div", { class: "ures" }, h("div", null, h("strong", null, cim), h("p", null, szoveg)), h("img", { src: "../assets/img/v3d.webp", width: "720", height: "600", alt: "" }));
     }
 
     // ── Hirdetéseim fül ──
