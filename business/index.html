@@ -913,6 +913,9 @@
             pFounderCo: "Az alapító program céges fiókoknak szól.",
             pFounderClosed: "Az alapító program lezárult, ingyenes aktiválás már nem lehetséges. A hirdetését a szokásos áron aktiválhatja.",
             pTooFast: "Rövid idő alatt túl sok kérés érkezett. Kérjük, próbálja újra néhány perc múlva.",
+            resetWait: "Már több levelet is kért. A következőt {perc} perc múlva kérheti. Addig nézze meg a Spam / Promóciók mappát is.",
+            pEmailNotVerified: "Díjbekérőt és alapító helyet csak megerősített e-mail-címmel lehet kérni. Kérjük, kattintson a regisztrációs levelünkben lévő megerősítő linkre (nézze meg a Spam / Promóciók mappát is), majd lépjen be újra.",
+            pTooManyPaymentRequests: "Ma már túl sok díjbekérőt kért. Kérjük, fizesse ki a meglévőket, vagy próbálja újra holnap.",
             founderTitle: (nap) => `Ingyenes aktiválás (${nap} nap)`,
             founderLeft: (szabad, osszes) => `Szabad alapító helyek: ${szabad} / ${osszes}`,
             founderText: (nap) => `Alapító cégként az első hirdetését ${nap} napig ingyen használhatja. Az ingyenes időszak az aktiváláskor indul. Utána a hirdetés hosszabbítása fizetős. Egy adószámmal egyszer vehető igénybe.`,
@@ -1247,6 +1250,9 @@
             pFounderCo: "The founder programme is for company accounts.",
             pFounderClosed: "The founder programme has closed, so free activation is no longer possible. You can activate your ad at the regular price.",
             pTooFast: "Too many requests in a short time. Please try again in a few minutes.",
+            resetWait: "You have already requested several emails. You can request the next one in {perc} minutes. Meanwhile, please check your Spam / Promotions folder.",
+            pEmailNotVerified: "Payment requests and founder spots are only available with a verified email address. Please click the verification link in our sign-up email (check your Spam / Promotions folder too), then sign in again.",
+            pTooManyPaymentRequests: "You have requested too many payment requests today. Please pay the existing ones, or try again tomorrow.",
             founderTitle: (nap) => `Free activation (${nap} days)`,
             founderLeft: (szabad, osszes) => `Founder places left: ${szabad} / ${osszes}`,
             founderText: (nap) => `As a founder company you can use your first ad free of charge for ${nap} days. The free period starts at activation. After that, extending the ad is paid. It can be used once per tax number.`,
@@ -1581,6 +1587,9 @@
             pFounderCo: "Das Gründerprogramm richtet sich an Unternehmenskonten.",
             pFounderClosed: "Das Gründerprogramm ist beendet, eine kostenlose Aktivierung ist nicht mehr möglich. Sie können Ihre Anzeige zum regulären Preis aktivieren.",
             pTooFast: "Zu viele Anfragen in kurzer Zeit. Bitte versuchen Sie es in einigen Minuten erneut.",
+            resetWait: "Sie haben bereits mehrere E-Mails angefordert. Die nächste können Sie in {perc} Minuten anfordern. Prüfen Sie bis dahin bitte auch den Spam- / Werbung-Ordner.",
+            pEmailNotVerified: "Zahlungsanforderungen und Gründerplätze sind nur mit einer bestätigten E-Mail-Adresse möglich. Bitte klicken Sie auf den Bestätigungslink in unserer Registrierungs-E-Mail (prüfen Sie auch den Spam- / Werbung-Ordner) und melden Sie sich dann erneut an.",
+            pTooManyPaymentRequests: "Sie haben heute zu viele Zahlungsanforderungen angefordert. Bitte begleichen Sie die bestehenden oder versuchen Sie es morgen erneut.",
             founderTitle: (nap) => `Kostenlose Aktivierung (${nap} Tage)`,
             founderLeft: (szabad, osszes) => `Freie Gründerplätze: ${szabad} / ${osszes}`,
             founderText: (nap) => `Als Gründerunternehmen können Sie Ihre erste Anzeige ${nap} Tage lang kostenlos nutzen. Der kostenlose Zeitraum beginnt mit der Aktivierung. Danach ist die Verlängerung der Anzeige kostenpflichtig. Pro Steuernummer nur einmal nutzbar.`,
@@ -1928,7 +1937,9 @@
             FOUNDER_AD_NOT_ELIGIBLE: L.pFounderAd,
             FOUNDER_COMPANY_ONLY: L.pFounderCo,
             FOUNDER_PROGRAM_CLOSED: L.pFounderClosed,
-            TOO_MANY_REQUESTS: L.pTooFast
+            TOO_MANY_REQUESTS: L.pTooFast,
+            EMAIL_NOT_VERIFIED: L.pEmailNotVerified,
+            TOO_MANY_PAYMENT_REQUESTS: L.pTooManyPaymentRequests
         };
         if (map[m]) return map[m];
         if (code === "functions/unauthenticated") return L.pSession;
@@ -2568,7 +2579,12 @@
                 await call("kuldJelszoVisszaallitasEmail", { email: e });
                 setMsg("ok", L.resetSent);
             } catch (err) {
-                setMsg("hiba", (err && err.code === "functions/invalid-argument") ? L.errEmail : L.errGeneric);
+                // Túl sok kérés (lépcsős várakozás, E-004): a szerver megmondja, mennyit kell várni; ez minden címre ugyanígy jön.
+                const varMp = err && err.code === "functions/resource-exhausted" && err.details ? Number(err.details.varakozasMp) : 0;
+                if (err && err.code === "functions/invalid-argument") setMsg("hiba", L.errEmail);
+                else if (err && err.code === "functions/resource-exhausted") {
+                    setMsg("hiba", varMp > 0 ? L.resetWait.replace("{perc}", String(Math.max(1, Math.ceil(varMp / 60)))) : L.pTooFast);
+                } else setMsg("hiba", L.errGeneric);
             }
             S.busy = false;
             render();
