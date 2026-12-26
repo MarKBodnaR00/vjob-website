@@ -70,7 +70,7 @@ T("a vásárlás és a belépés logikája betűre a régi", async () => {
     const regi = olvas(`${ALAP}:business/index.html`);
     const uj = readFileSync(path.join(REPO, "business/index.html"), "utf8").replace(/\r\n/g, "\n");
     const fn = (s, n) => (s.match(new RegExp(`^    (?:async )?function ${n}\\([\\s\\S]*?^    }\\n`, "m")) || s.match(new RegExp(`^    const ${n} = .*$`, "m")) || [""])[0];
-    const nevek = ["purchaseParams", "previewKeyOf", "currentPreview", "ensurePreview", "requestPayment", "refreshQuietly", "loadData", "activateFounder", "founderEligibleAd", "loadPub",
+    const nevek = ["purchaseParams", "previewKeyOf", "currentPreview", "ensurePreview", "requestPayment", "refreshQuietly", "loadData", "activateFounder", "founderEligibleAd",
         "openBank", "findOpenPayment", "openPaymentCount", "couponCount", "inviteTabVisible", "describePurchase", "downloadPdf", "savePdf", "pdfError", "money", "durationText", "packName", "adState", "adInfo", "ad", "daysUntil",
         "isReverse", "netOf", "listShown", "refKodBeolvas", "logout", "goTab"];
     const elter = nevek.filter((n) => !fn(regi, n) || fn(regi, n) !== fn(uj, n));
@@ -114,6 +114,15 @@ T("belépés Enterrel, dupla Enter is egyszer hív", async (nyit) => {
     const p = await nyit("/business/"); await p.fill("#login-email", "iroda@pelda.hu"); await p.fill("#login-pw", "proba-jelszo-1");
     await p.press("#login-pw", "Enter"); await p.keyboard.press("Enter"); await p.locator(".teendo").waitFor();
     tart(await szoveg(p), "Áttekintés"); biztos((await naplo(p, "belep")).length === 1, "több belépés: " + (await naplo(p, "belep")).length);
+});
+T("a későn érkező számláló nem törli a beírt e-mailt és jelszót", async (nyit) => {
+    for (const ref of ["", "&ref=MINTA-K7QX"]) {
+        const p = await nyit("/business/?gyors=1&szamlalo=2500" + ref); await p.fill("#login-email", "iroda@pelda.hu"); await p.fill("#login-pw", "proba-jelszo-1"); biztos(await p.locator(".alapito").count() === 0, "a számláló túl korán jött, a teszt nem mér semmit");
+        await p.locator(".alapito").waitFor(); biztos(await p.locator(".meghivott").count() === (ref ? 1 : 0), "meghívó kártya");
+        biztos(await p.inputValue("#login-pw") === "proba-jelszo-1" && await p.inputValue("#login-email") === "iroda@pelda.hu", "elveszett a beírt adat"); biztos(await p.evaluate(() => document.activeElement.id) === "login-pw", "elveszett a fókusz");
+        biztos(await p.evaluate(() => [...document.querySelector("#app .lap").children].map((e) => e.className.split(" ")[0]).join(",")) === (ref ? "meghivott," : "") + "belepes,bel-alul", "a kártyák helye");
+        await p.keyboard.press("Enter"); await p.locator(".teendo").waitFor();
+    }
 });
 T("jelszó megjelenítése: a beírt szöveg marad, a felirat vált", async (nyit) => {
     const p = await nyit("/business/?gyors=1"); await p.fill("#login-pw", "proba-jelszo-1");

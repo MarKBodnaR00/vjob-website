@@ -1839,7 +1839,12 @@
         S.pubTried = true;
         try { S.pub = await call("nyilvanosSzamlalok"); } catch (e) { S.pub = null; }
         S.pubKesz = true;
-        if (S.view === "login") render();
+        if (S.view !== "login") return;
+        // Csak a két kártya kerül be. Az űrlapot nem rajzoljuk újra, különben a közben beírt (vagy a jelszókezelő által kitöltött) jelszó elveszne.
+        const urlap = document.querySelector("#app .belepes");
+        if (!urlap) { render(); return; }
+        urlap.before(refBanner() || "");
+        urlap.after(pubCard() || "");
     }
 
     /**

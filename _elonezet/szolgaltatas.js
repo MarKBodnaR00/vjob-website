@@ -111,6 +111,7 @@ const HIBAK = [
 ];
 
 let D = alap();
+let lassuSzamlalo = 0;   // ennyivel később érkezik a belépő oldal számlálója (&szamlalo=<ms>)
 let lassu = 0;           // ennyi ezredmásodperccel később válaszol az árelőnézet (lassú hálózat)
 let halozatNincs = false; // minden hívás hálózati hibával tér vissza
 let kovetkezoHiba = null;
@@ -217,7 +218,7 @@ const naplo = [];         // a tesztek ebből látják, melyik függvényt hány
 const varj = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function hiv(nev, adat) {
   naplo.push({ nev, adat: masol(adat || {}), ms: Date.now() });
-  await varj(kesleltetes + (nev === "arElonezet" ? lassu : 0));
+  await varj(kesleltetes + (nev === "arElonezet" ? lassu : nev === "nyilvanosSzamlalok" ? lassuSzamlalo : 0));
   if (!FUGGVENYEK[nev]) throw hiba("not-found", "functions/not-found");
   if (halozatNincs) throw hiba("internal", "functions/unavailable");
   if (kovetkezoHiba && kovetkezoHiba[0] === nev) {
@@ -267,7 +268,7 @@ export const elonezet = {
   nyitottak: () => D.hirdetesek.flatMap((a) => a.nyitottFizetesek.map((n) => ({ kozlemeny: n.kozlemeny, pozicio: a.pozicio }))),
 };
 
-// ── Kapcsolók a címből: ?helyzet=…  &bent=1  &gyors=1  &hiba=<sorszám>  &foglalt=<alapító helyek>  &lassu=<ms>  &halozat=0 ──
+// ── Kapcsolók a címből: ?helyzet=…  &bent=1  &gyors=1  &hiba=<sorszám>  &foglalt=<alapító helyek>  &lassu=<ms>  &szamlalo=<ms>  &halozat=0 ──
 const q = new URLSearchParams(location.search);
 const jegy = (k) => { try { const v = q.get(k); if (v !== null) sessionStorage.setItem("vjob_elonezet_" + k, v); return sessionStorage.getItem("vjob_elonezet_" + k); } catch (e) { return q.get(k); } };
 elonezet.helyzetNev = HELYZETEK[jegy("helyzet")] ? jegy("helyzet") : "alap";
@@ -275,6 +276,7 @@ elonezet.helyzet(elonezet.helyzetNev);
 if (q.has("bent")) jegyez(q.get("bent") === "1");
 if (jegy("gyors") === "1") elonezet.gyors();
 if (q.has("hiba")) elonezet.hiba(Number(q.get("hiba")));
+if (q.has("szamlalo")) lassuSzamlalo = Number(q.get("szamlalo"));
 if (q.has("lassu")) elonezet.lassuAr(Number(q.get("lassu")));
 if (q.get("halozat") === "0") elonezet.halozat(false);
 if (q.has("foglalt")) { if (q.get("foglalt") === "nincs") elonezet.alapitoNincs(); else elonezet.alapitoFoglalt(Number(q.get("foglalt"))); }
