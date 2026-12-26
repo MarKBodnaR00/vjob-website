@@ -1,0 +1,3 @@
+# A GitHub Pages ezeket ne tegye ki oldalként (belső jegyzet)
+exclude:
+  - CLAUDE.md

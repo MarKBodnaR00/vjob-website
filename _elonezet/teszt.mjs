@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { valasz, fejlec } from "./szerver.mjs";
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const ELO = "6c34e28";    // az élő oldal (main) állapota a 2026-12-26-i élesítés előtt
 const ALAP = "6219b3f";   // az a mentés, amelyből ez az ág indult
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CIM = "http://elonezet.localhost";
@@ -76,8 +77,10 @@ T("a vásárlás és a belépés logikája betűre a régi", async () => {
     biztos(elter.length === 0, "eltér vagy hiányzik: " + elter.join(", "));
     const konfig = (s) => s.match(/const firebaseConfig = \{[\s\S]*?\};/)[0];
     biztos(konfig(regi) === konfig(uj), "a Firebase-beállítás megváltozott");
-    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "terms.html", "privacy-policy.html", "reset-password.html", "verify.html", "delete-account.html", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
+    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "terms.html", "privacy-policy.html", "delete-account.html", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
     biztos(!jog.trim(), "változott: " + jog);
+    const elo = execFileSync("git", ["diff", "--name-only", ELO, "--", "reset-password.html", "verify.html"], { cwd: REPO, encoding: "utf8" }); // ezeket az élő oldalról hoztuk be
+    biztos(!elo.trim(), "az élőtől eltér: " + elo);
     biztos(!/_elonezet/.test(uj), "az éles oldal hivatkozik az előnézetre");
     for (const x of ["fine"]) {
         const sorok = (s) => [...s.matchAll(new RegExp(`^            ${x}: .*$`, "gm"))].map((m) => m[0]).join("\n");
