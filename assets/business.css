@@ -103,6 +103,9 @@ html[data-theme="light"] .i-nap, html:not([data-theme="light"]) .i-hold { displa
 .fiok-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; font-weight: 600; text-align: left; }
 .fiok-menu button:hover { background: var(--felulet2); }
 
+/* rövid feliratnál is elég széles érintőfelület */
+.fej .segits { min-width: 44px; justify-content: center; }
+
 /* ───────── 3. Gombok, űrlap ───────── */
 .gomb {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 56px; padding: 12px 22px; border: 1.5px solid transparent; border-radius: 12px;
@@ -291,7 +294,7 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
 .lenyit .ik { transition: transform .18s ease-out; } .lenyit[aria-expanded="true"] .ik { transform: rotate(180deg); } .lenyit + .valaszt { margin-top: 7px; }
 .vas-lepes.mod-lepes { margin-top: 0; }
 .modok { display: inline-flex; border: 1px solid var(--vonal); border-radius: 13px; padding: 4px; background: var(--felulet); margin-top: 14px; max-width: 100%; }
-.mod { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--halk); letter-spacing: -.02em; } .mod input { position: absolute; opacity: 0; pointer-events: none; }
+.mod { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 10px; font-weight: 600; cursor: pointer; color: var(--halk); letter-spacing: -.02em; } .mod input { position: absolute; opacity: 0; pointer-events: none; }
 .mod:hover { color: var(--szoveg); } .mod:has(input:checked) { background: var(--sel-bg); color: var(--szoveg); box-shadow: inset 0 0 0 1.5px var(--kiem); } .mod:has(input:focus-visible) { outline: 3px solid var(--kiem); outline-offset: 2px; }
 .ossz-oszlop { position: sticky; top: 24px; }
 .ossz { border: 1px solid var(--vonal); border-radius: 24px; background: var(--felulet); padding: clamp(22px, 2.7vw, 38px); scroll-margin-top: 16px; }
@@ -352,7 +355,7 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
 /* ───────── 12. Lábléc ───────── */
 .lab { background: var(--bg); color: var(--halk); border-top: 1px solid var(--vonal); font-size: .9375rem; }
 .lab-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; padding-block: 34px; } .lab p { max-width: 62ch; } .lab b { color: var(--szoveg); }
-.lab ul { display: flex; flex-wrap: wrap; gap: 0 26px; align-content: start; } .lab a { color: var(--szoveg); display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--keret); }
+.lab ul { display: flex; flex-wrap: wrap; gap: 0 26px; align-content: start; } .lab a { color: var(--szoveg); display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration-color: var(--keret); }
 
 /* ───────── 13. Kis képernyő ───────── */
 /* A fiók menüje laptop-szélesség alatt a fejléc második sorába kerül, telefonon a menügomb mögé. */
@@ -379,7 +382,7 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
 }
 @media (max-width: 63.94em) {
     /* A vásárlásnál alul az összeg és az összesítéshez ugró gomb: nem rendel meg semmit, és eltűnik, ha az összesítés látszik. */
-    .fizsav.lathato { display: flex; position: sticky; bottom: 0; z-index: 30; align-items: center; justify-content: space-between; gap: 6px 16px; background: var(--felulet); border-top: 1px solid var(--vonal); padding: 10px clamp(20px, 4.72vw, 68px) calc(10px + env(safe-area-inset-bottom)); margin-inline: calc(-1 * clamp(20px, 4.72vw, 68px)); margin-top: 28px; }
+    .fizsav.lathato { display: flex; position: fixed; inset: auto 0 0; z-index: 30; align-items: center; justify-content: space-between; gap: 6px 16px; background: var(--felulet); border-top: 1px solid var(--vonal); padding: 10px clamp(20px, 4.72vw, 68px) calc(10px + env(safe-area-inset-bottom)); }
     .fizsav .halk { font-size: .875rem; display: block; line-height: 1.3; } .fizsav b { font-size: 1.25rem; letter-spacing: -.035em; line-height: 1.2; font-variant-numeric: tabular-nums; } .fizsav .gomb { min-height: 48px; padding: 8px 16px; font-size: 1rem; } .fizsav .gomb .ik { display: none; }
 }
 @media (max-width: 37.44em) {
@@ -397,20 +400,28 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
 /* A töréspontok em-ben vannak, ezért nagyított betűnél (a böngésző alapbetűjének 200%-ánál) is a keskenyebb elrendezés jön.
    Telefonon nagyított betűvel minden egy hasábba kerül. */
 @media (max-width: 17em) {
-    .fej-in { flex-wrap: wrap; }
+    body { hyphens: auto; overflow-wrap: anywhere; }
+    h1 { font-size: 2rem; }
+    h2, .arak-fej h2 { font-size: 1.5rem; }
+    .fej-in, .lap-fej, .valto { flex-wrap: wrap; }
+    .lap-fej > div:first-child { flex-basis: 100%; }
+    .lab .nt { white-space: normal; }
+    .artabla thead { display: none; }
+    .artabla tbody tr { display: grid; padding-block: 14px; border-bottom: 1px solid var(--vonal); }
+    .artabla :is(tbody th, td, td.ar) { padding: 0; border: 0; text-align: left; }
     :is(.nyito-racs, .arak-racs, .vas, .utalas, .belepes, .alapito, .menet ol, .utana ol, .adatok, .jotudni, .meghivo, .bel-kep, .lista > li, .lista.fiz > li, .lista-fej, .teendo, .sav, .kv, .merok) { grid-template-columns: minmax(0, 1fr); }
     :is(.lista-fej span, .marka-b) { display: none; }
     .teendo { flex-wrap: wrap; }
     .teendo > * { flex: 1 1 100%; }
     .teendo-ik { flex: none; }
     .mero { border-left: 0; padding-left: 0; }
-    .val { grid-template-columns: 22px minmax(0, 1fr); }
-    .val > :not(input) { grid-column: 2; grid-row: auto; text-align: left; }
+    .valaszt .val:not(.hird) { grid-template-columns: 22px minmax(0, 1fr); }
+    .valaszt .val:not(.hird) > :not(input) { grid-column: 2; grid-row: auto; text-align: left; }
     :is(.muv, .sav .gombok) { justify-content: flex-start; }
     .lista .osszeg { text-align: left; }
     .sav .gombok { grid-column: 1; }
     .gomb { min-width: 0; }
-    .fizsav.lathato { position: static; flex-wrap: wrap; }
+    .fizsav.lathato { display: none; }
     .ossz-oszlop { position: static; }
     :is(.sorok dd, .szam) { white-space: normal; }
     .sorok > div { flex-wrap: wrap; }

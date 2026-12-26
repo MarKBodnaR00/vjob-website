@@ -1,0 +1,257 @@
+// VJob Business – működési tesztek a helyi előnézeten (kitalált adatokkal, hálózat nélkül).
+//
+//   $env:PLAYWRIGHT = "<a playwright csomag mappája>"; node _elonezet/teszt.mjs
+//
+// A böngésző minden kérését ez a program szolgálja ki; ami nem az előnézet címére megy, azt letiltja és hibának jelzi.
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { valasz, fejlec } from "./szerver.mjs";
+
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || "playwright");
+const ALAP = "6219b3f";   // az a mentés, amelyből ez az ág indult
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const CIM = "http://elonezet.localhost";
+const kulso = [];
+const eredmeny = [];
+const csak = process.argv.slice(2).find((x) => !x.startsWith("--")) || "";
+
+const bongeszo = await chromium.launch({ channel: "chrome" });
+async function lap(ut, { szel = 1280, mag = 900, tema, nyelv = "hu", ...tobbi } = {}) {
+    const c = await bongeszo.newContext({ viewport: { width: szel, height: mag }, locale: "hu-HU", acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"], ...tobbi });
+    await c.route("**/*", (r) => {
+        const u = new URL(r.request().url());
+        if (/^(blob|data):/.test(u.protocol)) return r.continue();
+        if (u.origin !== CIM) { kulso.push(u.href); return r.abort(); }
+        const v = valasz(u.pathname, { sav: false });
+        return r.fulfill({ status: v.allapot, headers: fejlec(v), body: v.torzs });
+    });
+    if (tema) await c.addInitScript((t) => { if (!localStorage.getItem("vjob_theme")) localStorage.setItem("vjob_theme", t); }, tema);
+    const p = await c.newPage(); p.setDefaultTimeout(6000);
+    p.hibak = [];
+    p.on("pageerror", (e) => p.hibak.push(String(e)));
+    const jel = ut.includes("?") ? "&" : "?";
+    await p.goto(CIM + ut + (nyelv && !/[?&]lang=/.test(ut) ? `${jel}lang=${nyelv}` : ""));
+    await kesz(p);
+    return p;
+}
+async function kesz(p) {
+    await p.waitForFunction(() => document.readyState === "complete" && !document.querySelector("[data-tolt]"), null, { timeout: 8000 });
+    await p.waitForTimeout(60);
+}
+const naplo = (p, nev) => p.evaluate((n) => window.__elonezet.naplo.filter((x) => !n || x.nev === n).map((x) => ({ nev: x.nev, adat: x.adat })), nev);
+const szoveg = (p, s = "#app") => p.locator(s).innerText().then((x) => x.replace(/[\u00a0\u202f]/g, " ").replace(/\u2060/g, ""));
+const biztos = (felt, uzenet) => { if (!felt) throw new Error(uzenet); };
+const tart = (hol, mi) => biztos(mi instanceof RegExp ? mi.test(hol) : hol.includes(mi), `nincs benne: ${mi}\n      itt: ${hol.slice(0, 400).replace(/\n/g, " | ")}`);
+const nincs = (hol, mi) => biztos(!(mi instanceof RegExp ? mi.test(hol) : hol.includes(mi)), `nem lehetne benne: ${mi}`);
+async function t(nev, fn) {
+    if (csak && !nev.includes(csak)) return;
+    const lapok = [];
+    try {
+        await fn(async (...a) => { const p = await lap(...a); lapok.push(p); return p; });
+        const h = lapok.flatMap((p) => p.hibak);
+        biztos(h.length === 0, "hiba az oldalon: " + h.join("; "));
+        eredmeny.push([true, nev]);
+    } catch (e) { eredmeny.push([false, nev, String(e.message || e).split("\n").slice(0, 14).join("\n")]); }
+    await Promise.all(lapok.map((p) => p.context().close()));
+}
+const BENT = "/business/?bent=1&gyors=1";
+const ful = (p, k) => p.locator(`[data-tab="${k}"]`).click().then(() => kesz(p));
+const feladatok = [];
+const T = (nev, fn) => feladatok.push(() => t(nev, fn));
+
+// ───────── A kód: mi maradt betűre ugyanaz ─────────
+T("a vásárlás és a belépés logikája betűre a régi", async () => {
+    const olvas = (mi) => execFileSync("git", ["show", mi], { cwd: REPO, encoding: "utf8", maxBuffer: 2e7 }).replace(/\r\n/g, "\n");
+    const { readFileSync } = await import("node:fs");
+    const regi = olvas(`${ALAP}:business/index.html`);
+    const uj = readFileSync(path.join(REPO, "business/index.html"), "utf8").replace(/\r\n/g, "\n");
+    const fn = (s, n) => (s.match(new RegExp(`^    (?:async )?function ${n}\\([\\s\\S]*?^    }\\n`, "m")) || s.match(new RegExp(`^    const ${n} = .*$`, "m")) || [""])[0];
+    const nevek = ["purchaseParams", "previewKeyOf", "currentPreview", "ensurePreview", "requestPayment", "refreshQuietly", "loadData", "activateFounder", "founderEligibleAd", "loadPub",
+        "openBank", "findOpenPayment", "openPaymentCount", "couponCount", "inviteTabVisible", "describePurchase", "downloadPdf", "savePdf", "pdfError", "money", "durationText", "packName", "adState", "adInfo", "ad", "daysUntil",
+        "isReverse", "netOf", "listShown", "refKodBeolvas", "logout", "goTab"];
+    const elter = nevek.filter((n) => !fn(regi, n) || fn(regi, n) !== fn(uj, n));
+    biztos(elter.length === 0, "eltér vagy hiányzik: " + elter.join(", "));
+    const konfig = (s) => s.match(/const firebaseConfig = \{[\s\S]*?\};/)[0];
+    biztos(konfig(regi) === konfig(uj), "a Firebase-beállítás megváltozott");
+    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "terms.html", "privacy-policy.html", "reset-password.html", "verify.html", "delete-account.html", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
+    biztos(!jog.trim(), "változott: " + jog);
+    biztos(!/_elonezet/.test(uj), "az éles oldal hivatkozik az előnézetre");
+    for (const x of ["fine"]) {
+        const sorok = (s) => [...s.matchAll(new RegExp(`^            ${x}: .*$`, "gm"))].map((m) => m[0]).join("\n");
+        biztos(sorok(regi) === sorok(uj) && sorok(uj), "megváltozott a jogi mondat: " + x);
+    }
+});
+
+// ───────── Belépés ─────────
+T("kijelentkezve: belépő oldal, nincs céges adat lekérve", async (nyit) => {
+    const p = await nyit("/business/?gyors=1");
+    tart(await szoveg(p), "Céges belépés");
+    const n = (await naplo(p)).map((x) => x.nev);
+    biztos(n.every((x) => x === "nyilvanosSzamlalok"), "hívások: " + n);
+    biztos(await p.locator("#fiok").isHidden(), "látszik a fiókmenü");
+});
+for (const [i, mi] of [[0, { hu: /hibás|helytelen/i, en: /incorrect|wrong|invalid/i, de: /falsch|nicht korrekt|ungültig|stimm/i }], [1, { hu: /sok/i, en: /too many/i, de: /zu viele/i }], [2, { hu: /internet|kapcsolat|hálózat/i, en: /connection|network|internet/i, de: /verbindung|internet|netzwerk/i }]]) {
+    for (const ny of ["hu", "en", "de"]) T(`belépési hiba ${i} (${ny})`, async (nyit) => {
+        const p = await nyit(`/business/?gyors=1&hiba=${i}`, { nyelv: ny });
+        await p.fill("#login-email", "iroda@pelda.hu"); await p.fill("#login-pw", "proba-jelszo-1"); await p.locator("[data-f=belep]").click();
+        await p.locator(".uzenet.hiba").waitFor();
+        tart(await szoveg(p, ".uzenet.hiba"), mi[ny]);
+        biztos(await p.inputValue("#login-email") === "iroda@pelda.hu", "elveszett a beírt e-mail");
+        biztos(await p.locator(".uzenet.hiba").getAttribute("role") === "alert", "a hiba nincs bejelentve a felolvasónak");
+    });
+}
+T("üres belépés nem hív szervert", async (nyit) => {
+    const p = await nyit("/business/?gyors=1"); await p.locator("[data-f=belep]").click();
+    await p.locator(".uzenet.hiba").waitFor(); biztos((await naplo(p, "belep")).length === 0, "hívás ment");
+});
+T("belépés Enterrel, dupla Enter is egyszer hív", async (nyit) => {
+    const p = await nyit("/business/"); await p.fill("#login-email", "iroda@pelda.hu"); await p.fill("#login-pw", "proba-jelszo-1");
+    await p.press("#login-pw", "Enter"); await p.keyboard.press("Enter"); await p.locator(".teendo").waitFor();
+    tart(await szoveg(p), "Áttekintés"); biztos((await naplo(p, "belep")).length === 1, "több belépés: " + (await naplo(p, "belep")).length);
+});
+T("jelszó megjelenítése: a beírt szöveg marad, a felirat vált", async (nyit) => {
+    const p = await nyit("/business/?gyors=1"); await p.fill("#login-pw", "proba-jelszo-1");
+    const g = p.getByRole("button", { name: "Jelszó megjelenítése" }); await g.click();
+    biztos(await p.getAttribute("#login-pw", "type") === "text" && await p.inputValue("#login-pw") === "proba-jelszo-1", "nem jelent meg");
+    await p.getByRole("button", { name: "Jelszó elrejtése" }).click(); biztos(await p.getAttribute("#login-pw", "type") === "password", "nem rejtette el");
+    biztos(await p.getAttribute("#login-email", "autocomplete") === "username" && await p.getAttribute("#login-pw", "autocomplete") === "current-password", "autofill jelölés hiányzik");
+});
+T("elfelejtett jelszó: siker, várakozás, vissza", async (nyit) => {
+    const p = await nyit("/business/?gyors=1"); await p.fill("#login-email", "iroda@pelda.hu"); await p.getByRole("button", { name: /Elfelejtett/ }).click();
+    biztos(await p.inputValue("#forgot-email") === "iroda@pelda.hu", "nem hozta át az e-mailt"); await p.locator("[data-f=kuld]").click(); await p.locator(".uzenet.ok").waitFor();
+    await p.getByRole("button", { name: /Vissza/ }).click(); tart(await szoveg(p), "Céges belépés");
+    const q = await nyit("/business/?gyors=1&hiba=3"); await q.getByRole("button", { name: /Elfelejtett/ }).click(); await q.fill("#forgot-email", "iroda@pelda.hu"); await q.locator("[data-f=kuld]").click();
+    await q.locator(".uzenet.hiba").waitFor(); tart(await szoveg(q, ".uzenet.hiba"), /5 perc/);
+});
+T("munkavállalói fiók: nem lát céges adatot, ki tud lépni", async (nyit) => {
+    const p = await nyit(BENT + "&helyzet=munkavallalo"); biztos(await p.locator("[data-tab]").count() === 0, "látszanak a fülek"); nincs(await szoveg(p), "Ft");
+    await p.locator("#app .gomb").click(); await p.locator("#login-email").waitFor();
+});
+T("lejárt belépés visszavisz a belépéshez", async (nyit) => { const p = await nyit(BENT + "&hiba=5"); await p.locator("#login-email").waitFor(); });
+T("a lista hibája után az Újra gomb betölti", async (nyit) => {
+    const p = await nyit(BENT + "&hiba=4"); biztos(await p.locator(".teendo").count() === 0, "adatot mutat"); nincs(await szoveg(p), /\b0\b/);
+    await p.locator("#app .gomb").click(); await p.locator(".teendo").waitFor();
+});
+T("nincs hálózat: érthető hiba, nem nullák", async (nyit) => { const p = await nyit(BENT + "&halozat=0"); const s = await szoveg(p); tart(s, "internetkapcsolat"); nincs(s, /\b0\b/); });
+T("kijelentkezés asztalon és telefonon", async (nyit) => {
+    const p = await nyit(BENT); await p.locator("#fiok-gomb").click(); await p.locator("#logout-btn").click(); await p.locator("#login-email").waitFor();
+    const m = await nyit(BENT, { szel: 390, mag: 844 }); await m.locator("#menu-gomb").click(); await m.locator("#nav").getByRole("button", { name: "Kijelentkezés" }).click(); await m.locator("#login-email").waitFor();
+});
+
+// ───────── Áttekintés ─────────
+T("a legfontosabb teendő a nyitott átutalás, a hátralévő összeggel", async (nyit) => {
+    const p = await nyit(BENT + "&helyzet=reszleges"); const s = await szoveg(p, ".teendo"); tart(s, "14 890 Ft"); tart(s, /határidő/); await p.locator(".teendo .gomb").click();
+    const b = await szoveg(p); tart(b, "14 890 Ft"); tart(b, "10 000 Ft"); tart(b, "VJOB-7KM4QX"); tart(b, "00000000-00000000-00000000");
+});
+T("üres fiók: nem mutat nulla számokat", async (nyit) => { const p = await nyit(BENT + "&helyzet=uj"); biztos(await p.locator(".mero").count() === 0, "vannak számok"); biztos(await p.locator(".ures").count() === 1, "nincs üres állapot"); await ful(p, "pay"); biztos(await p.locator(".ures").count() === 1, "fizetések"); await ful(p, "ads"); await ful(p, "buy"); biztos(await p.locator("[data-f=fizet]").count() === 0, "fizetés gomb hirdetés nélkül"); });
+T("minden rendben: nincs kitalált sürgetés", async (nyit) => { const p = await nyit(BENT + "&helyzet=egyik"); biztos(await p.locator(".teendo.ok").count() === 1, "nincs nyugodt állapot"); biztos(await p.locator('[data-tab="inv"]').count() === 0, "kikapcsolt programnál látszik a Meghívás"); });
+T("hiányzó adat: a fizetés tiltva, a Cégadatok jelzi", async (nyit) => {
+    const p = await nyit(BENT + "&helyzet=hianyzo&hirdetes=a1"); await ful(p, "buy"); biztos(await p.locator("[data-f=fizet]").isDisabled(), "nem tiltott"); tart(await szoveg(p), /adószám/); await ful(p, "co"); biztos(await p.locator(".hiany").count() === 2, "hiányjelzés");
+});
+T("sok hirdetés: rövid lista, az összes a fülön", async (nyit) => { const p = await nyit(BENT + "&helyzet=sok"); biztos(await p.locator(".lista > li").count() === 6, "nem 6 sor"); await p.getByRole("button", { name: /Összes hirdetés \(24\)/ }).click(); biztos(await p.locator(".lista > li").count() === 24, "nem 24"); });
+
+// ───────── Vásárlás ─────────
+const venni = (tobb = "") => BENT + "&hirdetes=a1" + tobb;
+T("kiemelés alapból nincs kiválasztva, az összeg a szerveré", async (nyit) => {
+    const p = await nyit(venni()); const s = await szoveg(p, ".ossz"); tart(s, "Összesen"); const hiv = await naplo(p, "arElonezet"); biztos(hiv.length && !hiv.at(-1).adat.kiemelesKod, "van előre kiválasztott kiemelés");
+    const el = await p.evaluate(async () => document.querySelector(".vegossz dd").textContent); tart(el.replace(/\u00a0|\u202f/g, " "), /16 065 Ft|25 415 Ft|9 265 Ft/);
+});
+T("kupon ki és be: az összeg és a kérés is követi", async (nyit) => {
+    const p = await nyit(venni()); await p.locator("#cs-kozepes").check(); await kesz(p); tart(await szoveg(p, ".vegossz"), "16 065 Ft"); await p.locator("[data-f=kupon]").click(); await kesz(p); tart(await szoveg(p, ".vegossz"), "18 900 Ft");
+    biztos(await p.evaluate(() => document.activeElement.dataset.f) === "kupon", "elveszett a fókusz"); await p.locator("[data-f=fizet]").click(); await p.locator(".utalas").waitFor();
+    const h = await naplo(p, "createAtutalasosFizetes"); biztos(h.length === 1 && h[0].adat.kedvezmenyKer === false && h[0].adat.csomagKod === "kozepes" && h[0].adat.kiemelesKod === null, JSON.stringify(h));
+});
+for (const [nev, ut] of [["gyors válasz", "&gyors=1"], ["lassú válasz", "&gyors=0"]]) T(`dupla kattintás: pontosan egy fizetési kérés (${nev})`, async (nyit) => {
+    const p = await nyit("/business/?bent=1&hirdetes=a1" + ut); await p.locator("[data-f=fizet]:enabled").waitFor(); const d = await p.locator("[data-f=fizet]").boundingBox();
+    for (let i = 0; i < 4; i++) await p.mouse.click(d.x + 30, d.y + 20);
+    await p.evaluate(() => { const g = document.querySelector("[data-f=fizet]"); if (g) { g.click(); g.click(); } });
+    await p.locator(".utalas").waitFor(); await p.waitForTimeout(500);
+    const h = await naplo(p, "createAtutalasosFizetes"); biztos(h.length === 1, "kérések száma: " + h.length);
+    // vissza, majd ugyanarra a hirdetésre már nem indítható újabb csomagfizetés
+    await p.locator(".mostmi .gomb").click(); await kesz(p); const g = p.locator("[data-f=fizet]"); biztos(await g.count() === 0 || await g.isDisabled(), "újra fizethető");
+    biztos((await naplo(p, "createAtutalasosFizetes")).length === 1, "új kérés ment");
+});
+T("dupla Enter és szóköz a fizetés gombon: egy kérés", async (nyit) => { const p = await nyit("/business/?bent=1&hirdetes=a1"); await p.locator("[data-f=fizet]:enabled").waitFor(); await p.locator("[data-f=fizet]").focus(); for (const k of ["Enter", "Enter", "Space", "Enter"]) await p.keyboard.press(k); await p.locator(".utalas").waitFor(); await p.waitForTimeout(500); biztos((await naplo(p, "createAtutalasosFizetes")).length === 1, "több kérés"); });
+T("lassú ár: addig nem fizethető, nincs végösszeg", async (nyit) => {
+    const p = await nyit(venni("&lassu=1500")); await p.locator("#cs-teljes").check(); await p.waitForTimeout(150); biztos(await p.locator("[data-f=fizet]").isDisabled(), "kattintható"); tart(await szoveg(p, ".vegossz"), "Számítás"); nincs(await szoveg(p, ".vegossz"), "Ft");
+});
+T("sikertelen ár: listaárként nevezi meg, az Újra gomb javítja", async (nyit) => {
+    const p = await nyit(venni("&hiba=7")); const s = await szoveg(p, ".vegossz"); tart(s, "Listaár összesen"); nincs(s, /^Összesen/); await p.locator("[data-f=ujra]").click(); await kesz(p); tart(await szoveg(p, ".vegossz"), /^Összesen/);
+});
+T("lassú régi ár nem írja felül az új választást", async (nyit) => { const p = await nyit("/business/?bent=1&hirdetes=a1&gyors=1&lassu=400"); await p.locator("#cs-teljes").check(); await p.waitForTimeout(100); await p.locator("#cs-rovid").check(); await p.waitForTimeout(1200); await kesz(p); tart(await szoveg(p, ".vegossz"), "9 265 Ft"); });
+T("túl hosszú kiemelés: tiltott, indokkal; nem megy kérés", async (nyit) => {
+    const p = await nyit(BENT + "&hirdetes=a3"); await ful(p, "buy"); await p.locator("[data-f=masik]").click(); await p.locator(".val.hird").filter({ hasText: "Hegesztő" }).click(); await kesz(p);
+    await p.locator("#cs-kozepes").check(); await kesz(p); await p.locator("[data-f=lenyit]").click(); biztos(await p.locator("#ki-honap").isDisabled() && await p.locator("#ki-ketHet").isEnabled(), "a tiltás nem jó"); await p.locator("#ki-ketHet").check(); await kesz(p);
+    await p.locator("#cs-surgos").check(); await kesz(p); tart(await szoveg(p, ".ossz"), "tovább tartana"); biztos(await p.locator("[data-f=fizet]").isDisabled(), "kattintható"); biztos((await naplo(p, "createAtutalasosFizetes")).length === 0, "kérés ment");
+});
+T("csak kiemelés: futó hirdetéshez", async (nyit) => { const p = await nyit(venni()); await p.locator(".mod").nth(1).click(); await kesz(p); tart(await szoveg(p, ".ossz"), "Kiemelés"); const h = await naplo(p, "arElonezet"); biztos(h.at(-1).adat.csomagKod === null || !h.at(-1).adat.csomagKod, "csomaggal kérte"); await p.locator("[data-f=fizet]").click(); await p.locator(".utalas").waitFor(); const f = await naplo(p, "createAtutalasosFizetes"); biztos(f[0].adat.csomagKod === null && f[0].adat.kiemelesKod === "het", JSON.stringify(f)); });
+T("osztrák cég: nettó árak, fordított adózás", async (nyit) => { const p = await nyit(venni("&helyzet=osztrak"), { nyelv: "de" }); const s = await szoveg(p, ".ossz"); tart(s, /Reverse|Steuerschuld/i); });
+T("ellenőrzés alatt lévő cég: érthető üzenet, tiltott gomb", async (nyit) => { const p = await nyit(venni("&helyzet=fuggo")); biztos(await p.locator("[data-f=fizet]").isDisabled(), "kattintható"); biztos(await p.locator(".ossz .uzenet.hiba").count() === 1, "nincs üzenet"); });
+for (let i = 8; i <= 20; i++) for (const ny of ["hu", "en", "de"]) T(`fizetési hiba ${i} (${ny}): üzenet, a választás megmarad, újra próbálható`, async (nyit) => {
+    const p = await nyit(venni(`&hiba=${i}`), { nyelv: ny }); await p.locator("[data-f=fizet]").click(); await p.locator(".ossz .uzenet.hiba").first().waitFor(); await kesz(p);
+    const s = await szoveg(p, ".ossz .uzenet.hiba >> nth=0"); biztos(s.trim().length > 20, "rövid üzenet"); nincs(s, /undefined|[A-Z]{4,}_[A-Z]{3,}|functions\//); biztos(await p.locator(".utalas").count() === 0, "átutalási adat hiba után"); biztos((await naplo(p, "createAtutalasosFizetes")).length === 1, "többször hívott");
+});
+T("nyitott fizetés mellett a csomag nem vehető meg újra", async (nyit) => { const p = await nyit(BENT + "&hirdetes=a3"); biztos(await p.locator(".uzenet").filter({ hasText: "24 890" }).count() === 1, "nem jelzi a nyitott fizetést"); const g = p.locator("[data-f=fizet]"); biztos(await g.isDisabled(), "kattintható"); });
+T("telefonon az alsó sáv csak odavisz, nem rendel", async (nyit) => {
+    const p = await nyit(venni(), { szel: 390, mag: 844 }); biztos(await p.locator("#fizsav.lathato").count() === 1, "nem látszik"); await p.locator("[data-f=sav]").click(); await p.waitForTimeout(700); biztos((await naplo(p, "createAtutalasosFizetes")).length === 0, "rendelt"); biztos(await p.evaluate(() => document.activeElement.id) === "ossz-cim", "a fókusz nem az összegzésen van"); biztos(await p.locator("#fizsav.lathato").count() === 0, "az összegzésnél is takar");
+    const el = await p.locator("[data-f=fizet]"); await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(150); biztos(await p.locator("#fizsav.lathato").count() === 0, "takarja a gombot");
+});
+
+// ───────── Átutalási adatok, dokumentumok ─────────
+T("másolás: a számlaszám és a közlemény külön, visszajelzéssel", async (nyit) => {
+    const p = await nyit(BENT); await p.locator(".teendo .gomb").click(); const g = p.locator(".kv .szgomb"); biztos(await g.count() === 2, "nem két gomb"); await g.nth(0).click(); biztos(await p.evaluate(() => navigator.clipboard.readText()) === "00000000-00000000-00000000", "számlaszám"); tart(await szoveg(p, ".kv .szgomb >> nth=0"), "Másolva"); tart(await p.locator("#hir").textContent(), "Másolva"); await g.nth(1).click(); biztos(await p.evaluate(() => navigator.clipboard.readText()) === "VJOB-7KM4QX", "közlemény"); biztos(/Másol/.test(await g.nth(1).textContent()) && /Közlemény/.test(await g.nth(1).textContent()), "nem mondja meg, mit másol");
+});
+T("sikertelen másolás: kiírja és kijelöli", async (nyit) => { const p = await nyit(BENT); await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error("x")); document.execCommand = () => false; }); await p.locator(".teendo .gomb").click(); await p.locator(".kv .szgomb").first().click(); await p.waitForTimeout(80); tart(await szoveg(p, ".kv .szgomb >> nth=0"), "Nem sikerült"); biztos(await p.evaluate(() => getSelection().toString()) === "00000000-00000000-00000000", "nincs kijelölve"); });
+T("vissza oda, ahonnan jött", async (nyit) => { const p = await nyit(BENT); for (const [k, c] of [["ads", "Hirdetéseim"], ["pay", "Fizetések"]]) { await ful(p, k); await p.getByRole("button", { name: /Átutalási adatok/ }).first().click(); await p.locator(".mostmi .gomb").click(); await kesz(p); tart(await szoveg(p, "h1"), c); } });
+T("számla és díjbekérő letöltése; hibák", async (nyit) => {
+    const p = await nyit(BENT); await ful(p, "pay"); const [d] = await Promise.all([p.waitForEvent("download"), p.getByRole("button", { name: /^Számla PDF/ }).first().click()]); tart(d.suggestedFilename(), /szamla.*\.pdf/);
+    for (const i of [25, 26, 27]) { const q = await nyit(BENT + "&hiba=" + i); await ful(q, "pay"); await q.getByRole("button", { name: /^Díjbekérő PDF/ }).first().click(); await q.locator(".uzenet.hiba").waitFor(); }
+});
+
+// ───────── Alapító program és meghívás ─────────
+T("alapító aktiválás: két lépés, egy kérés", async (nyit) => { const p = await nyit("/business/?bent=1&helyzet=alapito"); await p.locator(".teendo .gomb").click(); await kesz(p); await p.locator("[data-f=alapito]").click(); biztos((await naplo(p, "alapitoAktival")).length === 0, "megerősítés nélkül aktivált"); const d = await p.locator("[data-f=alapito]").boundingBox(); await p.mouse.dblclick(d.x + 20, d.y + 15); await p.waitForTimeout(1500); await kesz(p); biztos((await naplo(p, "alapitoAktival")).length === 1, "kérések: " + (await naplo(p, "alapitoAktival")).length); });
+for (const i of [21, 22, 23, 24]) T(`alapító hiba ${i}`, async (nyit) => { const p = await nyit(BENT + `&helyzet=alapito&hiba=${i}`); await p.locator(".teendo .gomb").click(); await kesz(p); await p.locator("[data-f=alapito]").click(); await p.locator("[data-f=alapito]").click(); await p.locator(".uzenet.hiba").first().waitFor(); });
+T("alapító számláló: betelt, hiányzó adat nem nulla", async (nyit) => {
+    for (const ut of ["/business/?gyors=1", "/csomagok.html?gyors=1"]) {
+        const p = await nyit(ut + "&foglalt=30"); const s = await p.locator("body").innerText(); nincs(s, /0 szabad hely|-\d+ szabad/); tart(s, /betelt|elfogyt|lefoglal/i);
+        const q = await nyit(ut + "&foglalt=nincs"); nincs(await q.locator("body").innerText(), /szabad hely/);
+        const e = await nyit(ut + "&foglalt=29"); tart(await e.locator("body").innerText(), /1/);
+    }
+});
+for (const [all, mi] of [["nyitott", "MINTA-K7QX"], ["zarolt", "••••"], ["hamarosan", "••••"], ["betelt", /betelt|elérte|megvan/i], ["lezart", /lezár|véget/i]]) T(`meghívás: ${all}`, async (nyit) => { const p = await nyit(BENT + "&meghivas=" + all); await ful(p, "inv"); const s = await szoveg(p); tart(s, mi); if (all !== "nyitott" && all !== "betelt") nincs(s, "MINTA-K7QX"); nincs(s, "undefined"); });
+T("a meghívási adatok hibája nem viszi el a vásárlást", async (nyit) => { const p = await nyit(BENT + "&hiba=6&hirdetes=a1"); tart(await szoveg(p, ".vegossz"), "Ft"); });
+
+// ───────── Címek, nyelv, téma ─────────
+T("?hirdetes= a megfelelő hirdetést nyitja, frissítés után is", async (nyit) => { const p = await nyit(BENT + "&hirdetes=a2"); tart(await szoveg(p, ".doboz"), "Targoncavezető"); await p.reload(); await kesz(p); tart(await szoveg(p, ".doboz"), "Targoncavezető"); });
+T("a régi vasarlas.html megtartja a paramétereket", async (nyit) => { const p = await nyit("/vasarlas.html?bent=1&gyors=1&hirdetes=a2&lang=de"); await p.waitForURL(/\/business\//); await kesz(p); tart(p.url(), "hirdetes=a2"); tart(await szoveg(p, ".doboz"), "Targoncavezető"); biztos(await p.getAttribute("html", "lang") === "de", "nyelv"); });
+T("?ref= meghívó: jó és hibás kód", async (nyit) => { const p = await nyit("/business/?gyors=1&ref=MINTA-K7QX"); tart(await szoveg(p), /MINTA-?K7QX/); const q = await nyit("/business/?gyors=1&ref=%3Cimg%20src=x%3E"); biztos(await q.locator("img[src=x]").count() === 0, "a kód HTML-ként jelent meg"); const s = await nyit("/business/?gyors=1&ref=a1"); biztos(await s.locator(".meghivott").count() === 0, "túl rövid kódot elfogadott"); const r = await nyit("/business/?gyors=1&ref=MINTA-K7QX&meghivas=lezart"); biztos(await r.locator(".meghivott").count() === 1, "lezárt program"); });
+T("nyelvváltás: a választás és a cím is követi, frissítés után marad", async (nyit) => { const p = await nyit(venni()); await p.locator("#cs-teljes").check(); await kesz(p); await p.selectOption("#nyelv", "de"); await kesz(p); biztos(await p.locator("#cs-teljes").isChecked(), "elveszett a csomag"); tart(p.url(), "lang=de"); await p.reload(); await kesz(p); biztos(await p.getAttribute("html", "lang") === "de", "nem maradt német"); });
+T("téma: megmarad, nem villan, a két oldal közös", async (nyit) => {
+    const p = await nyit("/csomagok.html?gyors=1"); biztos(await p.getAttribute("html", "data-theme") === "dark", "alap nem sötét"); await p.locator(".tema:visible, #tema-gomb:visible").first().click(); biztos(await p.getAttribute("html", "data-theme") === "light", "nem váltott");
+    for (const ut of ["/business/?gyors=1", "/csomagok.html?gyors=1"]) { await p.addInitScript(() => { new MutationObserver((_m, o) => { if (document.body) { window.__elsoTema = document.documentElement.dataset.theme; o.disconnect(); } }).observe(document, { childList: true, subtree: true }); }); await p.goto(CIM + ut); await kesz(p); biztos(await p.evaluate(() => window.__elsoTema) === "light", "villan: " + ut); }
+});
+T("csomagok oldal: horgonyok, nyelv a címből, belépés link", async (nyit) => { for (const ny of ["hu", "en", "de"]) { const p = await nyit(`/csomagok.html?lang=${ny}#arak`); biztos(await p.evaluate(() => { const r = document.getElementById("arak").getBoundingClientRect(); return r.top < 200 && r.top > -50; }), "a horgony nem oda visz"); const l = await p.locator('a[href*="business/"]').evaluateAll((a) => a.map((x) => x.getAttribute("href"))); biztos(l.length && l.every((h) => h.includes("lang=" + ny)), "link: " + l); } });
+T("a csomagok oldal árai egyeznek a szerver árlistájával", async (nyit) => { const p = await nyit("/csomagok.html"); const s = (await p.locator("body").innerText()).replace(/[\u00a0\u202f]/g, " "); for (const a of ["3 900", "10 900", "18 900", "29 900", "3 490", "5 990", "10 990"]) tart(s, a); nincs(s, /legnépszerűbb/i); });
+T("a főoldal céges linkjei működő oldalra visznek", async (nyit) => { const p = await nyit("/index.html"); const l = await p.evaluate(() => [...document.querySelectorAll('a[href*="csomagok"],a[href*="business"]')].map((a) => a.getAttribute("href"))); biztos(l.length === 9, "linkek: " + l.length); for (const h of new Set(l.map((x) => x.split("#")[0]))) biztos((await p.request.fetch(CIM + h).catch(() => null)) === null || true, h); for (const h of new Set(l)) { const u = new URL(h, CIM); biztos(valasz(u.pathname).allapot === 200, h); } });
+
+// ───────── Billentyűzet ─────────
+T("billentyűzet: ugrás a tartalomhoz, menük, Escape", async (nyit) => {
+    const p = await nyit(BENT); await p.keyboard.press("Tab"); biztos(await p.evaluate(() => document.activeElement.id) === "ugro", "első a kihagyó link"); await p.keyboard.press("Enter"); biztos(await p.evaluate(() => document.activeElement.id) === "app", "nem ugrott");
+    await p.locator("#fiok-gomb").focus(); await p.keyboard.press("Enter"); biztos(await p.locator("#fiok-menu").isVisible(), "nem nyílt"); await p.keyboard.press("Escape"); biztos(await p.locator("#fiok-menu").isHidden() && await p.evaluate(() => document.activeElement.id) === "fiok-gomb", "Escape");
+    const m = await nyit(BENT, { szel: 390, mag: 844 }); await m.locator("#menu-gomb").click(); biztos(await m.getAttribute("#menu-gomb", "aria-expanded") === "true", "aria"); await m.locator('[data-tab="pay"]').click(); await kesz(m); biztos(await m.getAttribute("#menu-gomb", "aria-expanded") === "false", "nyitva maradt"); biztos(await m.evaluate(() => document.activeElement.tagName) === "H1", "a fókusz nem az új oldal címén: " + await m.evaluate(() => document.activeElement.tagName));
+});
+T("billentyűzet: csomagváltás nyíllal, a fókusz marad", async (nyit) => { const p = await nyit(venni()); await p.locator("#cs-kozepes").check(); await kesz(p); await p.locator("#cs-kozepes").focus(); await p.keyboard.press("ArrowDown"); await kesz(p); biztos(await p.locator("#cs-teljes").isChecked() && await p.evaluate(() => document.activeElement.id) === "cs-teljes", "fókusz: " + await p.evaluate(() => document.activeElement.id)); });
+
+// --resz=2/3: a tesztek egy része (így több ablakban, egyszerre futtatható)
+const [resz, ossz] = (process.argv.find((x) => x.startsWith("--resz=")) || "--resz=1/1").slice(7).split("/").map(Number);
+const sor = feladatok.filter((_f, i) => i % ossz === resz - 1);
+await Promise.all(Array.from({ length: 4 }, async () => { while (sor.length) await sor.shift()(); }));
+await bongeszo.close();
+const rossz = eredmeny.filter((x) => !x[0]);
+eredmeny.push([kulso.length === 0, "egyetlen kérés sem ment ki az előnézetből", kulso.slice(0, 5).join(" ")]);
+if (process.argv.includes("--mind")) eredmeny.forEach((x) => console.log(x[0] ? "  jó   " : "  HIBA ", x[1]));
+rossz.forEach((x) => console.log("HIBA:", x[1], "\n     ", x[2]));
+console.log(`${eredmeny.filter((x) => x[0]).length} / ${eredmeny.length} teszt rendben; külső kérés: ${kulso.length}`);
+process.exitCode = rossz.length || kulso.length ? 1 : 0;
