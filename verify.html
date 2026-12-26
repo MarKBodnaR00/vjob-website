@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- A link egyszer használható kódot (oobCode) tartalmaz: ne indexelje kereső, és ne menjen tovább más oldalnak. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <title>Email Verification – VJob</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -113,6 +116,12 @@
   .sub { color: #555; font-size: 12px; margin-top: 8px; }
   .sub a { color: #A855F7; text-decoration: none; }
 
+  .hint {
+    background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.2); color: #C9B6F2;
+    border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.55; text-align: center;
+  }
+  .hint b { color: #fff; font-weight: 600; }
+
   .hidden { display: none; }
 </style>
 </head>
@@ -150,8 +159,7 @@
   <p>Your account has been successfully activated.<br>You can now log in to VJob.</p>
   <div class="badge green">Verification successful!</div>
   <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-  <a href="vjob://verified" class="btn purple">Open VJob app</a>
-  <div class="sub">App not opening? <a href="https://play.google.com/store/apps/details?id=com.example.vjob">Download here</a></div>
+  <div class="hint">Go back to the <b>VJob</b> app and log in.</div>
 </div>
 
 <div class="card error hidden" id="stateError">
@@ -167,17 +175,18 @@
     </div>
   </div>
   <h1 id="errorTitle">Link expired</h1>
-  <p id="errorDesc">This verification link has expired or was already used. Request a new one below.</p>
+  <p id="errorDesc">This verification link has expired or was already used.</p>
   <div class="badge red" id="errorBadge">Verification failed</div>
-  <button class="btn outline" id="resendBtn" onclick="resendEmail()">Send new verification email</button>
-  <div class="sub" id="resendMsg"></div>
+  <div class="hint">Need a new link? Open the <b>VJob</b> app and tap <b>Resend</b> on the email verification screen.</div>
 </div>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 const mode    = params.get('mode');
 const oobCode = params.get('oobCode');
-const apiKey  = params.get('apiKey');
+// A Firebase webes kulcsa nyilvános (ugyanaz, mint a reset-password.html-ben); nem a linkből vesszük, hogy egy
+// módosított link ne küldhesse a kódot más kulccsal.
+const API_KEY = 'AIzaSyDsQ_0jpIyuy04SGQCn8VMEx3-0qzZxQdc';
 
 function show(id) {
   ['stateLoading','stateSuccess','stateError'].forEach(s => {
@@ -193,20 +202,20 @@ function showError(title, desc, badge) {
 }
 
 async function verifyEmail() {
-  if (mode !== 'verifyEmail' || !oobCode || !apiKey) {
-    showError('Invalid link', 'This link is not valid. Please request a new verification email.', 'Invalid link');
+  if (mode !== 'verifyEmail' || !oobCode) {
+    showError('Invalid link', 'This link is not valid.', 'Invalid link');
     return;
   }
   try {
     const res = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${apiKey}`,
+      `https://identitytoolkit.googleapis.com/v1/accounts:update?key=${encodeURIComponent(API_KEY)}`,
       { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ oobCode }) }
     );
     const data = await res.json();
     if (data.error) {
       const msg = data.error.message || '';
       if (msg.includes('INVALID_OOB_CODE') || msg.includes('EXPIRED'))
-        showError('Link expired', 'This link has expired or was already used. Request a new one below.', 'Link expired');
+        showError('Link expired', 'This link has expired or was already used.', 'Link expired');
       else if (msg.includes('EMAIL_NOT_FOUND'))
         showError('Account not found', 'We couldn\'t find this account. Please register again.', 'Account not found');
       else
@@ -216,34 +225,6 @@ async function verifyEmail() {
     }
   } catch(e) {
     showError('Network error', 'Please check your internet connection and try again.', 'Network error');
-  }
-}
-
-async function resendEmail() {
-  const btn = document.getElementById('resendBtn');
-  const msg = document.getElementById('resendMsg');
-  btn.disabled = true;
-  btn.textContent = 'Sending...';
-  msg.textContent = '';
-  try {
-    await new Promise(r => setTimeout(r, 1500));
-    btn.textContent = 'Email sent!';
-    btn.style.borderColor = 'rgba(0,200,120,0.35)';
-    btn.style.color = '#00C878';
-    msg.textContent = 'Check your inbox. The link expires in 1 hour.';
-    msg.style.color = '#00C878';
-    window.location.href = 'vjob://resend-verification';
-    setTimeout(() => {
-      btn.disabled = false;
-      btn.textContent = 'Send new verification email';
-      btn.style.borderColor = '';
-      btn.style.color = '';
-    }, 30000);
-  } catch(e) {
-    btn.disabled = false;
-    btn.textContent = 'Send new verification email';
-    msg.textContent = 'Failed to send. Please open the app and try again.';
-    msg.style.color = '#EF4444';
   }
 }
 
