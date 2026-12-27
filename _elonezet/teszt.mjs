@@ -77,8 +77,11 @@ T("a vásárlás és a belépés logikája betűre a régi", async () => {
     biztos(elter.length === 0, "eltér vagy hiányzik: " + elter.join(", "));
     const konfig = (s) => s.match(/const firebaseConfig = \{[\s\S]*?\};/)[0];
     biztos(konfig(regi) === konfig(uj), "a Firebase-beállítás megváltozott");
-    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "terms.html", "privacy-policy.html", "delete-account.html", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
+    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
     biztos(!jog.trim(), "változott: " + jog);
+    // A jogi oldalakon és a fióktörlésnél csak a fejléc logója más (Márk kérésére, 2026-12-27): a szöveg, a hivatkozások és a program betűre a régi.
+    const szovegResz = (s) => s.replace(/<style[\s\S]*?<\/style>/g, "").replace(/^.*<link rel="(icon|apple-touch-icon)".*\n/gm, "").replace(/<div class="logo-icon">V<\/div>|<span class="logo">V<\/span>|<img class="logo(-icon)?" [^>]*>/g, "[ikon]").replace("<span>V<em>job</em></span>", "<span>VJob</span>");
+    for (const f of ["terms.html", "privacy-policy.html", "delete-account.html"]) biztos(szovegResz(olvas(`${ALAP}:${f}`)) === szovegResz(readFileSync(path.join(REPO, f), "utf8").replace(/\r\n/g, "\n")), "a logón kívül más is változott: " + f);
     const elo = execFileSync("git", ["diff", "--name-only", ELO, "--", "reset-password.html", "verify.html"], { cwd: REPO, encoding: "utf8" }); // ezeket az élő oldalról hoztuk be
     biztos(!elo.trim(), "az élőtől eltér: " + elo);
     biztos(!/_elonezet/.test(uj), "az éles oldal hivatkozik az előnézetre");
@@ -182,6 +185,14 @@ T("idővonal: felolvasóval is érthető, mindhárom nyelven", async (nyit) => {
 T("nincs térbeli rajz és mozgó háttér egyik oldalon sem", async (nyit) => { for (const u of ["/csomagok.html", "/business/?gyors=1", BENT]) { const p = await nyit(u); biztos(await p.locator("canvas, .v3d, [data-v3d]").count() === 0, u); biztos(await p.evaluate(() => [...document.scripts].every((x) => !/harom|three/.test(x.src))), u + ": 3D program"); } });
 T("logó: mindkét oldalon az app teljes ikonja és a VJob felirat áll", async (nyit) => {
     for (const u of ["/csomagok.html", "/business/"]) { const p = await nyit(u), k = p.locator(".fej .marka img"); tart(await k.getAttribute("src"), "assets/img/vjob-logo.webp"); biztos(await k.evaluate(async (e) => { await e.decode(); return e.naturalWidth === e.naturalHeight && e.naturalWidth >= 192; }), "nem a teljes ikon: " + u); tart(await szoveg(p, ".fej .marka"), "VJob"); }
+});
+T("logó: a főoldalon, a jogi oldalakon és a fióktörlésnél is az app ikonja áll, van ikon a böngészőfülön, és a főoldal fejléce telefonon sem ér össze", async (nyit) => {
+    for (const o of ["index", "terms", "privacy-policy", "delete-account", "csomagok", "business/index"]) {
+        const v = valasz("/" + o + ".html", { sav: false }).torzs, elo = o.startsWith("business/") ? "../" : ""; biztos(v.includes('rel="icon" href="' + elo + 'favicon.ico"') && v.includes(elo + "assets/img/vjob-ikon-180.png"), "nincs ikon a böngészőfülre: " + o);
+        biztos(v.includes(elo + "assets/img/vjob-logo.webp") && !/>V<(span|em)>|>V<\/(div|span)>/.test(v), "betűkből kirakott logó: " + o);
+    }
+    for (const u of ["/favicon.ico", "/assets/img/vjob-ikon-180.png"]) tart(String(valasz(u).allapot), "200");
+    for (const w of [320, 390, 481, 580]) { const p = await nyit("/index.html", { szel: w }); await p.setViewportSize({ width: w, height: 800 }); const k = await p.evaluate(() => { const v = (x) => [...document.querySelectorAll(x)].find((e) => e.getClientRects().length).getBoundingClientRect(); return [v(".lang-switcher").left - v(".nav-logo").right, v(".nav-cta").left - v(".lang-switcher").right, innerWidth - v(".nav-cta").right]; }); biztos(k.every((x) => x >= 5), "összeér a fejléc " + w + " képponton: " + k); }
 });
 T("bemutató: nincs rajta ember képe, a kártya a példát és a nyelvet is követi", async (nyit) => {
     const p = await nyit("/csomagok.html", { nyelv: "de" }); biztos(await p.locator("img").evaluateAll((l) => l.every((e) => !/jelolt/.test(e.src) && e.complete && e.naturalWidth > 0)), "arckép vagy hiányzó kép"); tart(await p.locator("#jkartya").getAttribute("aria-label"), "Beispiel aus der App"); tart(await szoveg(p, "#jkartya"), "Neues Profil"); tart(await szoveg(p, "#jkartya"), "Interessiert");
