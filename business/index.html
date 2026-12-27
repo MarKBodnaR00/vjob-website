@@ -14,7 +14,7 @@
         })();
     </script>
     <link rel="preload" href="../assets/font/inter-600.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/business.css">
+    <link rel="stylesheet" href="../assets/business.css?v=20261227">
 </head>
 <body>
 
@@ -26,13 +26,13 @@
         <nav class="fej-nav" id="nav"></nav>
         <div class="fej-jobb">
             <select class="nyelv" id="nyelv" aria-label="Nyelv / Language / Sprache"><option value="hu">HU</option><option value="en">EN</option><option value="de">DE</option></select>
-            <button class="ikongomb tema" id="theme-btn" type="button"><svg class="ik i-nap" aria-hidden="true"><use href="../assets/ikonok.svg#nap"></use></svg><svg class="ik i-hold" aria-hidden="true"><use href="../assets/ikonok.svg#hold"></use></svg><span class="sr" id="tema-sz"></span></button>
+            <button class="ikongomb tema" id="theme-btn" type="button"><svg class="ik i-nap" aria-hidden="true"><use href="../assets/ikonok.svg?v=20261227#nap"></use></svg><svg class="ik i-hold" aria-hidden="true"><use href="../assets/ikonok.svg?v=20261227#hold"></use></svg><span class="sr" id="tema-sz"></span></button>
             <a class="szgomb feher segits" id="segits" href="mailto:info@getvjob.app"></a>
             <div class="fiok" id="fiok" hidden>
-                <button class="fiok-gomb" id="fiok-gomb" type="button" aria-expanded="false" aria-controls="fiok-menu"><span id="who-av"></span><span class="fiok-nev" id="who-name"></span><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg#le"></use></svg></button>
-                <div class="fiok-menu" id="fiok-menu" hidden><p id="who-mail"></p><button id="logout-btn" type="button"><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg#ki"></use></svg><span id="logout-sz"></span></button></div>
+                <button class="fiok-gomb" id="fiok-gomb" type="button" aria-expanded="false" aria-controls="fiok-menu"><span id="who-av"></span><span class="fiok-nev" id="who-name"></span><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg?v=20261227#le"></use></svg></button>
+                <div class="fiok-menu" id="fiok-menu" hidden><p id="who-mail"></p><button id="logout-btn" type="button"><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg?v=20261227#ki"></use></svg><span id="logout-sz"></span></button></div>
             </div>
-            <button class="ikongomb" id="menu-gomb" type="button" aria-expanded="false" aria-controls="nav"><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg#menu"></use></svg><span class="sr" id="menu-sz"></span></button>
+            <button class="ikongomb" id="menu-gomb" type="button" aria-expanded="false" aria-controls="nav"><svg class="ik" aria-hidden="true"><use href="../assets/ikonok.svg?v=20261227#menu"></use></svg><span class="sr" id="menu-sz"></span></button>
         </div>
     </div>
 </header>
@@ -1956,7 +1956,7 @@
         const u = document.createElementNS(NS, "use");
         s.setAttribute("class", "ik" + (osztaly ? ` ${osztaly}` : ""));
         s.setAttribute("aria-hidden", "true");
-        u.setAttribute("href", `../assets/ikonok.svg#${nev}`);
+        u.setAttribute("href", `../assets/ikonok.svg?v=20261227#${nev}`);
         s.append(u);
         return s;
     }
@@ -2048,7 +2048,7 @@
                 const mutat = bevitel.type === "password";
                 bevitel.type = mutat ? "text" : "password";
                 sz.textContent = mutat ? L.pwHide : L.pwShow;
-                szem.querySelector("use").setAttribute("href", `../assets/ikonok.svg#${mutat ? "szem-ki" : "szem"}`);
+                szem.querySelector("use").setAttribute("href", `../assets/ikonok.svg?v=20261227#${mutat ? "szem-ki" : "szem"}`);
             });
         }
         return h("div", { class: "mezo" }, h("div", { class: "mezo-fej" }, h("label", { for: id }, cimke), mellette || null), h("div", { class: "bevitel" + (szem ? " szemes" : "") }, bevitel, szem));
@@ -2079,7 +2079,7 @@
     function menuNyit(nyitva) {
         $("fej").classList.toggle("nyitva", nyitva);
         $("menu-gomb").setAttribute("aria-expanded", String(nyitva));
-        $("menu-gomb").querySelector("use").setAttribute("href", `../assets/ikonok.svg#${nyitva ? "bezar" : "menu"}`);
+        $("menu-gomb").querySelector("use").setAttribute("href", `../assets/ikonok.svg?v=20261227#${nyitva ? "bezar" : "menu"}`);
     }
     function fiokNyit(nyitva) {
         $("fiok-menu").hidden = !nyitva;
@@ -2785,7 +2785,7 @@
                     } catch (e2) { ok = false; }
                 }
                 hirdet(ok ? `${L.copied}: ${kulcs}` : L.copyFail);
-                const jel = (nev) => gomb.querySelector("use").setAttribute("href", `../assets/ikonok.svg#${nev}`);
+                const jel = (nev) => gomb.querySelector("use").setAttribute("href", `../assets/ikonok.svg?v=20261227#${nev}`);
                 if (ok) { felirat.textContent = L.copied; jel("pipa"); gomb.classList.add("kesz"); setTimeout(() => { felirat.textContent = L.copy; jel("masol"); gomb.classList.remove("kesz"); }, 1800); }
                 else { felirat.textContent = L.copyFail; getSelection().selectAllChildren(ertekEl); }
             });
