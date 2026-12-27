@@ -151,7 +151,7 @@ html[data-theme="light"] .i-nap, html:not([data-theme="light"]) .i-hold { displa
 .nyito .kicker { color: var(--kiem); font-weight: 600; font-size: 1.125rem; letter-spacing: -.02em; }
 .nyito h1 { font-size: clamp(2.875rem, 6.7vw, 6rem); line-height: 1.02; letter-spacing: -.055em; margin: 14px 0 clamp(22px, 2.8vw, 40px) -.04em; }
 .nyito h1 em, .bel-kep h2 em, .teendo h1 .mi { display: block; font-style: normal; color: var(--kiem); width: fit-content; padding-right: .06em; background: var(--cimfeny); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.nyito .bev { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.62; max-width: 31em; color: var(--halk); }
+.nyito .bev { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.62; max-width: 31em; color: var(--halk); } .nyito .bev strong { display: block; margin-bottom: 4px; color: var(--szoveg); font-weight: 600; letter-spacing: -.015em; }
 .nyito-gombok { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-top: clamp(26px, 3vw, 42px); }
 .nyito-gombok .gomb { min-width: 246px; min-height: 60px; }
 .par { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; position: relative; max-width: 652px; margin-left: auto; }
