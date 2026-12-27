@@ -34,23 +34,33 @@
             gap: 12px;
         }
 
+        @font-face {
+            font-family: "Inter";
+            font-weight: 600;
+            font-display: swap;
+            src: url("assets/font/inter-600.woff2") format("woff2");
+        }
+
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 12px;
-        }
-
-        .logo-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 11px;
         }
 
         .logo-text {
-            font-size: 24px;
+            font-family: "Inter", 'Segoe UI', Roboto, sans-serif;
+            font-size: 30px;
             font-weight: 600;
-            letter-spacing: -.04em;
+            letter-spacing: -.045em;
+            line-height: 1;
+            white-space: nowrap;
             color: #ffffff;
+        }
+
+        .logo-text img {
+            width: 1.34em;
+            height: auto;
+            margin-right: -.03em;
+            vertical-align: baseline;
         }
 
         .lang-switcher {
@@ -258,8 +268,7 @@
 <header class="header">
     <div class="header-inner">
         <div class="logo-area">
-            <img class="logo-icon" src="assets/img/vjob-logo.webp" width="44" height="44" alt="">
-            <span class="logo-text">VJob</span>
+            <span class="logo-text"><img src="assets/img/vjob-v.webp" width="320" height="264" alt="V">Job</span>
         </div>
         <div class="lang-switcher">
             <button class="lang-btn active" onclick="setLang('hu', this)">HU</button>

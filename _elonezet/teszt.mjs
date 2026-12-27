@@ -80,7 +80,7 @@ T("a vásárlás és a belépés logikája betűre a régi", async () => {
     const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "delete-account.html", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
     biztos(!jog.trim(), "változott: " + jog);
     // A két jogi oldalon csak a fejléc logója más (Márk kérésére, 2026-12-27): a szöveg, a hivatkozások és a program betűre a régi.
-    const szovegResz = (s) => s.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<div class="logo-icon">V<\/div>|<img class="logo(-icon)?" [^>]*>/g, "[ikon]");
+    const szovegResz = (s) => s.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<div class="logo-area">[\s\S]*?<\/div>\s*<div class="lang-switcher">/, "[logó]");
     for (const f of ["terms.html", "privacy-policy.html"]) biztos(szovegResz(olvas(`${ALAP}:${f}`)) === szovegResz(readFileSync(path.join(REPO, f), "utf8").replace(/\r\n/g, "\n")), "a logón kívül más is változott: " + f);
     const elo = execFileSync("git", ["diff", "--name-only", ELO, "--", "reset-password.html", "verify.html"], { cwd: REPO, encoding: "utf8" }); // ezeket az élő oldalról hoztuk be
     biztos(!elo.trim(), "az élőtől eltér: " + elo);
@@ -183,11 +183,13 @@ T("idővonal: felolvasóval is érthető, mindhárom nyelven", async (nyit) => {
 
 // ───────── Mondat, alsó menü, idősávok ─────────
 T("nincs térbeli rajz és mozgó háttér egyik oldalon sem", async (nyit) => { for (const u of ["/csomagok.html", "/business/?gyors=1", BENT]) { const p = await nyit(u); biztos(await p.locator("canvas, .v3d, [data-v3d]").count() === 0, u); biztos(await p.evaluate(() => [...document.scripts].every((x) => !/harom|three/.test(x.src))), u + ": 3D program"); } });
-T("logó: mindkét oldalon az app teljes ikonja és a VJob felirat áll", async (nyit) => {
-    for (const u of ["/csomagok.html", "/business/"]) { const p = await nyit(u), k = p.locator(".fej .marka img"); tart(await k.getAttribute("src"), "assets/img/vjob-logo.webp"); biztos(await k.evaluate(async (e) => { await e.decode(); return e.naturalWidth === e.naturalHeight && e.naturalWidth >= 192; }), "nem a teljes ikon: " + u); tart(await szoveg(p, ".fej .marka"), "VJob"); }
+T("logó: mindkét céges oldalon a teljes V jel a „V” betű, utána „Job”", async (nyit) => {
+    for (const u of ["/csomagok.html", "/business/"]) { const p = await nyit(u), k = p.locator(".fej .marka .marka-job img"); tart(await k.getAttribute("src"), "assets/img/vjob-v.webp"); tart(await k.getAttribute("alt"), "V"); tart(await szoveg(p, ".fej .marka-job"), "Job"); tart(await p.locator(".fej .marka").getAttribute("aria-label"), "VJob Business");
+        // A V jobb szára is megvan (2026-12-27: egyszer lemaradt, és a jel küldés-nyílnak látszott), a háttere viszont átlátszó.
+        const m = await k.evaluate(async (e) => { await e.decode(); const c = document.createElement("canvas"); c.width = e.naturalWidth; c.height = e.naturalHeight; const x = c.getContext("2d"); x.drawImage(e, 0, 0); const a = (u, v) => x.getImageData(Math.round(u * c.width), Math.round(v * c.height), 1, 1).data[3]; return { szar: [a(.68, .55), a(.6, .7), a(.75, .42)], hatter: [a(.02, .9), a(.95, .9), a(.45, .15)] }; }); biztos(m.szar.every((x) => x > 250), "hiányzik a V jobb szára: " + m.szar); biztos(m.hatter.every((x) => x === 0), "nem átlátszó a V háttere: " + m.hatter); }
 });
-T("logó: a főoldalon és a két jogi oldalon is az app ikonja áll, és a főoldal fejléce telefonon sem ér össze", async (nyit) => {
-    for (const o of ["index", "terms", "privacy-policy"]) { const v = valasz("/" + o + ".html", { sav: false }).torzs; biztos(v.includes("assets/img/vjob-logo.webp") && !/>V<span>|>V<\/div>/.test(v), "betűkből kirakott logó: " + o); }
+T("logó: a főoldalon és a két jogi oldalon is a V jel és a „Job” áll, és a főoldal fejléce telefonon sem ér össze", async (nyit) => {
+    for (const o of ["index", "terms", "privacy-policy"]) { const v = valasz("/" + o + ".html", { sav: false }).torzs; biztos(/vjob-v\.webp"[^>]*alt="V">Job</.test(v) && !/vjob-logo|>V<span>|>V<\/div>/.test(v), "nem a szóvédjegy: " + o); }
     for (const w of [320, 390, 481, 580]) { const p = await nyit("/index.html", { szel: w }); await p.setViewportSize({ width: w, height: 800 }); const k = await p.evaluate(() => { const v = (x) => [...document.querySelectorAll(x)].find((e) => e.getClientRects().length).getBoundingClientRect(); return [v(".lang-switcher").left - v(".nav-logo").right, v(".nav-cta").left - v(".lang-switcher").right, innerWidth - v(".nav-cta").right]; }); biztos(k.every((x) => x >= 5), "összeér a fejléc " + w + " képponton: " + k); }
 });
 T("bemutató: nincs rajta ember képe, a kártya a példát és a nyelvet is követi", async (nyit) => {

@@ -73,8 +73,8 @@ main:focus { outline: none; }
 .fej-in { display: flex; align-items: center; gap: 12px 20px; min-height: 78px; position: relative; padding-inline: calc(clamp(20px, 4.72vw, 68px) - var(--szel)); background: #140D2E; border: 1px solid var(--vonal); border-radius: 40px; box-shadow: 0 18px 44px -26px rgba(10, 6, 25, .9); }
 .marka { display: inline-flex; align-items: center; color: inherit; text-decoration: none; min-height: 44px; flex: none; }
 /* A logó az app ikonja, változtatás nélkül (sötét lappal együtt): kivágva a V jobb szára eltűnik, és küldés-nyílnak látszik. */
-.marka img { width: 46px; height: auto; margin-right: 12px; border-radius: 11px; box-shadow: 0 0 0 1px rgba(176, 124, 255, .34), 0 0 18px -4px rgba(170, 90, 255, .7); }
-.marka-job { font-weight: 600; font-size: 1.75rem; letter-spacing: -.045em; line-height: 1; }
+.marka-job img { width: 1.34em; height: auto; margin-right: -.03em; display: inline-block; vertical-align: baseline; }
+.marka-job { font-weight: 600; font-size: 2rem; white-space: nowrap; letter-spacing: -.045em; line-height: 1; }
 .marka-b { color: var(--halk); font-size: 1.2rem; letter-spacing: -.03em; margin-left: 12px; line-height: 1; padding-top: .3em; }
 .fej-nav { display: flex; align-items: stretch; align-self: stretch; align-items: center; gap: 4px; margin-inline: auto; }
 .fej-nav > a, .fej-nav > button {
@@ -416,7 +416,7 @@ html[data-theme="dark"] .arak, html[data-theme="light"] .arak { border-top: 1px 
 @media (min-width: 53.7em) and (max-width: 63.94em) { .ido .lista-fej .tengely span:nth-child(even) { display: none; } }
 @media (max-width: 53.69em) {
     .fej-in, .fej.belul .fej-in { min-height: 72px; flex-wrap: wrap; padding-block: 0; row-gap: 0; column-gap: 8px; } .fej-in > .marka { min-height: 72px; } .fej-jobb { margin-left: auto !important; gap: 2px; }
-    .fiok-nev { display: none; } .marka img { width: 38px; margin-right: 10px; border-radius: 9px; } .marka-job { font-size: 1.4375rem; } .marka-b { font-size: 1rem; margin-left: 9px; }
+    .fiok-nev { display: none; } .marka-job { font-size: 1.625rem; } .marka-b { font-size: 1rem; margin-left: 9px; }
     #menu-gomb { display: inline-grid; margin-right: -10px; } .fej .fej-nav, .fej.belul .fej-nav { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 2px; margin: 0; padding-block: 12px 18px; border-top: 1px solid var(--vonal); }
     .fej.nyitva .fej-nav { display: flex; } .fej-nav > a, .fej-nav > button { min-height: 50px; font-size: 1.0625rem; width: 100%; text-align: left; }
     .fej-jobb > .tema, .fej-jobb > .gomb, .fej-jobb > .fiok, .fej-jobb > .segits { display: none; } .fej-nav > .csak-mobil { display: inline-flex; }
