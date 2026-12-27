@@ -17,4 +17,11 @@
 <symbol id="ki" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9"/></symbol>
 <symbol id="le" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
 <symbol id="dok" viewBox="0 0 24 24"><path d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h4.5M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></symbol>
+<symbol id="att" viewBox="0 0 24 24"><path d="M3 18h18M5 13.5h9M5 9h13"/></symbol>
+<symbol id="hird" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9.5h8M8 14h5"/></symbol>
+<symbol id="vas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="fiz" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"/></symbol>
+<symbol id="ceg" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 10h5v11M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+<symbol id="masol" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+<symbol id="frissit" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.2M20 5v6h-6"/></symbol>
 </svg>
