@@ -180,6 +180,9 @@ T("idővonal: felolvasóval is érthető, mindhárom nyelven", async (nyit) => {
 
 // ───────── Mondat, alsó menü, idősávok ─────────
 T("nincs térbeli rajz és mozgó háttér egyik oldalon sem", async (nyit) => { for (const u of ["/csomagok.html", "/business/?gyors=1", BENT]) { const p = await nyit(u); biztos(await p.locator("canvas, .v3d, [data-v3d]").count() === 0, u); biztos(await p.evaluate(() => [...document.scripts].every((x) => !/harom|three/.test(x.src))), u + ": 3D program"); } });
+T("logó: mindkét oldalon az app teljes ikonja és a VJob felirat áll", async (nyit) => {
+    for (const u of ["/csomagok.html", "/business/"]) { const p = await nyit(u), k = p.locator(".fej .marka img"); tart(await k.getAttribute("src"), "assets/img/vjob-logo.webp"); biztos(await k.evaluate(async (e) => { await e.decode(); return e.naturalWidth === e.naturalHeight && e.naturalWidth >= 192; }), "nem a teljes ikon: " + u); tart(await szoveg(p, ".fej .marka"), "VJob"); }
+});
 T("bemutató: nincs rajta ember képe, a kártya a példát és a nyelvet is követi", async (nyit) => {
     const p = await nyit("/csomagok.html", { nyelv: "de" }); biztos(await p.locator("img").evaluateAll((l) => l.every((e) => !/jelolt/.test(e.src) && e.complete && e.naturalWidth > 0)), "arckép vagy hiányzó kép"); tart(await p.locator("#jkartya").getAttribute("aria-label"), "Beispiel aus der App"); tart(await szoveg(p, "#jkartya"), "Neues Profil"); tart(await szoveg(p, "#jkartya"), "Interessiert");
     await p.locator("#valto button").nth(1).click(); tart(await szoveg(p, "#jkartya"), "Barista, Miskolc"); tart(await p.locator("#kep-hely").getAttribute("src"), "munkahely-barista"); await p.locator("#nyelv").selectOption("hu"); tart(await szoveg(p, "#jkartya"), "Érdeklődöm"); tart(await szoveg(p, "#al-hely"), "Kávézó"); biztos(await p.locator("#jkartya button, #jkartya a").count() === 0, "a példában igazi gomb van");
