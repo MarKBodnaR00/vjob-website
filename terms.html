@@ -1133,12 +1133,31 @@
 </footer>
 
 <script>
-    function setLang(lang, btn) {
+    // Nyelv: a választás megmarad oldalváltáskor is (vjob_lang – ugyanaz a kulcs, mint a business portálon).
+    var VJOB_NYELVEK = ['hu', 'en', 'de'];
+    function setLang(lang, btn, nemMent) {
+        if (VJOB_NYELVEK.indexOf(lang) < 0) lang = 'hu';
         document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.lang-btn').forEach(el => el.classList.remove('active'));
         document.getElementById('lang-' + lang).classList.add('active');
-        btn.classList.add('active');
+        document.querySelectorAll('.lang-btn').forEach(el => {
+            el.classList.toggle('active', el.textContent.trim() === lang.toUpperCase());
+        });
+        document.documentElement.lang = lang;
+        if (!nemMent) { try { localStorage.setItem('vjob_lang', lang); } catch (e) { /* nem baj */ } }
+        // A címben lévő ?lang= is a választott nyelvre áll, hogy frissítéskor ne ugorjon vissza.
+        var cim = new URL(location.href);
+        if (!nemMent && cim.searchParams.has('lang')) { cim.searchParams.set('lang', lang); try { history.replaceState(null, '', cim); } catch (e) { /* nem baj */ } }
     }
+    // Induló nyelv: ?lang= a címben → a mentett választás → a böngésző nyelve → magyar (mint a portálon).
+    (function () {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (VJOB_NYELVEK.indexOf(q) >= 0) { setLang(q); return; }
+        var mentett = null;
+        try { mentett = localStorage.getItem('vjob_lang'); } catch (e) { /* nem baj */ }
+        if (VJOB_NYELVEK.indexOf(mentett) >= 0) { setLang(mentett, null, true); return; }
+        var bongeszo = (navigator.language || '').slice(0, 2).toLowerCase();
+        setLang(VJOB_NYELVEK.indexOf(bongeszo) >= 0 ? bongeszo : 'hu', null, true);
+    })();
 </script>
 
 </body>

@@ -2742,6 +2742,18 @@
             sorok.length ? h("ul", { class: "lista fiz" }, sorok) : null, h("p", { class: "jegyzet lista-alja" }, L.payNote)];
     }
 
+    const ORSZAGOK = "AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MT NL NO PL PT RO RS SE SI SK UA".split(" ");
+    /** A cég országa a kiválasztott nyelven („Magyarország” → „Ungarn”). Az adatban a név szerepel, nem a kód; ismeretlen név változatlan. */
+    function orszagNev(nev) {
+        const keres = String(nev || "").trim().toLowerCase();
+        if (!keres) return nev;
+        try {
+            const nevek = (nyelv) => new Intl.DisplayNames([nyelv], { type: "region" });
+            const kod = LANGS.map(nevek).map((n) => ORSZAGOK.find((k) => n.of(k).toLowerCase() === keres)).find(Boolean);
+            return kod ? nevek(S.lang).of(kod) : nev;
+        } catch (e) { return nev; } // régi böngésző: marad az eredeti név
+    }
+
     // ── Cégadatok fül (csak megjelenítés; a módosítás az appban történik) ──
     function tabCo() {
         const L = t();
@@ -2762,7 +2774,7 @@
                 adat(L.coTax, c.adoszam, hiany("taxId")),
                 c.kozossegiAdoszam ? adat(L.coEuTax, c.kozossegiAdoszam, false) : null,
                 adat(L.coAddress, szamlazasiCim, hiany("szamlazasiIranyitoszam", "szamlazasiVaros", "szamlazasiCim")),
-                adat(L.coCountry, c.orszag, false),
+                adat(L.coCountry, orszagNev(c.orszag), false),
                 adat(L.coEmail, c.kapcsolatiEmail, hiany("contactEmail")),
                 adat(L.coLogin, (S.user && S.user.email) || "", false)),
             h("p", { class: "jegyzet szabalyok" }, L.coNote)];

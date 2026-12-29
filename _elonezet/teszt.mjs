@@ -63,6 +63,39 @@ const ful = (p, k) => p.locator(`[data-tab="${k}"]`).click().then(() => kesz(p))
 const feladatok = [];
 const T = (nev, fn) => feladatok.push(() => t(nev, fn));
 
+// ───────── Nyelv: minden oldalon működik a ?lang=, és oldalváltáskor megmarad ─────────
+T("a ?lang= minden háromnyelvű oldalon működik, és megmarad", async (lap) => {
+    for (const ut of ["/index.html", "/terms.html", "/privacy-policy.html", "/delete-account.html", "/fizetes-eredmeny.html"]) {
+        for (const ny of ["en", "de", "hu"]) {
+            const p = await lap(`${ut}?lang=${ny}`);
+            const mi = () => p.evaluate(() => ({ html: document.documentElement.lang,
+                blokk: [...document.querySelectorAll(".lang-content.active,.lang-block.active")].map((e) => e.dataset.langBlock || e.id.replace("lang-", "")).join(),
+                gomb: [...new Set([...document.querySelectorAll(".lang-btn.active,.lang-switch button.active")].map((e) => e.textContent.trim().toLowerCase()))].join() }));
+            const jo = JSON.stringify({ html: ny, blokk: ny, gomb: ny });
+            biztos(JSON.stringify(await mi()) === jo, `${ut} ${ny}: ${JSON.stringify(await mi())}`);
+            await p.goto(`${CIM}${ut}`);
+            biztos(JSON.stringify(await mi()) === jo, `${ut} ${ny} nem maradt meg`);
+        }
+        if (ut !== "/fizetes-eredmeny.html") { // kézi váltás után frissítve is a választott nyelv marad
+            const v = await lap(`${ut}?lang=de`);
+            await v.locator(".lang-content.active .lang-btn, .lang-switcher .lang-btn, .lang-switch button").filter({ hasText: "EN", visible: true }).first().click();
+            await v.reload();
+            biztos(await v.evaluate(() => document.documentElement.lang + location.search) === "en?lang=en", `${ut}: frissítéskor visszaugrott a nyelv`);
+        }
+        const rossz = await lap(`${ut}?lang=xx`);
+        biztos(await rossz.evaluate(() => document.documentElement.lang) === "hu", `${ut}: ismeretlen nyelvnél magyar kell`);
+    }
+});
+T("a cég országa a választott nyelven", async (lap) => {
+    for (const [ny, nev] of [["hu", "Magyarország"], ["en", "Hungary"], ["de", "Ungarn"]]) {
+        const p = await lap(BENT, { nyelv: ny });
+        await ful(p, "co");
+        const dd = await p.locator("dl.adatok").innerText();
+        tart(dd, nev);
+        for (const mas of ["Magyarország", "Hungary", "Ungarn"].filter((x) => x !== nev)) nincs(dd, mas);
+    }
+});
+
 // ───────── A kód: mi maradt betűre ugyanaz ─────────
 T("a vásárlás és a belépés logikája betűre a régi", async () => {
     const olvas = (mi) => execFileSync("git", ["show", mi], { cwd: REPO, encoding: "utf8", maxBuffer: 2e7 }).replace(/\r\n/g, "\n");
@@ -77,13 +110,20 @@ T("a vásárlás és a belépés logikája betűre a régi", async () => {
     biztos(elter.length === 0, "eltér vagy hiányzik: " + elter.join(", "));
     const konfig = (s) => s.match(/const firebaseConfig = \{[\s\S]*?\};/)[0];
     biztos(konfig(regi) === konfig(uj), "a Firebase-beállítás megváltozott");
-    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "delete-account.html", "vasarlas.html", "fizetes-eredmeny.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
+    const jog = execFileSync("git", ["diff", "--name-only", ALAP, "--", "vasarlas.html", "CNAME"], { cwd: REPO, encoding: "utf8" });
     biztos(!jog.trim(), "változott: " + jog);
-    // A két jogi oldalon csak a fejléc logója más (Márk kérésére, 2026-12-27): a szöveg, a hivatkozások és a program betűre a régi.
-    const szovegResz = (s) => s.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<div class="logo-area">[\s\S]*?<\/div>\s*<div class="lang-switcher">/, "[logó]");
-    for (const f of ["terms.html", "privacy-policy.html"]) biztos(szovegResz(olvas(`${ALAP}:${f}`)) === szovegResz(readFileSync(path.join(REPO, f), "utf8").replace(/\r\n/g, "\n")), "a logón kívül más is változott: " + f);
-    const elo = execFileSync("git", ["diff", "--name-only", ELO, "--", "reset-password.html", "verify.html"], { cwd: REPO, encoding: "utf8" }); // ezeket az élő oldalról hoztuk be
+    biztos(!execFileSync("git", ["diff", "--name-only", "8faf45b", "--", "fizetes-eredmeny.html"], { cwd: REPO, encoding: "utf8" }).trim(), "a régi fizetési oldal változott");
+    const NYELVKOD = /<script>(?:(?!<\/script>)[\s\S])*?(?:function setLang|langMeta)[\s\S]*?<\/script>/; // csak a nyelvváltó program; bármi más új szkript hibának számít
+    const most = (f) => readFileSync(path.join(REPO, f), "utf8").replace(/\r\n/g, "\n");
+    // A két jogi oldalon csak a fejléc logója (2026-12-27) és a nyelvváltó programja (2026-12-30) más: a szöveg és a hivatkozások betűre a régiek.
+    const szovegResz = (s) => s.replace(/<style[\s\S]*?<\/style>/g, "").replace(NYELVKOD, "").replace(/<div class="logo-area">[\s\S]*?<\/div>\s*<div class="lang-switcher">/, "[logó]");
+    for (const f of ["terms.html", "privacy-policy.html"]) biztos(szovegResz(olvas(`${ALAP}:${f}`)) === szovegResz(most(f)), "a logón kívül más is változott: " + f);
+    const elo = execFileSync("git", ["diff", "--name-only", ELO, "--", "verify.html"], { cwd: REPO, encoding: "utf8" }); // ezeket az élő oldalról hoztuk be
     biztos(!elo.trim(), "az élőtől eltér: " + elo);
+    // Fióktörlés és új jelszó: a név írásmódja („VJob”) és a fióktörlésnél a nyelvváltó más, semmi egyéb (2026-12-30).
+    const torlesResz = (x) => x.replace(NYELVKOD, "");
+    biztos(torlesResz(olvas(`${ALAP}:delete-account.html`)).replace("<span>V<em>job</em></span>", "<span>V<em>Job</em></span>") === torlesResz(most("delete-account.html")), "a fióktörlés oldalán más is változott");
+    biztos(olvas(`${ELO}:reset-password.html`).replace("V<span>job</span>", "V<span>Job</span>") === most("reset-password.html"), "az új jelszó oldalán más is változott");
     biztos(!/_elonezet/.test(uj), "az éles oldal hivatkozik az előnézetre");
     for (const x of ["fine"]) {
         const sorok = (s) => [...s.matchAll(new RegExp(`^            ${x}: .*$`, "gm"))].map((m) => m[0]).join("\n");
