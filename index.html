@@ -34,6 +34,7 @@ h1{font-size:clamp(36px,6.5vw,74px);font-weight:900;line-height:1.06;letter-spac
 .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:72px}
 .btn-p{background:linear-gradient(135deg,var(--purple3),var(--purple));color:#fff;border:none;border-radius:14px;padding:15px 34px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 0 40px rgba(170,68,255,0.25);transition:all .2s}
 .btn-p:hover{transform:translateY(-2px)}
+.soon{cursor:default}.btn-p.soon:hover{transform:none}
 .btn-s{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:14px;padding:15px 34px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
 
 .phones{display:flex;justify-content:center;align-items:flex-end;gap:20px;margin-bottom:72px}
@@ -213,7 +214,7 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
       <button class="lang-btn" onclick="setLang('en', this)">EN</button>
       <button class="lang-btn" onclick="setLang('de', this)">DE</button>
     </div>
-    <a href="https://play.google.com/store" class="nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Letöltés</a>
+    <span aria-disabled="true" class="soon nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Hamarosan</span>
   </div>
 </nav>
 
@@ -223,7 +224,7 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
   <h1>Az álláskeresés<br><span class="grad">ahogy még nem láttad</span></h1>
   <p class="hero-sub">Videós bemutatkozás, diszkrét profil, okos matching. Cégek megtalálnak – te nem keresel.</p>
   <div class="btns">
-    <a href="https://play.google.com/store" class="btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Töltsd le ingyen</a>
+    <span aria-disabled="true" class="soon btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Hamarosan a Google Playen</span>
     <a href="#hogyan-hu" class="btn-s">Hogyan működik?</a>
   </div>
 
@@ -362,9 +363,9 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
 
 <div class="cta">
   <div class="cta-glow"></div>
-  <h2>Kezdd el ma,<br><span class="grad">teljesen ingyen</span></h2>
-  <p>Töltsd le a VJob appot és találd meg álommunkádat.</p>
-  <a href="https://play.google.com/store" class="btn-p" style="display:inline-block;font-size:16px;padding:17px 42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Letöltés a Play Store-ból</a>
+  <h2>Hamarosan indulunk,<br><span class="grad">teljesen ingyen</span></h2>
+  <p>A VJob appot hamarosan letöltheted a Google Playről.</p>
+  <span aria-disabled="true" class="soon btn-p" style="display:inline-block;font-size:16px;padding:17px 42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Hamarosan a Google Playen</span>
 </div>
 
 <footer>
@@ -387,7 +388,7 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
       <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
       <button class="lang-btn" onclick="setLang('de', this)">DE</button>
     </div>
-    <a href="https://play.google.com/store" class="nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Download</a>
+    <span aria-disabled="true" class="soon nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Coming soon</span>
   </div>
 </nav>
 
@@ -397,7 +398,7 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
   <h1>Job hunting<br><span class="grad">like you've never seen it</span></h1>
   <p class="hero-sub">Video introduction, discreet profile, smart matching. Companies find you – you don't have to search.</p>
   <div class="btns">
-    <a href="https://play.google.com/store" class="btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Download for free</a>
+    <span aria-disabled="true" class="soon btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Coming soon to Google Play</span>
     <a href="#hogyan-en" class="btn-s">How it works?</a>
   </div>
 
@@ -536,9 +537,9 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
 
 <div class="cta">
   <div class="cta-glow"></div>
-  <h2>Start today,<br><span class="grad">completely free</span></h2>
-  <p>Download the VJob app and find your dream job.</p>
-  <a href="https://play.google.com/store" class="btn-p" style="display:inline-block;font-size:16px;padding:17px 42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Download on the Play Store</a>
+  <h2>Launching soon,<br><span class="grad">completely free</span></h2>
+  <p>You'll soon be able to download the VJob app from Google Play.</p>
+  <span aria-disabled="true" class="soon btn-p" style="display:inline-block;font-size:16px;padding:17px 42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Coming soon to Google Play</span>
 </div>
 
 <footer>
@@ -561,7 +562,7 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
       <button class="lang-btn" onclick="setLang('en', this)">EN</button>
       <button class="lang-btn active" onclick="setLang('de', this)">DE</button>
     </div>
-    <a href="https://play.google.com/store" class="nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Herunterladen</a>
+    <span aria-disabled="true" class="soon nav-cta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Bald verfügbar</span>
   </div>
 </nav>
 
@@ -571,7 +572,7 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
   <h1>Jobsuche<br><span class="grad">wie du sie noch nie gesehen hast</span></h1>
   <p class="hero-sub">Video-Vorstellung, diskretes Profil, smartes Matching. Unternehmen finden dich – du musst nicht suchen.</p>
   <div class="btns">
-    <a href="https://play.google.com/store" class="btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Kostenlos herunterladen</a>
+    <span aria-disabled="true" class="soon btn-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Bald bei Google Play</span>
     <a href="#hogyan-de" class="btn-s">Wie funktioniert's?</a>
   </div>
 
@@ -710,9 +711,9 @@ footer{border-top:1px solid rgba(170,68,255,0.15);padding:32px 36px;display:flex
 
 <div class="cta">
   <div class="cta-glow"></div>
-  <h2>Starte noch heute,<br><span class="grad">völlig kostenlos</span></h2>
-  <p>Lade die VJob-App herunter und finde deinen Traumjob.</p>
-  <a href="https://play.google.com/store" class="btn-p" style="display:inline-block;font-size:16px;padding:17px 42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Im Play Store herunterladen</a>
+  <h2>Bald geht's los,<br><span class="grad">völlig kostenlos</span></h2>
+  <p>Die VJob-App kannst du bald bei Google Play herunterladen.</p>
+  <span aria-disabled="true" class="soon btn-p" style="display:inline-block;font-size:16px;padding:17px 42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>Bald bei Google Play</span>
 </div>
 
 <footer>
