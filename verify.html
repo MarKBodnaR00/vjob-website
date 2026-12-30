@@ -54,8 +54,9 @@
   @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
   @keyframes checkIn { 0%{stroke-dashoffset:60} 100%{stroke-dashoffset:0} }
 
-  .logo { font-size: 26px; font-weight: 900; color: #fff; margin-bottom: 36px; letter-spacing: -0.5px; }
-  .logo span { color: #A855F7; }
+  /* A V betű maga a logó, utána „Job” – mint a főoldalon. */
+  .logo { font-family: "Inter", 'Segoe UI', Roboto, sans-serif; font-size: 30px; font-weight: 600; color: #fff; margin-bottom: 36px; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+  .logo img { width: 1.34em; height: auto; margin-right: -.03em; vertical-align: baseline; }
 
   .icon-wrap { position: relative; width: 96px; height: 96px; margin: 0 auto 32px; }
   .pulse-ring {
@@ -133,7 +134,7 @@
 </div>
 
 <div class="card loading" id="stateLoading">
-  <div class="logo">V<span>Job</span></div>
+  <div class="logo"><img src="assets/img/vjob-v.webp" width="320" height="264" alt="V">Job</div>
   <div class="spinner"></div>
   <h1>Verifying your email...</h1>
   <p>Please wait a moment.</p>
@@ -141,7 +142,7 @@
 </div>
 
 <div class="card success hidden" id="stateSuccess">
-  <div class="logo">V<span>Job</span></div>
+  <div class="logo"><img src="assets/img/vjob-v.webp" width="320" height="264" alt="V">Job</div>
   <div class="icon-wrap">
     <div class="pulse-ring r1" style="border-color:rgba(0,200,120,0.5);"></div>
     <div class="pulse-ring r2" style="border-color:rgba(0,200,120,0.35);"></div>
@@ -163,7 +164,7 @@
 </div>
 
 <div class="card error hidden" id="stateError">
-  <div class="logo">V<span>Job</span></div>
+  <div class="logo"><img src="assets/img/vjob-v.webp" width="320" height="264" alt="V">Job</div>
   <div class="icon-wrap">
     <div class="pulse-ring r1" style="border-color:rgba(239,68,68,0.5);"></div>
     <div class="pulse-ring r2" style="border-color:rgba(239,68,68,0.3);"></div>
